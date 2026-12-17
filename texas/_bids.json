@@ -619,7 +619,7 @@
 },
 "195": {
 "agency": "Department Of Public Safety",
-"closed": null,
+"closed": "2026-12-17T23:52:40.467831+00:00",
 "title": "Rosenberg Ao HVAC Replacement",
 "trade": "mep"
 },
@@ -661,7 +661,7 @@
 },
 "200": {
 "agency": "Texas A & M University",
-"closed": null,
+"closed": "2026-12-17T23:52:40.467831+00:00",
 "title": "Student Teaching Garden",
 "trade": "construction_paving"
 },
@@ -1475,7 +1475,7 @@
 "agency": "City of San Antonio",
 "closed": null,
 "title": "2027 Task Order Contract for Street Rehabilitation Package 10 Flatwork",
-"trade": "construction_paving"
+"trade": "grounds"
 },
 "331": {
 "agency": "UT MD Anderson Cancer Center",
@@ -1677,7 +1677,7 @@
 },
 "36": {
 "agency": "City of Fort Worth",
-"closed": null,
+"closed": "2026-12-17T23:52:40.467831+00:00",
 "title": "RFQt Privacy Pods for Library Patrons",
 "trade": null
 },

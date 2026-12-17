@@ -1,6 +1,6 @@
 # Turas
 
-> Turas (Turas Adventure) lists open Texas government bids, RFPs and RFQs from the state bid board (ESBD), TxDOT, universities and the larger city and county portals, and emails subscribers the new ones for their trade and area every Monday. 645 bids were open on December 17, 2026. The pages are rebuilt every morning.
+> Turas (Turas Adventure) lists open Texas government bids, RFPs and RFQs from the state bid board (ESBD), TxDOT, universities and the larger city and county portals, and emails subscribers the new ones for their trade and area every Monday. 642 bids were open on December 17, 2026. The pages are rebuilt every morning.
 
 Turas is a small Texas business. It is not a government agency and does not accept bids. The agency's own posting is always the authority, so check the official solicitation before bidding.
 
@@ -27,12 +27,12 @@ Feedback and questions: turassupport@turasadventure.com
 
 ## Texas bids by trade
 
-- [Mowing, grounds & landscaping bids](https://bids.turasadventure.com/texas/mowing-landscaping/): 11 open mowing and landscaping bids
+- [Mowing, grounds & landscaping bids](https://bids.turasadventure.com/texas/mowing-landscaping/): 12 open mowing and landscaping bids
 - [Tree & vegetation work bids](https://bids.turasadventure.com/texas/tree-trimming/): 6 open tree trimming and vegetation bids
 - [Litter, debris & hauling bids](https://bids.turasadventure.com/texas/litter-hauling/): 10 open litter, debris and hauling bids
 - [Janitorial & cleaning bids](https://bids.turasadventure.com/texas/janitorial/): 8 open janitorial and cleaning bids
-- [Construction & paving bids](https://bids.turasadventure.com/texas/construction/): 173 open construction and paving bids
-- [HVAC, plumbing & electrical bids](https://bids.turasadventure.com/texas/hvac-plumbing-electrical/): 36 open HVAC, plumbing and electrical bids
+- [Construction & paving bids](https://bids.turasadventure.com/texas/construction/): 171 open construction and paving bids
+- [HVAC, plumbing & electrical bids](https://bids.turasadventure.com/texas/hvac-plumbing-electrical/): 35 open HVAC, plumbing and electrical bids
 - [Supplies & equipment bids](https://bids.turasadventure.com/texas/supplies-equipment/): 96 open supplies and equipment bids
 - [IT & professional services bids](https://bids.turasadventure.com/texas/it-professional-services/): 53 open IT and professional services bids
 
@@ -40,24 +40,24 @@ Feedback and questions: turassupport@turasadventure.com
 
 - [Dallas–Fort Worth](https://bids.turasadventure.com/texas/region/dallas-fort-worth/): 66 open bids
 - [Houston / Gulf Coast](https://bids.turasadventure.com/texas/region/houston/): 62 open bids
-- [Austin / Waco / Central](https://bids.turasadventure.com/texas/region/austin-central-texas/): 71 open bids
-- [San Antonio](https://bids.turasadventure.com/texas/region/san-antonio/): 42 open bids
-- [South Texas / RGV](https://bids.turasadventure.com/texas/region/south-texas-rgv/): 18 open bids
-- [East Texas](https://bids.turasadventure.com/texas/region/east-texas/): 20 open bids
-- [West Texas / Panhandle](https://bids.turasadventure.com/texas/region/west-texas-panhandle/): 37 open bids
+- [Austin / Waco / Central](https://bids.turasadventure.com/texas/region/austin-central-texas/): 75 open bids
+- [San Antonio](https://bids.turasadventure.com/texas/region/san-antonio/): 43 open bids
+- [South Texas / RGV](https://bids.turasadventure.com/texas/region/south-texas-rgv/): 21 open bids
+- [East Texas](https://bids.turasadventure.com/texas/region/east-texas/): 21 open bids
+- [West Texas / Panhandle](https://bids.turasadventure.com/texas/region/west-texas-panhandle/): 42 open bids
 
 ## Cities and counties with the most open bids
 
 - [Harris County](https://bids.turasadventure.com/texas/harris-county/): 44 open bids
 - [San Antonio](https://bids.turasadventure.com/texas/san-antonio/): 32 open bids
 - [Dallas](https://bids.turasadventure.com/texas/dallas/): 31 open bids
-- [Austin](https://bids.turasadventure.com/texas/austin/): 21 open bids
+- [Austin](https://bids.turasadventure.com/texas/austin/): 22 open bids
 - [Waco](https://bids.turasadventure.com/texas/waco/): 13 open bids
-- [Fort Worth](https://bids.turasadventure.com/texas/fort-worth/): 10 open bids
 - [Williamson County](https://bids.turasadventure.com/texas/williamson-county/): 9 open bids
+- [Fort Worth](https://bids.turasadventure.com/texas/fort-worth/): 9 open bids
+- [Amarillo](https://bids.turasadventure.com/texas/amarillo/): 7 open bids
 - [Arlington](https://bids.turasadventure.com/texas/arlington/): 7 open bids
 - [Brownsville](https://bids.turasadventure.com/texas/brownsville/): 6 open bids
-- [Amarillo](https://bids.turasadventure.com/texas/amarillo/): 6 open bids
 - [Brazoria County](https://bids.turasadventure.com/texas/brazoria-county/): 5 open bids
 - [Travis County](https://bids.turasadventure.com/texas/travis-county/): 5 open bids
 - [Liberty Hill](https://bids.turasadventure.com/texas/liberty-hill/): 4 open bids
