@@ -146,25 +146,47 @@ HEAD = """<meta name="theme-color" content="#0b2239"><link rel="icon" href="/ass
 <link rel="preload" href="/assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css">"""
 TOP = f"""<header class="nav"><div class="wrap nav-in">{LOGO}<nav class="nav-links" aria-label="Main">{NAV_LINKS}</nav><a class="btn btn-sm" href="/#join">Free 4-week pilot</a>
 <details class="nav-menu"><summary aria-label="Menu"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></summary><div>{NAV_LINKS}</div></details></div></header>"""
+FOOT_TRADES = " · ".join(f'<a href="/texas/{s}/">{n}</a>' for s, n in [
+    ("mowing-landscaping", "Mowing"), ("tree-trimming", "Tree trimming"), ("litter-hauling", "Litter and hauling"),
+    ("janitorial", "Janitorial"), ("construction", "Construction"), ("hvac-plumbing-electrical", "HVAC, plumbing, electrical"),
+    ("supplies-equipment", "Supplies"), ("it-professional-services", "IT and professional services")])
 FOOT = f"""<footer class="foot"><div class="wrap"><div class="foot-top">{LOGO}<div class="foot-links"><a href="/">Home</a><a href="/texas/">All Texas bids</a><a href="/bid-help/">Bid help</a><a href="/app/">Subscriber login</a><a href="mailto:digest@turasadventure.com">digest@turasadventure.com</a></div></div>
+<p class="foot-trades">Texas bids by trade: {FOOT_TRADES}</p>
 <p class="foot-ask">Please provide feedback and new ideas at <a href="mailto:turassupport@turasadventure.com">turassupport@turasadventure.com</a></p>
 <div class="foot-legal"><div>Turas, Austin, Texas. Bid details come from the agencies' own public postings and can change. Always check the official solicitation before you bid.</div></div></div></footer>"""
 
 
 
-def page(path: str, title: str, desc: str, crumbs: list[tuple[str, str]], body: str, noindex: bool = False) -> str:
+def clip(s: str, n: int) -> str:
+    """Shorten to n characters at a word break, for titles and descriptions."""
+    s = " ".join(s.split())
+    if len(s) <= n:
+        return s
+    return s[:n - 1].rsplit(" ", 1)[0].rstrip(" ,;:-–(&") + "…"
+
+
+def page(path: str, title: str, desc: str, crumbs: list[tuple[str, str]], body: str, noindex: bool = False,
+         main_ld: dict | None = None) -> str:
     url = f"{BASE}{path}"
     crumb_html = " › ".join(f'<a href="{u}">{E(n)}</a>' for n, u in crumbs)
-    ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "position": i + 1, "name": n, "item": f"{BASE}{u}"} for i, (n, u) in enumerate(crumbs)]}
+    webpage = {"@type": "WebPage" if noindex or main_ld else "CollectionPage", "@id": f"{url}#page", "url": url,
+               "name": title, "description": desc, "inLanguage": "en-US",
+               "isPartOf": {"@id": f"{BASE}/#website"}, "publisher": {"@id": f"{BASE}/#org"},
+               "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [
+                   {"@type": "ListItem", "position": i + 1, "name": n, "item": f"{BASE}{u}"} for i, (n, u) in enumerate(crumbs)]}}
+    if main_ld:
+        webpage["mainEntity"] = main_ld
+    ld = {"@context": "https://schema.org", "@graph": [webpage]}
     robots = '<meta name="robots" content="noindex,follow">' if noindex else ""
     head, layout, rest = body.partition('<div class="layout">')   # heading goes in the navy band, the rest below it
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">{robots}
 <link rel="canonical" href="{url}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
-<meta property="og:url" content="{url}"><meta property="og:type" content="website"><meta property="og:image" content="{BASE}/assets/og.jpg">
-<script type="application/ld+json">{json.dumps(ld)}</script>
+<meta property="og:url" content="{url}"><meta property="og:type" content="website"><meta property="og:site_name" content="Turas">
+<meta property="og:locale" content="en_US"><meta property="og:image" content="{BASE}/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")}</script>
 {HEAD}</head><body>
 {TOP}
 <div class="pagehead"><div class="wrap"><div class="crumbs">{crumb_html}</div>
@@ -220,6 +242,63 @@ def link_list(links: list[tuple[str, str, int]]) -> str:
     return '<ul class="links">' + "".join(f'<li><a href="{u}">{E(n)} <span>{c}</span></a></li>' for n, u, c in links) + "</ul>"
 
 
+# Date the hand-written pages (bid help, samples) last changed. Bump it when you edit them.
+STATIC_MOD = "2026-12-17"
+
+
+def llms_txt(total: int, today: str, by_trade, by_region, places, place_names) -> str:
+    """/llms.txt: a plain summary of the site for AI assistants (llmstxt.org format)."""
+    trades = "\n".join(f"- [{m.TRADES[t][0]} bids]({BASE}/texas/{TRADE_SLUG[t]}/): {len(by_trade[t])} open {TRADE_NOUN[t]} bids"
+                       for t in m.TRADES)
+    regions = "\n".join(f"- [{m.REGIONS[r][0]}]({BASE}/texas/region/{REGION_SLUG[r]}/): {len(by_region[r])} open bids"
+                        for r in m.REGIONS)
+    top = sorted(places.items(), key=lambda kv: -len(kv[1]))[:15]
+    cities = "\n".join(f"- [{place_names[s]}]({BASE}/texas/{s}/): {len(v)} open bids" for s, v in top)
+    return f"""# Turas
+
+> Turas (Turas Adventure) lists open Texas government bids, RFPs and RFQs from the state bid board (ESBD), TxDOT, universities and the larger city and county portals, and emails subscribers the new ones for their trade and area every Monday. {total} bids were open on {today}. The pages are rebuilt every morning.
+
+Turas is a small Texas business. It is not a government agency and does not accept bids. The agency's own posting is always the authority, so check the official solicitation before bidding.
+
+Public pages show each open bid's title, agency, location and due date, and up to 3 bids per list. The description, contacts and the link to the bid documents are for subscribers, who sign in at {BASE}/app/.
+
+## Services and prices
+
+- Texas Bid Digest: $29 a month, first 4 weeks free. A Monday email of open bids that match your trades and service areas, plus search on the website.
+- Turas HVAC: $29 a month, free during the pilot. Federal HVAC, boiler and chiller bids nationwide from SAM.gov, plus Texas HVAC bids.
+- Surplus Deal Alerts: $19 a month, free while we build a track record. The best-margin Texas government surplus lots each morning, for resellers.
+- Turas Early Warning: $19 a month, free during the pilot. Public contracts ending in the next 15 months, so you can get ready before they are rebid.
+- Bid help, done for you: bid response package $450, HUB Subcontracting Plan $250, capability statement $150, bid desk $299 a month. You review, sign and submit.
+
+Free pilot signup: {BASE}/#join
+Feedback and questions: turassupport@turasadventure.com
+
+## Main pages
+
+- [Home]({BASE}/): what Turas does, prices and signup
+- [All open Texas bids]({BASE}/texas/): by trade, area, city, county and agency
+- [Bid help]({BASE}/bid-help/): done-for-you bid responses, HUB plans and capability statements
+- [Sample Monday digest]({BASE}/sample.html): what the weekly email looks like
+- [Sample Early Warning report]({BASE}/early-warning-sample.html): contracts coming up for rebid
+
+## Texas bids by trade
+
+{trades}
+
+## Texas bids by area
+
+{regions}
+
+## Cities and counties with the most open bids
+
+{cities}
+
+## Optional
+
+- [Sitemap]({BASE}/sitemap.xml): every public page, including one page per open bid at /texas/bid/<id>/
+"""
+
+
 # ---- build ---------------------------------------------------------------------------------
 def build(bids: list[dict], out: pathlib.Path, now: datetime) -> dict:
     bids = sorted((enrich(b) for b in bids), key=lambda b: b["_due"])
@@ -229,15 +308,17 @@ def build(bids: list[dict], out: pathlib.Path, now: datetime) -> dict:
     if root.exists():
         shutil.rmtree(root)
     root.mkdir(parents=True)
-    pages: list[tuple[str, int]] = []   # (path, priority*10) for the sitemap
+    pages: list[tuple[str, int, str]] = []   # (path, priority*10, lastmod) for the sitemap
     today = now.strftime("%B %-d, %Y")
 
-    def write(path: str, content: str, pri: int = 5):
+    lastmod = now.astimezone(CT).strftime("%Y-%m-%d")
+
+    def write(path: str, content: str, pri: int = 5, mod: str | None = None):
         f = out / path.lstrip("/") / "index.html"
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(content)
         if 'content="noindex' not in content:
-            pages.append((path, pri))
+            pages.append((path, pri, mod or lastmod))
 
     by_trade = defaultdict(list)
     by_place = defaultdict(list)
@@ -390,11 +471,21 @@ def build(bids: list[dict], out: pathlib.Path, now: datetime) -> dict:
 {"<h2>Similar open bids</h2>" + bid_list(related, now) if related else ""}
 </main>{side(trade)}</div>"""
         due_s = b["_due"].strftime("%b %-d, %Y")
-        where = f" in {b['_place']}" if b["_place"] else ""
+        where = f" in {b['_place']}, Texas" if b["_place"] else " in Texas"
         p = f"/texas/bid/{b['id']}/"
-        write(p, page(p, f"{b['_title'][:70]} | {b['_agency'][:40]} | Turas",
-                      f"{b['_agency']} bid{where}: {b['_title'][:110]}. Due {due_s}.",
-                      [("Home", "/"), ("Texas bids", "/texas/"), (b["_title"][:50], p)], body), 4)
+        seen = b.get("first_seen_at") or b.get("posted_at")
+        demand = {"@type": "Demand", "name": b["_title"], "url": f"{BASE}{p}", "validThrough": b["_due"].isoformat(),
+                  "areaServed": {"@type": "Place", "name": f"{b['_place']}, Texas" if b["_place"] else "Texas"},
+                  "seller": {"@type": "GovernmentOrganization", "name": b["_agency"]}}
+        if b.get("posted_at"):
+            demand["validFrom"] = datetime.fromisoformat(b["posted_at"]).astimezone(CT).isoformat()
+        if trade:
+            demand["category"] = TRADE_NOUN[trade]
+        what = clip(f"{b['_agency']} bid{where}: {b['_title']}", 125)
+        write(p, page(p, f"{clip(b['_title'] + ' – ' + b['_agency'], 62)} | Turas",
+                      f"{what}{'' if what.endswith('…') else '.'} Due {due_s}.",
+                      [("Home", "/"), ("Texas bids", "/texas/"), (clip(b["_title"], 50), p)], body, main_ld=demand), 4,
+              datetime.fromisoformat(seen).astimezone(CT).strftime("%Y-%m-%d") if seen else None)
         manifest[str(b["id"])] = {"title": b["_title"], "agency": b["_agency"], "trade": trade, "closed": None}
 
     # closed bids: keep a noindex page for a while so old links and search results land somewhere useful
@@ -416,13 +507,15 @@ def build(bids: list[dict], out: pathlib.Path, now: datetime) -> dict:
     manifest_path.write_text(json.dumps(manifest, indent=0, sort_keys=True))
 
     # sitemap and robots
-    static = [("/", 10), ("/sample.html", 5), ("/bid-help/", 8)]
-    lastmod = now.strftime("%Y-%m-%d")
-    urls = "".join(f"<url><loc>{BASE}{p}</loc><lastmod>{lastmod}</lastmod><priority>{pri / 10:.1f}</priority></url>"
-                   for p, pri in static + sorted(pages, key=lambda x: (-x[1], x[0])))
+    # The home page changes every day (open-bid count); the hand-written pages carry their own date.
+    static = [("/", 10, lastmod), ("/bid-help/", 8, STATIC_MOD), ("/sample.html", 5, STATIC_MOD),
+              ("/early-warning-sample.html", 4, STATIC_MOD)]
+    urls = "\n".join(f"<url><loc>{BASE}{p}</loc><lastmod>{mod}</lastmod><priority>{pri / 10:.1f}</priority></url>"
+                     for p, pri, mod in static + sorted(pages, key=lambda x: (-x[1], x[0])))
     (out / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n'
-                                     f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
+                                     f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n')
     (out / "robots.txt").write_text(f"User-agent: *\nDisallow: /app/\nDisallow: /unsubscribe.html\n\nSitemap: {BASE}/sitemap.xml\n")
+    (out / "llms.txt").write_text(llms_txt(len(bids), today, by_trade, by_region, places, place_names))
     return {"bids": len(bids), "pages": len(pages), "places": len(places), "agencies": len(agencies),
             "closed_pages": sum(1 for v in manifest.values() if v["closed"])}
 
