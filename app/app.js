@@ -335,57 +335,67 @@ async function viewSurplus(el) {
 // ---------- Early warning ----------
 async function viewEarly(el) {
   if (!has("early_warning")) return locked(el, "early_warning", "See contracts before they're rebid");
-  el.innerHTML = '<div class="head"><h1>Contracts coming up for rebid</h1></div><div class="skeleton"></div>';
-  const { data, error } = await sb.from("early_signals")
-    .select("signal_type,agency,city,title,vendor,amount,rebid_estimate,trades,matter_file,url,raw").order("rebid_estimate").limit(5000);
-  if (error) { el.innerHTML = '<div class="empty">Couldn\'t load contracts. Refresh to try again.</div>'; return; }
-  const today = new Date().toISOString().slice(0, 10);
-  const groups = new Map();
-  for (const r of data) {
-    const ends = r.raw?.ends;
-    if (r.signal_type !== "expiring" || !ends || ends < today) continue;
-    const key = `${r.agency}|${r.matter_file || r.title}`;
-    const g = groups.get(key) || { ...r, ends, vendors: [] };
-    if (r.vendor && !g.vendors.includes(r.vendor)) g.vendors.push(r.vendor);
-    groups.set(key, g);
-  }
-  const all = [...groups.values()].sort((a, b) => a.ends.localeCompare(b.ends));
-  const cities = [...new Set(all.map((g) => g.city || g.agency).filter(Boolean))].sort();
-  const trades = [...new Set(all.flatMap((g) => g.trades || []))].sort();
-  const f = Object.assign({ city: "", trade: "", months: "15" }, store.get("ewFilters", {}));
+  const f = Object.assign({ q: "", agency: "", trade: "", months: "15" }, store.get("ewFilters", {}));
   el.innerHTML = `
     <div class="head"><div><h1>Contracts coming up for rebid</h1>
-      <p class="muted small">Public contracts ending soon, who holds them and their authorized amount. The replacement is usually advertised 3 to 5 months before the end date.</p></div></div>
-    <form class="filters" id="ef" style="grid-template-columns:repeat(3,1fr)">
-      <div><label for="e-city">City / agency</label><select id="e-city"><option value="">All</option>${opts(Object.fromEntries(cities.map((c) => [c, c])), f.city)}</select></div>
-      <div><label for="e-trade">Trade</label><select id="e-trade"><option value="">All trades</option>${opts(Object.fromEntries(trades.map((t) => [t, EW_TRADES[t] || t])), f.trade)}</select></div>
+      <p class="muted small">State agency and city contracts ending soon, who holds them and what they're worth. The replacement is usually advertised 3 to 5 months before the end date.</p></div></div>
+    <form class="filters" id="ef" style="grid-template-columns:1.6fr 1.3fr 1.3fr 1fr">
+      <div class="search"><label for="e-q">Search contracts</label><input id="e-q" type="search" placeholder="e.g. mowing, janitorial, HVAC" value="${esc(f.q)}"></div>
+      <div><label for="e-agency">Agency or city</label><input id="e-agency" type="search" placeholder="e.g. TxDOT, Austin" value="${esc(f.agency)}"></div>
+      <div><label for="e-trade">Trade</label><select id="e-trade"><option value="">All trades</option>${opts(EW_TRADES, f.trade)}</select></div>
       <div><label for="e-months">Ending within</label><select id="e-months">${opts({ 4: "4 months", 9: "9 months", 15: "15 months" }, String(f.months))}</select></div>
     </form>
     <div class="count"><span id="ecount"></span></div><div class="list" id="elist"></div>
+    <div class="more"><button class="btn ghost" id="emore" hidden>Show more</button></div>
     <p class="small muted">End dates can change if a contract is extended. Informational only; confirm details with the agency before bidding.</p>`;
-  function draw() {
-    const v = { city: $("#e-city").value, trade: $("#e-trade").value, months: $("#e-months").value };
+  const EPAGE = 150;
+  let offset = 0, seq = 0, groups = new Map();
+  async function load(reset) {
+    const my = ++seq;
+    const v = { q: $("#e-q").value, agency: $("#e-agency").value, trade: $("#e-trade").value, months: $("#e-months").value };
     store.set("ewFilters", v);
+    if (reset) { offset = 0; groups = new Map(); $("#elist").innerHTML = '<div class="skeleton"></div><div class="skeleton"></div>'; }
+    const today = new Date().toISOString().slice(0, 10);
     const cutoff = new Date(Date.now() + Number(v.months) * 30.5 * DAY).toISOString().slice(0, 10);
-    const rows = all.filter((g) => g.ends <= cutoff && (!v.city || (g.city || g.agency) === v.city) && (!v.trade || (g.trades || []).includes(v.trade)));
-    const total = rows.reduce((s, g) => s + (Number(g.amount) || 0), 0);
-    $("#ecount").textContent = `${rows.length} contract${rows.length === 1 ? "" : "s"}${total ? ` · ${money(total)} authorized` : ""}`;
-    $("#elist").innerHTML = rows.length ? rows.map((g) => {
-      const raw = g.raw || {};
-      const url = safeUrl(g.url);
-      const holders = g.vendors.length > 1 ? `${g.vendors.length} vendors (${g.vendors.map(nice).join(", ")})` : nice(g.vendors[0]) || "Holder not listed";
-      const months = Math.max(0, Math.round((new Date(g.ends) - Date.now()) / (30.5 * DAY)));
-      return `<article class="item"><div>
-          <h3>${esc(nice(g.title))}</h3>
-          <div class="meta"><span>${esc(g.agency || "")}</span><span>Held by ${esc(holders)}</span></div>
-          <div class="small muted">${money(g.amount) ? `Authorized ${money(g.amount)}` : ""}${money(raw.spent_to_date) ? ` · spent ${money(raw.spent_to_date)} so far` : ""}${raw.solicitation ? ` · original solicitation ${esc(raw.solicitation)}` : ""}${url ? ` · <a href="${esc(url)}" target="_blank" rel="noopener">source record</a>` : ""}</div>
-          <div>${(g.trades || []).map((t) => `<span class="pill">${esc(EW_TRADES[t] || t)}</span>`).join("")}</div>
-        </div><div class="side"><div class="due">Ends ${esc(new Date(g.ends + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }))}</div>
-          <span class="pill ${months <= 4 ? "hot" : months <= 9 ? "warm" : ""}">${months <= 0 ? "This month" : `${months} mo`}</span></div></article>`;
-    }).join("") : '<div class="empty">No contracts match. Try a wider window or all trades.</div>';
+    let q = sb.from("early_signals").select("agency,city,title,vendor,amount,trades,matter_file,url,raw", { count: "exact" })
+      .eq("signal_type", "expiring").gte("raw->>ends", today).lte("raw->>ends", cutoff)
+      .order("raw->>ends", { ascending: true }).order("id", { ascending: true }).range(offset, offset + EPAGE - 1);
+    if (like(v.q)) q = q.ilike("title", `%${like(v.q)}%`);
+    if (like(v.agency)) q = q.or(`agency.ilike.%${like(v.agency)}%,city.ilike.%${like(v.agency)}%`);
+    if (EW_TRADES[v.trade]) q = q.contains("trades", [v.trade]);
+    const { data, count, error } = await q;
+    if (my !== seq) return;
+    if (error) { console.error(error); $("#elist").innerHTML = '<div class="empty">Couldn\'t load contracts. Refresh to try again.</div>'; return; }
+    for (const r of data) {
+      const key = `${r.agency}|${r.matter_file || r.title}`;
+      const g = groups.get(key) || { ...r, ends: r.raw?.ends, vendors: [] };
+      if (r.vendor && !g.vendors.includes(r.vendor)) g.vendors.push(r.vendor);
+      groups.set(key, g);
+    }
+    offset += data.length;
+    $("#ecount").textContent = `${groups.size.toLocaleString()} contract${groups.size === 1 ? "" : "s"} shown`
+      + (count > offset ? ` · more to load` : "");
+    $("#emore").hidden = offset >= (count ?? 0);
+    $("#elist").innerHTML = groups.size ? [...groups.values()].map(ewRow).join("") : '<div class="empty">No contracts match. Try a wider window or all trades.</div>';
   }
-  $("#ef").addEventListener("input", draw);
-  draw();
+  let timer;
+  $("#ef").addEventListener("input", (e) => { clearTimeout(timer); timer = setTimeout(() => load(true), e.target.tagName === "SELECT" ? 0 : 350); });
+  $("#ef").addEventListener("submit", (e) => { e.preventDefault(); load(true); });
+  $("#emore").addEventListener("click", () => load(false));
+  load(true);
+}
+function ewRow(g) {
+  const raw = g.raw || {};
+  const url = safeUrl(g.url);
+  const holders = g.vendors.length > 1 ? `${g.vendors.length} vendors (${g.vendors.map(nice).join(", ")})` : nice(g.vendors[0]) || "Holder not listed";
+  const months = Math.max(0, Math.round((new Date(g.ends) - Date.now()) / (30.5 * DAY)));
+  return `<article class="item"><div>
+      <h3>${esc(nice(g.title))}</h3>
+      <div class="meta"><span>${esc(g.agency || "")}</span><span>Held by ${esc(holders)}</span></div>
+      <div class="small muted">${money(g.amount) ? `Authorized ${money(g.amount)}` : ""}${money(raw.spent_to_date) ? ` · spent ${money(raw.spent_to_date)} so far` : ""}${raw.solicitation ? ` · original solicitation ${esc(raw.solicitation)}` : ""}${url ? ` · <a href="${esc(url)}" target="_blank" rel="noopener">source record</a>` : ""}</div>
+      <div>${(g.trades || []).map((t) => `<span class="pill">${esc(EW_TRADES[t] || t)}</span>`).join("")}</div>
+    </div><div class="side"><div class="due">Ends ${esc(new Date(g.ends + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }))}</div>
+      <span class="pill ${months <= 4 ? "hot" : months <= 9 ? "warm" : ""}">${months <= 0 ? "This month" : `${months} mo`}</span></div></article>`;
 }
 
 // ---------- Account ----------
