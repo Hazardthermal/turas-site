@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /app/
+Disallow: /unsubscribe.html
+
+Sitemap: https://bids.turasadventure.com/sitemap.xml
