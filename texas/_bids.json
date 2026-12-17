@@ -792,7 +792,7 @@
 },
 "203": {
 "agency": "Tx Dept Crim. Justice/inst Div",
-"closed": null,
+"closed": "2026-12-17T21:15:59.602900+00:00",
 "due": "2026-12-17T15:00:00-06:00",
 "title": "Carbon Steel Sheets",
 "trade": null
@@ -806,7 +806,7 @@
 },
 "205": {
 "agency": "Texas Department of Transportation",
-"closed": null,
+"closed": "2026-12-17T21:15:59.602900+00:00",
 "due": "2026-12-17T15:00:00-06:00",
 "title": "Parts Washer Rental, Maintenance, Repair and Waste Disposal Services",
 "trade": "litter_debris"
