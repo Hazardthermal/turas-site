@@ -316,8 +316,11 @@ form.addEventListener("submit", async (e) => {
   try {
     const r = await fetch(ENDPOINT, { method: "POST",
       headers: { "Content-Type": "application/json", "Authorization": "Bearer " + ANON, "apikey": ANON },
-      body: JSON.stringify(body) });
+      body: JSON.stringify({ ...body, billing_test: new URLSearchParams(location.search).get("billing") === "test" }) });
     if (!r.ok) throw new Error(r.status);
+    const data = await r.json();
+    // Paid plans: the free month starts in Stripe Checkout (card required).
+    if (data.checkout_url) { msg.textContent = "Taking you to secure checkout…"; location.href = data.checkout_url; return; }
     form.reset(); picked.clear(); drawChips(); places.hidden = true;
     msg.style.color = "#1b7f3b";
     msg.textContent = "You're in. Your first email arrives next Monday from digest@turasadventure.com.";
