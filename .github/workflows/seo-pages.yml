@@ -1,0 +1,34 @@
+name: seo-pages
+# Rebuilds the public bid pages under /texas/ (plus sitemap.xml and robots.txt) every morning,
+# after the data jobs in Hazardthermal/claude have loaded the day's bids.
+on:
+  schedule:
+    - cron: "50 12 * * *"   # 6:50 AM Central
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: seo-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python tools/build_seo.py --out .
+      - name: Commit changes
+        run: |
+          git config user.name "turas-bot"
+          git config user.email "turas-bot@users.noreply.github.com"
+          git add -A texas sitemap.xml robots.txt
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -q -m "Daily bid pages $(date -u +%F)"
+          git push
