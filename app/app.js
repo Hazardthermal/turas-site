@@ -47,7 +47,7 @@ const PRODUCTS = {
   tx_digest: { name: "Texas Bid Digest", price: "$29/mo", blurb: "Every open Texas bid for your trades, in one email each Monday, plus full search here." },
   surplus_alerts: { name: "Surplus deal alerts", price: "$19/mo", blurb: "Government surplus auctions closing soon across Texas: vehicles, equipment, computers and more." },
   early_warning: { name: "Early-warning contracts", price: "$19/mo add-on", blurb: "Public contracts ending in the next 15 months, who holds them now and what they're worth, so you're ready before the rebid." },
-  niche_feed: { name: "National HVAC bid feed", price: "", blurb: "HVAC, refrigeration and boiler bids from federal and large-city portals." },
+  niche_feed: { name: "National HVAC bid feed", price: "$29/mo", blurb: "HVAC, refrigeration and boiler bids from federal and large-city portals." },
 };
 const EW_TRADES = {
   roofing: "Roofing", hvac: "HVAC", janitorial: "Janitorial and cleaning", landscaping: "Mowing and grounds", tree: "Tree work",
