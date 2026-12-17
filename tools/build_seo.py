@@ -68,7 +68,8 @@ def load_bids(path: str | None) -> list[dict]:
     if not SERVICE_KEY:
         sys.exit("SUPABASE_SERVICE_KEY is not set (Settings > Secrets and variables > Actions)")
     r = requests.post(f"{SUPABASE_URL}/rest/v1/rpc/public_open_bids", json={}, timeout=60,
-                      headers={"apikey": SERVICE_KEY, "Authorization": f"Bearer {SERVICE_KEY}"})
+                      # new-style sb_secret_ keys go in apikey only; legacy service_role JWTs also as Bearer
+                      headers={"apikey": SERVICE_KEY, **({"Authorization": f"Bearer {SERVICE_KEY}"} if SERVICE_KEY.startswith("eyJ") else {})})
     r.raise_for_status()
     return r.json()
 
