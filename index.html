@@ -5,126 +5,125 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Turas – Texas government bids and surplus deals, delivered weekly</title>
 <meta name="description" content="Every open Texas government bid that matches your trade, in one weekly email. Plus daily government surplus deals for resellers.">
-<style>
-  :root { --navy:#1F4E79; --gold:#F2A900; --ink:#1d2733; --muted:#5b6675; --bg:#F4F6F9; }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; color:var(--ink); background:#fff; line-height:1.5; }
-  .wrap { max-width:1040px; margin:0 auto; padding:0 20px; }
-  header { background:var(--navy); color:#fff; padding:56px 0 64px; }
-  .brand { color:var(--gold); font-weight:700; letter-spacing:2px; font-size:14px; }
-  h1 { font-size:40px; line-height:1.15; margin:12px 0 12px; max-width:760px; }
-  header p { font-size:19px; color:#DDE6F0; max-width:680px; margin:0 0 28px; }
-  .btn { display:inline-block; background:var(--gold); color:#1d2733; font-weight:700; padding:14px 22px; border-radius:6px; text-decoration:none; border:0; font-size:16px; cursor:pointer; }
-  .btn.secondary { background:transparent; color:#fff; border:2px solid #fff; margin-left:10px; }
-  section { padding:56px 0; }
-  h2 { font-size:28px; margin:0 0 8px; }
-  .lead { color:var(--muted); font-size:17px; margin:0 0 28px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; }
-  .card { border:1px solid #E1E6ED; border-radius:10px; padding:24px; background:#fff; }
-  .card h3 { margin:0 0 6px; font-size:21px; color:var(--navy); }
-  .price { font-size:15px; color:var(--muted); margin-bottom:12px; }
-  .price b { color:var(--ink); font-size:20px; }
-  .card ul { padding-left:18px; margin:0; }
-  .card li { margin:6px 0; }
-  .alt { background:var(--bg); }
-  .steps { counter-reset:s; list-style:none; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; }
-  .steps li { background:#fff; border-radius:10px; padding:20px; border:1px solid #E1E6ED; }
-  .steps li::before { counter-increment:s; content:counter(s); display:block; background:var(--navy); color:#fff; width:28px; height:28px; border-radius:50%; text-align:center; line-height:28px; font-weight:700; margin-bottom:8px; }
-  form { background:#fff; border:1px solid #E1E6ED; border-radius:10px; padding:28px; max-width:760px; }
-  label { display:block; font-weight:600; margin:14px 0 6px; }
-  input[type=text], input[type=email] { width:100%; padding:11px 12px; border:1px solid #C9D1DC; border-radius:6px; font-size:16px; }
-  .checks { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:6px 14px; }
-  .checks label { font-weight:400; margin:0; display:flex; gap:8px; align-items:flex-start; }
-  .hp { position:absolute; left:-9999px; }
-  .small { font-size:13px; color:var(--muted); }
-  #msg { margin-top:14px; font-weight:600; }
-  .catgroups { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:12px; }
-  .catgroup { border:1px solid #E1E6ED; border-radius:8px; padding:10px 12px; }
-  .catgroup h4 { margin:0 0 6px; font-size:14px; color:var(--navy); display:flex; justify-content:space-between; align-items:center; }
-  .catgroup h4 button { background:none; border:0; color:var(--navy); font-size:12px; text-decoration:underline; cursor:pointer; padding:0; }
-  .catgroup label, .seg label, .opts label { font-weight:400; margin:3px 0; display:flex; gap:8px; align-items:flex-start; }
-  .seg { display:flex; gap:22px; flex-wrap:wrap; }
-  .opts { margin-top:12px; }
-  .search { position:relative; margin-top:12px; }
-  .search input { width:100%; padding:11px 12px; border:1px solid #C9D1DC; border-radius:6px; font-size:16px; }
-  .suggest { position:absolute; left:0; right:0; top:100%; background:#fff; border:1px solid #C9D1DC; border-top:0; border-radius:0 0 6px 6px; z-index:5; max-height:260px; overflow:auto; }
-  .suggest:empty { display:none; }
-  .suggest div { padding:8px 12px; cursor:pointer; }
-  .suggest div:hover, .suggest div.on { background:#EEF3F9; }
-  .suggest small { color:var(--muted); }
-  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
-  .chip { background:#E8F0F8; color:var(--navy); border-radius:16px; padding:4px 6px 4px 12px; font-size:14px; display:inline-flex; align-items:center; gap:4px; }
-  .chip button { background:none; border:0; cursor:pointer; color:var(--navy); font-size:16px; line-height:1; padding:0 4px; }
-  footer { background:#0f2a44; color:#b8c6d6; padding:28px 0; font-size:13px; }
-  footer a { color:#fff; }
-  @media (max-width:600px){ h1{font-size:30px;} .btn.secondary{margin:10px 0 0;} }
-</style>
+<link rel="canonical" href="https://bids.turasadventure.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Turas">
+<meta property="og:title" content="Every Texas government bid for your trade, in one email a week">
+<meta property="og:description" content="We check the state's bid board and the largest city and county portals every day, so you only see bids you can actually win, sorted by deadline.">
+<meta property="og:url" content="https://bids.turasadventure.com/">
+<meta property="og:image" content="https://bids.turasadventure.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b2239">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/icon-192.png">
+<link rel="preload" href="/assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <div class="brand">TURAS</div>
-    <h1>Every Texas government bid for your trade, in one email a week.</h1>
-    <p>We check the state's bid board and the largest city and county portals every day, so you only see bids you can actually win, sorted by deadline.</p>
-    <a class="btn" href="#join">Join the free pilot</a>
-    <a class="btn secondary" href="#sample">See a sample</a>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="/" aria-label="Turas home"><svg width="30" height="20" viewBox="0 0 30 20" aria-hidden="true"><path d="M3 17 15 5l12 12" fill="none" stroke="#F2A900" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>TURAS</a>
+    <nav class="nav-links" aria-label="Main"><a href="/texas/">Texas bids</a><a href="/bid-help/">Bid help</a><a href="/app/">Subscriber login</a></nav>
+    <a class="btn btn-sm" href="/#join">Free 4-week pilot</a>
+    <details class="nav-menu"><summary aria-label="Menu"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></summary><div><a href="/texas/">Texas bids</a><a href="/bid-help/">Bid help</a><a href="/app/">Subscriber login</a></div></details>
   </div>
 </header>
 
-<section>
+<section class="hero">
+  <div class="hero-map" aria-hidden="true"><img class="hero-poster" src="/assets/hero-poster.webp" alt="" width="900" height="693" decoding="async"></div>
+  <nav class="hero-pins" aria-label="Open bids by city"></nav>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <h1>Every Texas government bid for your trade, <em>in one email a week.</em></h1>
+      <p>We check the state's bid board and the largest city and county portals every day, so you only see bids you can actually win, sorted by deadline.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#join">Join the free pilot</a>
+        <a class="btn btn-ghost" href="#sample">See a sample</a>
+      </div>
+      <p class="hero-stat" id="stat" hidden><span class="live"></span><span><b id="stat-n"></b> open Texas bids today. <a href="/texas/">Browse them</a></span></p>
+    </div>
+  </div>
+  <p class="hero-note">Each light is a place with open bids today. Click one to see them.</p>
+</section>
+
+<section class="sec" id="services">
   <div class="wrap">
-    <h2>Three services</h2>
+    <h2>Four services</h2>
     <p class="lead">All free while we prove them. No card needed to join.</p>
-    <div class="grid">
-      <div class="card">
+    <div class="services">
+      <div class="svc">
+        <div class="svc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
         <h3>Texas Bid Digest</h3>
         <div class="price"><b>Free for 4 weeks</b>, then $29/month. Cancel any time.</div>
-        <ul>
+        <ul class="ticks">
           <li>Open bids matched to your trades and service areas</li>
           <li>State agencies, TxDOT, universities, and major cities and counties</li>
           <li>Deadlines in Central time, with direct links to each posting</li>
           <li>Short plain-English note on what each bid covers</li>
         </ul>
       </div>
-      <div class="card">
+      <div class="svc">
+        <div class="svc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg></div>
         <h3>Surplus Deal Alerts</h3>
         <div class="price"><b>Free while we build a public track record</b>, then $19/month.</div>
-        <ul>
+        <ul class="ticks">
           <li>The 10 best-margin Texas government surplus lots each morning</li>
           <li>Estimated resale value, buyer premium and freight already counted</li>
           <li>Equipment, vehicles, tools and electronics</li>
           <li>For resellers, flippers and small dealers</li>
         </ul>
       </div>
-      <div class="card">
+      <div class="svc">
+        <div class="svc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
         <h3>Turas Early Warning</h3>
         <div class="price"><b>Free during the pilot</b>, then $19/month as an add-on to the digest.</div>
-        <ul>
+        <ul class="ticks">
           <li>Public contracts ending in the next 15 months, so you can get ready before the rebid</li>
           <li>Who holds each one now, what it's worth and when it's likely to be rebid</li>
           <li>Austin city contracts plus every competitively awarded Texas state contract over $100k</li>
-          <li><a href="early-warning-sample.html" style="color:var(--navy);font-weight:600">See a sample &rarr;</a></li>
+          <li class="plain"><a class="arrow" href="early-warning-sample.html">See a sample</a></li>
         </ul>
+      </div>
+    </div>
+
+    <div class="feature" id="hvac">
+      <div>
+        <span class="tag">Premium</span>
+        <h3>Turas HVAC</h3>
+        <p class="sub">Nationwide HVAC, refrigeration and boiler bids</p>
+        <p>Every federal HVAC, boiler and chiller bid in the country from SAM.gov, plus Texas city, county and state HVAC bids. It comes as its own section of your Monday email.</p>
+        <div class="price"><b>Free during the pilot</b>, then $29/month.</div>
+        <a class="btn" href="#join" data-pick="niche_feed">Join the free pilot</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>About 100</b><span>open bids at any one time</span></div>
+        <div class="stat"><b>Around 35</b><span>new bids a day</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="alt" id="sample">
-  <div class="wrap">
-    <h2>What a digest looks like</h2>
-    <p class="lead">A real week for a grounds and janitorial contractor: 15 open bids across state agencies, TxDOT, cities and universities.</p>
-    <ol class="steps">
-      <li><b>TRS Landscape Services</b><br><span class="small">Teacher Retirement System · Austin · due Dec 23</span></li>
-      <li><b>TxDOT right-of-way mowing</b><br><span class="small">Freestone, Milam and Leon counties · due Jan 12</span></li>
-      <li><b>Litter Abatement, Transfer Station &amp; Landfill</b><br><span class="small">City of Waco · due Jan 11</span></li>
-      <li><b>Commercial Janitorial Services</b><br><span class="small">Alamo Workforce Development · due Dec 22</span></li>
-    </ol>
-    <p><a href="sample.html" style="color:var(--navy);font-weight:600">See the full sample digest &rarr;</a></p>
+<section class="sec sec-alt" id="sample">
+  <div class="wrap split">
+    <div>
+      <h2>What a digest looks like</h2>
+      <p class="lead">A real week for a grounds and janitorial contractor: 15 open bids across state agencies, TxDOT, cities and universities.</p>
+      <ul class="rows">
+        <li><b>TRS Landscape Services</b><span class="small">Teacher Retirement System · Austin · due Dec 23</span></li>
+        <li><b>TxDOT right-of-way mowing</b><span class="small">Freestone, Milam and Leon counties · due Jan 12</span></li>
+        <li><b>Litter Abatement, Transfer Station &amp; Landfill</b><span class="small">City of Waco · due Jan 11</span></li>
+        <li><b>Commercial Janitorial Services</b><span class="small">Alamo Workforce Development · due Dec 22</span></li>
+      </ul>
+      <a class="arrow" href="sample.html">See the full sample digest</a>
+    </div>
+    <div class="mail">
+      <div class="mail-bar"><i></i><i></i><i></i><span>Turas · Texas Bid Digest</span></div>
+      <iframe src="sample.html" title="Sample Texas Bid Digest email" loading="lazy"></iframe>
+    </div>
   </div>
 </section>
 
-<section>
+<section class="sec" id="how">
   <div class="wrap">
     <h2>How the pilot works</h2>
     <ol class="steps">
@@ -136,38 +135,45 @@
   </div>
 </section>
 
-<section class="alt" id="join">
-  <div class="wrap">
-    <h2>Join the free pilot</h2>
-    <p class="lead">Takes 30 seconds.</p>
-    <form id="signup" novalidate>
-      <label for="email">Work email</label>
-      <input type="email" id="email" name="email" required autocomplete="email">
-      <label for="name">Your name</label>
-      <input type="text" id="name" name="name" autocomplete="name">
-      <label for="company">Company</label>
-      <input type="text" id="company" name="company" autocomplete="organization">
+<section class="sec sec-alt" id="join">
+  <div class="wrap join">
+    <div class="join-side">
+      <h2>Join the free pilot</h2>
+      <p class="lead">Takes 30 seconds.</p>
+      <ul class="ticks">
+        <li>Get your first digest the next Monday morning.</li>
+        <li>Reply to any digest to tune your matches.</li>
+        <li>We never sell or share your email.</li>
+      </ul>
+    </div>
+    <form id="signup" class="card" novalidate>
+      <div class="row3">
+        <div><label for="email">Work email</label><input type="email" id="email" name="email" required autocomplete="email"></div>
+        <div><label for="name">Your name</label><input type="text" id="name" name="name" autocomplete="name"></div>
+        <div><label for="company">Company</label><input type="text" id="company" name="company" autocomplete="organization"></div>
+      </div>
       <input type="text" class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-      <label>Which service?</label>
-      <div class="checks">
+      <div class="fl" id="svc-l">Which service?</div>
+      <div class="picks" role="group" aria-labelledby="svc-l">
         <label><input type="checkbox" name="products" value="tx_digest" checked> Texas Bid Digest</label>
+        <label><input type="checkbox" name="products" value="niche_feed"> Turas HVAC (nationwide)</label>
         <label><input type="checkbox" name="products" value="surplus_alerts"> Surplus Deal Alerts</label>
         <label><input type="checkbox" name="products" value="early_warning"> Early Warning</label>
       </div>
 
-      <label>What do you bid on?</label>
-      <p class="small" style="margin:0 0 8px">Tick every type of work or supply you want bids for. Bids are matched using the state's official NIGP purchasing codes plus the bid's own wording.</p>
-      <div id="cats" class="catgroups"><p class="small">Loading categories…</p></div>
+      <div class="fl" id="cat-l">What do you bid on?</div>
+      <p class="small" style="margin:0 0 12px">Tick every type of work or supply you want bids for. Bids are matched using the state's official NIGP purchasing codes plus the bid's own wording.</p>
+      <div id="cats" class="catgroups" role="group" aria-labelledby="cat-l"><p class="small">Loading categories…</p></div>
       <p class="small">Don't see your work? Email <a href="mailto:digest@turasadventure.com">digest@turasadventure.com</a> and we'll add it.</p>
 
-      <label>Where do you work?</label>
-      <div class="seg">
+      <div class="fl" id="where-l">Where do you work?</div>
+      <div class="seg" role="radiogroup" aria-labelledby="where-l">
         <label><input type="radio" name="where" value="all" checked> Anywhere in Texas</label>
         <label><input type="radio" name="where" value="some"> Only certain areas</label>
       </div>
       <div id="places" hidden>
-        <p class="small" style="margin:10px 0 6px">Pick whole regions, and/or search for single counties and cities.</p>
+        <p class="small" style="margin:12px 0 8px">Pick whole regions, and/or search for single counties and cities.</p>
         <div id="regionChecks" class="checks"></div>
         <div class="search">
           <input type="text" id="placeSearch" placeholder="Type a county or city, e.g. Travis or Round Rock" autocomplete="off" aria-label="Search counties and cities">
@@ -180,22 +186,33 @@
         <label><input type="checkbox" id="optFederal"> Include federal (SAM.gov) bids in Texas</label>
       </div>
 
-      <label style="font-weight:400;display:flex;gap:8px;margin-top:18px">
-        <input type="checkbox" id="consent" required> I agree to receive these emails from Turas. I can unsubscribe any time by replying "unsubscribe".
+      <label class="consent">
+        <input type="checkbox" id="consent" required> <span>I agree to receive these emails from Turas. I can unsubscribe any time by replying "unsubscribe".</span>
       </label>
-      <p style="margin-top:18px"><button class="btn" type="submit">Join the pilot</button></p>
+      <p style="margin:22px 0 0"><button class="btn" type="submit">Join the pilot</button></p>
       <div id="msg" role="status"></div>
-      <p class="small">We use your details only to send the services you choose. We never sell or share your email.</p>
+      <p class="small" style="margin-bottom:0">We use your details only to send the services you choose. We never sell or share your email.</p>
     </form>
   </div>
 </section>
 
-<footer>
+<footer class="foot">
   <div class="wrap">
-    Turas · Cura Birth &amp; Baby, LLC d/b/a Turas Adventure · Texas ·
-    <a href="mailto:digest@turasadventure.com">digest@turasadventure.com</a> ·
-    <a href="https://stuartwave8.gumroad.com/l/texas-bid-kit">Texas Bid Response Kit</a>
-    <div style="margin-top:8px">We list public bids as posted. The agency's posting is always the authority.</div>
+    <div class="foot-top">
+      <a class="logo" href="/" aria-label="Turas home"><svg width="30" height="20" viewBox="0 0 30 20" aria-hidden="true"><path d="M3 17 15 5l12 12" fill="none" stroke="#F2A900" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>TURAS</a>
+      <div class="foot-links">
+        <a href="/texas/">Texas bids</a>
+        <a href="/bid-help/">Bid help</a>
+        <a href="/sample.html">Sample digest</a>
+        <a href="/app/">Subscriber login</a>
+        <a href="https://stuartwave8.gumroad.com/l/texas-bid-kit">Texas Bid Response Kit</a>
+        <a href="mailto:digest@turasadventure.com">digest@turasadventure.com</a>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <div>Turas · Cura Birth &amp; Baby, LLC d/b/a Turas Adventure · Texas</div>
+      <div>We list public bids as posted. The agency's posting is always the authority.</div>
+    </div>
   </div>
 </footer>
 
@@ -291,7 +308,8 @@ form.addEventListener("submit", async (e) => {
   if (body.products.includes("tx_digest") && !body.trades.length) {
     msg.style.color = "#B00020"; msg.textContent = "Please tick at least one type of work for the bid digest."; return;
   }
-  if (!body.regions.some((t) => t === "all" || t.includes(":"))) {
+  const texasOnly = body.products.some((p) => p !== "niche_feed");   // Turas HVAC is nationwide and ignores areas
+  if (texasOnly && !body.regions.some((t) => t === "all" || t.includes(":"))) {
     msg.style.color = "#B00020"; msg.textContent = "Please pick at least one region, county or city, or choose Anywhere in Texas."; return;
   }
   msg.style.color = "#5b6675"; msg.textContent = "Sending…";
@@ -308,6 +326,58 @@ form.addEventListener("submit", async (e) => {
     msg.textContent = "Something went wrong. Please email digest@turasadventure.com and we'll add you.";
   }
 });
+</script>
+
+<script>
+// "Join the free pilot" on the HVAC card ticks Turas HVAC in the form.
+document.querySelectorAll("[data-pick]").forEach((a) => a.addEventListener("click", () => {
+  const box = document.querySelector(`input[name=products][value=${a.dataset.pick}]`);
+  if (box) box.checked = true;
+}));
+
+// The sample email is 680px wide; shrink it to fit its frame.
+(function () {
+  const frame = document.querySelector(".mail iframe");
+  if (!frame || !window.ResizeObserver) return;
+  const fit = () => {
+    const s = Math.min(1, frame.parentElement.clientWidth / 680);
+    const h = parseFloat(getComputedStyle(frame.parentElement).getPropertyValue("--h")) || 480;
+    frame.style.cssText = `width:680px;height:${h / s}px;transform:scale(${s});transform-origin:0 0;margin-bottom:${h - h / s}px`;
+  };
+  new ResizeObserver(fit).observe(frame.parentElement);
+})();
+
+// Hero map. Everyone gets the still picture. Desktops that can afford it get the live 3D map
+// (assets/hero.js with three.js), loaded after the page is ready. ?hero=off and ?hero=on override.
+(function () {
+  const hero = document.querySelector(".hero");
+  const data = fetch("/texas/_hero.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  data.then((d) => {
+    if (!d || !d.total) return;
+    document.getElementById("stat-n").textContent = d.total.toLocaleString("en-US");
+    document.getElementById("stat").hidden = false;
+  });
+  const q = new URLSearchParams(location.search).get("hero");
+  const mq = (s) => matchMedia(s).matches;
+  const net = navigator.connection || {};
+  const able = q === "on" || (q !== "off"
+    && !mq("(prefers-reduced-motion: reduce)")
+    && mq("(min-width: 960px) and (hover: hover) and (pointer: fine)")
+    && !net.saveData && !/2g/.test(net.effectiveType || "")
+    && !(navigator.hardwareConcurrency < 4) && !(navigator.deviceMemory < 4));
+  if (!able) return;
+  const start = async () => {
+    if (navigator.getBattery && q !== "on") {
+      const b = await navigator.getBattery().catch(() => null);
+      if (b && !b.charging && b.level < 0.2) return;
+    }
+    const geo = fetch("/assets/texas-geo.json").then((r) => r.json());
+    const m = await import("/assets/hero.js");
+    await m.mount(hero, { geo, data, force: q === "on" });
+  };
+  const go = () => (window.requestIdleCallback || ((f) => setTimeout(f, 300)))(() => start().catch(() => {}), { timeout: 2000 });
+  if (document.readyState === "complete") go(); else addEventListener("load", go);
+})();
 </script>
 </body>
 </html>
