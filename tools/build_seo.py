@@ -91,6 +91,16 @@ def enrich(b: dict) -> dict:
         regions = set(b["regions"]) & set(m.REGIONS)
     if label and (label.strip().isdigit() or len(label.strip()) < 3):
         label = None
+    if not label:   # ESBD rows have no city, but "City of Waco" or "Hays County" says where the work is
+        a = agency_name(b.get("agency"))
+        if mt := re.match(r"(?:City|Town) of ([A-Z][A-Za-z .'-]+?)(?:\s+-.*)?$", a, re.I):
+            label = mt.group(1).strip().title()
+            if r := m.CITY_REGION.get(label.lower()):
+                regions = regions | {r}
+        elif mt := re.match(r"([A-Z][A-Za-z ]+?) County$", a):
+            label = f"{mt.group(1)} County"
+            if r := m.COUNTY_REGION.get(mt.group(1).lower()):
+                regions = regions | {r}
     due = datetime.fromisoformat(b["due_at"]).astimezone(CT)
     return {**b, "_trades": trades, "_place": label, "_regions": sorted(regions), "_agency": agency_name(b.get("agency")),
             "_title": m.nice_title(b.get("title") or "Untitled bid"), "_due": due,
