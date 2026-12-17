@@ -167,7 +167,7 @@ const prefs = () => {
 
 async function loadAccount() {
   const [{ data, error }, pilot, billing] = await Promise.all([
-    sb.from("subscribers").select("id,product,email,name,company,trades,regions,status,created_at,unsubscribed_at,current_period_end,cancel_at_period_end").order("created_at"),
+    sb.from("subscribers").select("id,product,email,name,company,trades,regions,status,created_at,unsubscribed_at,consent_at,current_period_end,cancel_at_period_end").order("created_at"),
     sb.rpc("portal_pilot_open"),
     sb.rpc("portal_billing"),
   ]);
@@ -638,8 +638,12 @@ async function viewAccount(el) {
   const shown = ["tx_digest", "niche_feed", "surplus_alerts", "early_warning"];
   // Monday email on or off. unsubscribed_at means "emails off" and nothing else: the unsubscribe link in the
   // email sets it, and this switch sets or clears it (portal_set_emails). It never cancels a service.
+  // The senders also skip rows with no consent_at. That is how an account's email is held back on purpose
+  // (a complimentary account Stuart has not said to email yet), and the switch can't undo it, so such an
+  // account gets a line of text in place of a switch that would not tell the truth.
   const live = S.subs.filter((s) => LIVE.includes(s.status));
-  const emailsOn = live.some((s) => !s.unsubscribed_at);
+  const mailable = live.filter((s) => s.consent_at);
+  const emailsOn = mailable.some((s) => !s.unsubscribed_at);
   el.innerHTML = `
     <div class="head"><div><h1>Your account</h1><p class="muted small">Signed in as ${esc(email())}</p></div></div>
     ${S.subs.length ? "" : `<div class="section"><h2>Welcome to Turas</h2><p>This email isn't subscribed to anything yet. ${billingOn() ? "Pick a service below to start your free month." : S.pilotOpen ? "Pick a service below to start your free pilot." : ""}</p></div>`}
@@ -656,11 +660,13 @@ async function viewAccount(el) {
              : S.pilotOpen ? `<button class="btn small" data-join="${k}">${s ? "Turn back on" : "Add free"}</button>`
              : `<p class="small">Email <a href="mailto:digest@turasadventure.com">digest@turasadventure.com</a> to add this.</p>`}</div>`;
     }).join("")}</div>
-    ${live.length ? `<div class="section" id="emails"><h2>Monday email</h2>
+    ${mailable.length ? `<div class="section" id="emails"><h2>Monday email</h2>
       <label class="switch"><input type="checkbox" id="f-emails"${emailsOn ? " checked" : ""}><i></i><span>Send me the Monday email</span></label>
       <p class="small muted">${emailsOn
         ? "Turning this off only stops the email. Your services stay on and you can still search everything here. It doesn't cancel anything."
-        : "The email is off, so nothing is sent on Mondays. Your services are still on and you can search everything here. Turn it back on any time."}</p></div>` : ""}
+        : "The email is off, so nothing is sent on Mondays. Your services are still on and you can search everything here. Turn it back on any time."}</p></div>`
+      : live.length ? `<div class="section" id="emails"><h2>Monday email</h2>
+      <p class="small" style="margin-bottom:0">The Monday email isn't turned on for this account, so nothing is sent. You can search everything here. If you'd like the email too, write to <a href="mailto:digest@turasadventure.com">digest@turasadventure.com</a>.</p></div>` : ""}
     ${S.subs.length ? `
     <form class="section" id="pf">
       <h2>Your trades and areas</h2>
