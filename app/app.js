@@ -636,6 +636,10 @@ async function viewAccount(el) {
   const loc = expandPlaces(p.regions);
   const subOf = (k) => S.subs.find((s) => s.product === k);
   const shown = ["tx_digest", "niche_feed", "surplus_alerts", "early_warning"];
+  // Monday email on or off. unsubscribed_at means "emails off" and nothing else: the unsubscribe link in the
+  // email sets it, and this switch sets or clears it (portal_set_emails). It never cancels a service.
+  const live = S.subs.filter((s) => LIVE.includes(s.status));
+  const emailsOn = live.some((s) => !s.unsubscribed_at);
   el.innerHTML = `
     <div class="head"><div><h1>Your account</h1><p class="muted small">Signed in as ${esc(email())}</p></div></div>
     ${S.subs.length ? "" : `<div class="section"><h2>Welcome to Turas</h2><p>This email isn't subscribed to anything yet. ${billingOn() ? "Pick a service below to start your free month." : S.pilotOpen ? "Pick a service below to start your free pilot." : ""}</p></div>`}
@@ -647,11 +651,16 @@ async function viewAccount(el) {
         <p class="small muted">${esc(P.blurb)}</p>
         <p class="small">${esc(planNote(s, P))}</p>
         ${stripeBilled(s) ? `<button class="linkbtn" data-manage="${k}">${s.cancel_at_period_end ? "Renew" : "Manage billing or cancel"}</button>`
-         : on ? `<button class="linkbtn danger" data-cancel="${k}">Unsubscribe</button>`
+         : on ? `<button class="linkbtn danger" data-cancel="${k}">Cancel this service</button>`
          : billingOn() && P.price ? `<button class="btn small" data-buy="${k}">${S.billing.has_stripe ? "Add" : "Start free month"}</button>`
              : S.pilotOpen ? `<button class="btn small" data-join="${k}">${s ? "Turn back on" : "Add free"}</button>`
              : `<p class="small">Email <a href="mailto:digest@turasadventure.com">digest@turasadventure.com</a> to add this.</p>`}</div>`;
     }).join("")}</div>
+    ${live.length ? `<div class="section" id="emails"><h2>Monday email</h2>
+      <label class="switch"><input type="checkbox" id="f-emails"${emailsOn ? " checked" : ""}><i></i><span>Send me the Monday email</span></label>
+      <p class="small muted">${emailsOn
+        ? "Turning this off only stops the email. Your services stay on and you can still search everything here. It doesn't cancel anything."
+        : "The email is off, so nothing is sent on Mondays. Your services are still on and you can search everything here. Turn it back on any time."}</p></div>` : ""}
     ${S.subs.length ? `
     <form class="section" id="pf">
       <h2>Your trades and areas</h2>
@@ -685,8 +694,8 @@ async function viewAccount(el) {
            <button class="btn ghost small" data-manage="all">Manage billing</button>`
         : `<p class="small">${S.subs.some((s) => s.status === "active") ? "Questions about your plan? Email digest@turasadventure.com." : "Nothing to pay during the pilot and no card on file. Nothing is charged unless you choose a paid plan."}</p>`}</div>
     ${S.subs.some((s) => LIVE.includes(s.status) && !stripeBilled(s)) ? `<div class="section"><h2>Stop everything</h2>
-      <p class="small muted">Unsubscribe from every Turas email. You can turn services back on here any time during the pilot.</p>
-      <button class="btn ghost small danger" id="cancel-all">Unsubscribe from all</button></div>` : ""}` : ""}`;
+      <p class="small muted">Cancel every Turas service. You can turn services back on here any time during the pilot.</p>
+      <button class="btn ghost small danger" id="cancel-all">Cancel all services</button></div>` : ""}` : ""}`;
   el.querySelectorAll("[data-buy]").forEach((b) => b.addEventListener("click", () => buy(b.dataset.buy, b)));
   el.querySelectorAll("[data-manage]").forEach((b) => b.addEventListener("click", () => manageBilling(b)));
   el.querySelectorAll("[data-join]").forEach((b) => b.addEventListener("click", async () => {
@@ -696,16 +705,25 @@ async function viewAccount(el) {
     await loadAccount(); toast(`${PRODUCTS[b.dataset.join].name} is on.`); route();
   }));
   el.querySelectorAll("[data-cancel]").forEach((b) => b.addEventListener("click", async () => {
-    if (!confirm(`Unsubscribe from ${PRODUCTS[b.dataset.cancel].name}?`)) return;
+    // "Unsubscribe" only means turning the emails off (the link in each email). This ends the service, so it says
+    // cancel. The question avoids "Cancel ...?" because the box has its own Cancel button.
+    if (!confirm(`End ${PRODUCTS[b.dataset.cancel].name}?${S.pilotOpen ? " You can turn it back on here during the pilot." : ""}`)) return;
     const { error } = await sb.rpc("portal_cancel", { p_product: b.dataset.cancel });
-    if (error) return toast("Couldn't unsubscribe. Please try again.");
-    await loadAccount(); toast("Unsubscribed."); route();
+    if (error) return toast("Couldn't cancel it. Please try again.");
+    await loadAccount(); toast("Cancelled."); route();
   }));
+  $("#f-emails")?.addEventListener("change", async (e) => {
+    const box = e.target, on = box.checked;
+    box.disabled = true;
+    const { error } = await sb.rpc("portal_set_emails", { p_on: on });
+    if (error) { box.checked = !on; box.disabled = false; return toast("Couldn't save that. Please try again."); }
+    await loadAccount(); toast(on ? "The Monday email is on." : "The Monday email is off. Your services are still on."); route();
+  });
   $("#cancel-all")?.addEventListener("click", async () => {
-    if (!confirm("Unsubscribe from every Turas service?")) return;
+    if (!confirm(`End every Turas service?${S.pilotOpen ? " You can turn them back on here during the pilot." : ""}`)) return;
     const { error } = await sb.rpc("portal_cancel", { p_product: null });
-    if (error) return toast("Couldn't unsubscribe. Please try again.");
-    await loadAccount(); toast("You're unsubscribed from everything."); route();
+    if (error) return toast("Couldn't cancel them. Please try again.");
+    await loadAccount(); toast("All your services are cancelled."); route();
   });
   const pf = $("#pf");
   const chips = new Set(loc.places.filter((t) => !t.startsWith("region:")));
