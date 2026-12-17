@@ -24,6 +24,8 @@ jobs:
           python-version: "3.12"
       - run: pip install requests
       - run: python tools/build_seo.py --out .
+        env:
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}   # public_open_bids is service-role only
       - name: Commit changes
         run: |
           git config user.name "turas-bot"
