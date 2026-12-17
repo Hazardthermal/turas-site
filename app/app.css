@@ -32,8 +32,14 @@ a { color:var(--navy); }
 .login-logo { border-radius:14px; display:block; margin-bottom:14px; }
 .login h1 { margin:0 0 6px; font-size:24px; font-weight:800; }
 label { display:block; font-weight:600; margin:14px 0 6px; font-size:14px; }
+/* Text boxes and drop-downs share one height. Safari draws its own (smaller) drop-downs and search boxes unless told not to. */
 input[type=text], input[type=email], input[type=search], input:not([type]), select {
-  width:100%; padding:11px 12px; border:1px solid #C9D1DC; border-radius:8px; font-size:16px; background:#fff; color:var(--ink); }
+  width:100%; height:46px; padding:0 12px; border:1px solid #C9D1DC; border-radius:8px; font-size:16px; line-height:normal;
+  background-color:#fff; color:var(--ink); -webkit-appearance:none; appearance:none; margin:0; }
+input[type=search]::-webkit-search-decoration { -webkit-appearance:none; }
+select { padding-right:36px; text-overflow:ellipsis; cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5' fill='none' stroke='%235b6675' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 13px center; background-size:12px 8px; }
 input:focus, select:focus { outline:0; border-color:var(--navy); box-shadow:0 0 0 3px rgba(31,78,121,.18); }
 .btn { display:inline-block; background:var(--gold); color:var(--ink); font-weight:700; padding:12px 18px; border-radius:10px;
   text-decoration:none; border:0; font-size:16px; cursor:pointer; margin-top:16px;
@@ -60,11 +66,17 @@ input:focus, select:focus { outline:0; border-color:var(--navy); box-shadow:0 0 
 .tabs::-webkit-scrollbar { display:none; }
 .tabs a { color:#DDE6F0; text-decoration:none; padding:8px 12px; border-radius:8px; white-space:nowrap; font-weight:600; font-size:15px; }
 .tabs a.on { background:rgba(255,255,255,.14); color:#fff; box-shadow:inset 0 -3px 0 var(--gold); }
+.signout { margin-left:auto; flex:none; background:none; border:1px solid rgba(255,255,255,.3); color:#fff; font-weight:600; font-size:14px;
+  padding:7px 13px; border-radius:8px; cursor:pointer; white-space:nowrap; transition:background .12s,border-color .12s; }
+.signout:hover { background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.5); }
+.signout:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
 .banner { background:var(--amber-bg); color:#7a5300; text-align:center; font-size:14px; padding:8px 12px; }
 .foot { color:var(--muted); font-size:12px; padding:28px 16px 40px; }
 @media (max-width:640px) {
-  .topbar { flex-direction:column; align-items:stretch; gap:6px; padding-bottom:6px; }
+  .topbar { display:grid; grid-template-columns:1fr auto; gap:6px 12px; padding-bottom:6px; }
+  .tabs { grid-column:1 / -1; grid-row:2; }
   .logo span { font-size:15px; }
+  .signout { padding:5px 11px; font-size:13px; }
 }
 
 /* Page */

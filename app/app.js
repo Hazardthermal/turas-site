@@ -205,6 +205,7 @@ $("#code-form").addEventListener("submit", async (e) => {
   if (error) $("#login-err").textContent = "That code didn't work. It may have expired; ask for a new link.";
 });
 $("#login-back").addEventListener("click", () => showLogin());
+$("#signout").addEventListener("click", async () => { await sb.auth.signOut(); location.hash = ""; });   // top right of every page
 
 // ---------- router ----------
 const VIEWS = { bids: viewBids, surplus: viewSurplus, early: viewEarly, account: viewAccount };
@@ -454,8 +455,7 @@ async function viewAccount(el) {
   const subOf = (k) => S.subs.find((s) => s.product === k);
   const shown = ["tx_digest", "surplus_alerts", "early_warning", ...(subOf("niche_feed") ? ["niche_feed"] : [])];
   el.innerHTML = `
-    <div class="head"><div><h1>Your account</h1><p class="muted small">Signed in as ${esc(email())}</p></div>
-      <button class="btn ghost small" id="signout">Sign out</button></div>
+    <div class="head"><div><h1>Your account</h1><p class="muted small">Signed in as ${esc(email())}</p></div></div>
     ${S.subs.length ? "" : `<div class="section"><h2>Welcome to Turas</h2><p>This email isn't subscribed to anything yet. ${billingOn() ? "Pick a service below to start your free month." : S.pilotOpen ? "Pick a service below to start your free pilot." : ""}</p></div>`}
     <div class="cards">${shown.map((k) => {
       const s = subOf(k); const on = s && LIVE.includes(s.status); const P = PRODUCTS[k];
@@ -505,7 +505,6 @@ async function viewAccount(el) {
     ${S.subs.some((s) => LIVE.includes(s.status) && !stripeBilled(s)) ? `<div class="section"><h2>Stop everything</h2>
       <p class="small muted">Unsubscribe from every Turas email. You can turn services back on here any time during the pilot.</p>
       <button class="btn ghost small danger" id="cancel-all">Unsubscribe from all</button></div>` : ""}` : ""}`;
-  $("#signout").addEventListener("click", async () => { await sb.auth.signOut(); location.hash = ""; });
   el.querySelectorAll("[data-buy]").forEach((b) => b.addEventListener("click", () => buy(b.dataset.buy, b)));
   el.querySelectorAll("[data-manage]").forEach((b) => b.addEventListener("click", () => manageBilling(b)));
   el.querySelectorAll("[data-join]").forEach((b) => b.addEventListener("click", async () => {
