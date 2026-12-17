@@ -19,8 +19,9 @@
 <main class="mini">
   <div class="mini-card">
     <h1 id="h">Unsubscribe</h1>
-    <p id="msg">Click below to stop these emails.</p>
+    <p id="msg">Click below to stop every Turas email to this address.</p>
     <p><button class="btn" id="go">Unsubscribe</button></p>
+    <p class="small">This only stops the emails. To cancel a paid subscription, <a href="/app/">sign in</a> and use Manage billing on your account page.</p>
     <p class="small">Changed your mind or want different matches? Email <a href="mailto:digest@turasadventure.com">digest@turasadventure.com</a>.</p>
     <p class="small" style="margin-bottom:0">Please provide feedback and new ideas at <a href="mailto:turassupport@turasadventure.com">turassupport@turasadventure.com</a></p>
   </div>
@@ -37,8 +38,13 @@
       });
       if (!r.ok) throw new Error(r.status);
       const d = await r.json();
+      // One click stops the emails for every service at this address (`products` names them). It does not
+      // cancel a paid subscription: Stuart's rule is that people do that themselves under Manage billing.
+      const names = Array.isArray(d.products) && d.products.length ? d.products.map(String) : (d.product ? [String(d.product)] : []);
       h.textContent = "You're unsubscribed";
-      msg.textContent = d.product ? `You won't get the ${d.product} anymore.` : "You won't get these emails anymore.";
+      msg.textContent = names.length > 1
+        ? `You won't get any more Turas emails at this address. That covers ${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}.`
+        : names.length ? `You won't get the ${names[0]} emails anymore.` : "You won't get these emails anymore.";
       go.hidden = true;
     } catch (e) {
       go.disabled = false;
