@@ -116,8 +116,9 @@ function sourceLabel(src) {
 // ---------- state ----------
 const S = { session: null, subs: [], pilotOpen: false, billing: { mode: "off", has_stripe: false } };
 const email = () => S.session?.user?.email || "";
-const LIVE = ["pilot", "trialing", "active", "past_due"]; // statuses with access
-const has = (...p) => S.subs.some((s) => p.includes(s.product) && LIVE.includes(s.status));
+const LIVE = ["pilot", "trialing", "active"]; // statuses with access (same rule as private.has_product)
+const lapsed = (s) => !!s.current_period_end && new Date(s.current_period_end) < new Date(Date.now() - 3 * 864e5);
+const has = (...p) => S.subs.some((s) => p.includes(s.product) && LIVE.includes(s.status) && !lapsed(s));
 
 // ---------- billing (Stripe) ----------
 // ?billing=test lets us try Stripe test mode on the live site without changing it for visitors.
