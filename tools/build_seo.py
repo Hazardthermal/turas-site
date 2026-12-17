@@ -144,7 +144,7 @@ LOGO = ('<a class="logo" href="/" aria-label="Turas home"><svg width="30" height
 NAV_LINKS = '<a href="/texas/">Texas bids</a><a href="/bid-help/">Bid help</a><a href="/app/">Subscriber login</a>'
 HEAD = """<meta name="theme-color" content="#0b2239"><link rel="icon" href="/assets/favicon.png"><link rel="apple-touch-icon" href="/assets/icon-192.png">
 <link rel="preload" href="/assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css">"""
-TOP = f"""<header class="nav"><div class="wrap nav-in">{LOGO}<nav class="nav-links" aria-label="Main">{NAV_LINKS}</nav><a class="btn btn-sm" href="/#join">Free 4-week pilot</a>
+TOP = f"""<header class="nav"><div class="wrap nav-in">{LOGO}<nav class="nav-links" aria-label="Main">{NAV_LINKS}</nav><a class="btn btn-sm" href="/#join">First month free</a>
 <details class="nav-menu"><summary aria-label="Menu"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></summary><div>{NAV_LINKS}</div></details></div></header>"""
 FOOT_TRADES = " · ".join(f'<a href="/texas/{s}/">{n}</a>' for s, n in [
     ("mowing-landscaping", "Mowing"), ("tree-trimming", "Tree trimming"), ("litter-hauling", "Litter and hauling"),
@@ -209,7 +209,7 @@ def fmt_due(d: datetime, now: datetime) -> str:
 
 def bid_list(bids: list[dict], now: datetime, limit: int = TEASER) -> str:
     if not bids:
-        return '<p class="lead">Nothing open in this list right now. New bids are added every morning, so check back, or join the free pilot and we\'ll email you the next one.</p>'
+        return '<p class="lead">Nothing open in this list right now. New bids are added every morning, so check back, or start your free month and we\'ll email you the next one.</p>'
     items = []
     for b in bids[:limit]:
         meta = [E(b["_agency"])]
@@ -231,7 +231,7 @@ def bid_list(bids: list[dict], now: datetime, limit: int = TEASER) -> str:
 def side(trade: str | None = None) -> str:
     noun = TRADE_NOUN[trade] if trade else "your trade"
     return f"""<aside>
-<div class="box box-cta"><h3>Get these every Monday</h3><p>One email a week with the new Texas bids for {E(noun)}, from the state bid board and the big city and county portals. Free for 4 weeks, then $29 a month. Cancel any time.</p><a class="btn" href="/#join">Join the free pilot</a></div>
+<div class="box box-cta"><h3>Get these every Monday</h3><p>One email a week with the new Texas bids for {E(noun)}, from the state bid board and the big city and county portals. First month free, then $29 a month. Cancel any time.</p><a class="btn" href="/#join">Start your free month</a></div>
 <div class="box"><h3>Need help bidding?</h3><p>Found a bid but don't have time for the paperwork? We'll put the response together for you to review and sign.</p><a class="arrow" href="/bid-help/">See how it works</a></div>
 </aside>"""
 
@@ -264,13 +264,13 @@ Public pages show each open bid's title, agency, location and due date, and up t
 
 ## Services and prices
 
-- Texas Bid Digest: $29 a month, first 4 weeks free. A Monday email of open bids that match your trades and service areas, plus search on the website.
-- Turas HVAC: $29 a month, free during the pilot. Federal HVAC, boiler and chiller bids nationwide from SAM.gov, plus Texas HVAC bids.
-- Surplus Deal Alerts: $19 a month, free while we build a track record. The best-margin Texas government surplus lots each morning, for resellers.
-- Turas Early Warning: $19 a month, free during the pilot. Public contracts ending in the next 15 months, so you can get ready before they are rebid.
+- Texas Bid Digest: $29 a month, first month free. A Monday email of open bids that match your trades and service areas, plus search on the website.
+- Turas HVAC: $29 a month, first month free. Federal HVAC, boiler and chiller bids nationwide from SAM.gov, plus Texas HVAC bids.
+- Surplus Deal Alerts: $19 a month, first month free. The best-margin Texas government surplus lots each morning, for resellers.
+- Turas Early Warning: $19 a month, first month free. Public contracts ending in the next 15 months, so you can get ready before they are rebid.
 - Bid help, done for you: bid response package $450, HUB Subcontracting Plan $250, capability statement $150, bid desk $299 a month. You review, sign and submit.
 
-Free pilot signup: {BASE}/#join
+Signup (first month free, card at checkout): {BASE}/#join
 Feedback and questions: turassupport@turasadventure.com
 
 ## Main pages
