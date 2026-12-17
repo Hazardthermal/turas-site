@@ -21,6 +21,8 @@ const MAX_PINS = 10;            // city labels to try to show (fewer fit when th
 const SWING_FROM = 100;         // degrees
 const SWING_TO = 260;           // degrees
 const SWING_SECONDS = 46;       // one full swing, there and back
+const BESIDE_GAP = 12;          // pixels between text and the map when opts.beside is used
+const BESIDE_EDGE = 32;         // pixels kept clear at the right edge when the map slides over
 const PULSES = 6;               // busiest places send out rings
 
 // ---- shaders ---------------------------------------------------------------------------------
@@ -235,6 +237,10 @@ function blended(opts) {
 //   opts.href(place)      link for a place's label. Default: its /texas/ page, if it has one
 //   opts.onPick(place)    called when a place is clicked, instead of following a link
 //   opts.pad              { top, bottom, side } pixels to keep clear inside the host
+//   opts.beside()         with layout "center": returns the right edge (page pixels) of text the map
+//                         should slide out from under, or null to stay in the middle. The map moves
+//                         right only as far as its whole swing still fits. site.css does the same sum
+//                         for the still picture (--map-x), so keep the two in step.
 //   opts.pins             how many labels to try to show
 //   opts.calm             no swinging or pulsing (for people who have asked for less motion)
 //   opts.force            run even on software rendering
@@ -418,7 +424,12 @@ export async function mount(host, opts = {}) {
       }
       aim(mapPx, w / 2, h / 2);
       const b = swept();
-      aim(mapPx, side ? w * 0.7 : w / 2, h / 2 + pad.top + (h - pad.top - pad.bottom) / 2 - (b[1] + b[3]) / 2);
+      let cx = side ? w * 0.7 : w / 2;
+      const edge = !side && opts.beside ? opts.beside() : null;
+      if (edge != null) {                  // slide right, out from under the words, as far as the swing still fits
+        cx += clamp(edge - stage.getBoundingClientRect().left + BESIDE_GAP - b[0], 0, Math.max(0, w - BESIDE_EDGE - b[2]));
+      }
+      aim(mapPx, cx, h / 2 + pad.top + (h - pad.top - pad.bottom) / 2 - (b[1] + b[3]) / 2);
     }
     view.turn = 2 / mapPx;               // dragging across half the map turns it about a radian
     uniforms.uSize.value = (SPACING * 0.44 * h * view.dpr) / (2 * tanHalf);
