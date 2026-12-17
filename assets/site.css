@@ -74,10 +74,10 @@ h1,h2,h3,h4 { color:var(--ink); line-height:1.15; letter-spacing:-.018em; margin
 /* The hero and the bar above it fill the first screen exactly. */
 .hero { position:relative; isolation:isolate; overflow:hidden; color:#fff; display:flex;
   min-height:calc(100vh - 64px); min-height:calc(100svh - 64px);
-  background:radial-gradient(48% 62% at 50% 56%,rgba(44,106,163,.6),rgba(44,106,163,0) 72%),
+  background:radial-gradient(48% 62% at var(--map-x,50%) 56%,rgba(44,106,163,.6),rgba(44,106,163,0) 72%),
     linear-gradient(180deg,var(--navy-900) 0%,#0e2b49 60%,#113457 100%); }
 .hero-map { position:absolute; inset:0; }   /* no z-index here: the still picture has to blend with the hero background */
-.hero-poster { position:absolute; left:50%; top:49%; width:min(calc(124.5vh - 80px),155vw); max-width:none; height:auto; transform:translate(-50%,-50%);
+.hero-poster { position:absolute; left:var(--map-x,50%); top:49%; width:min(calc(124.5vh - 80px),155vw); max-width:none; height:auto; transform:translate(-50%,-50%);
   mix-blend-mode:screen; transition:opacity .9s ease; pointer-events:none; user-select:none; }
 .hero-canvas { position:absolute; inset:0; width:100%; height:100%; opacity:0; transition:opacity .9s ease; }
 .hero-live .hero-canvas { opacity:1; }
@@ -110,10 +110,19 @@ h1,h2,h3,h4 { color:var(--ink); line-height:1.15; letter-spacing:-.018em; margin
 @keyframes live { 70% { box-shadow:0 0 0 9px rgba(61,220,132,0); } 100% { box-shadow:0 0 0 0 rgba(61,220,132,0); } }
 .hero-note { position:absolute; z-index:2; left:0; right:0; bottom:18px; margin:0; text-align:center; font-size:12.5px; color:#9db3c9; opacity:0; transition:opacity .9s 1.4s; pointer-events:none; }
 .hero-live .hero-note { opacity:1; }
-/* The map sits in the middle of the hero and runs under the headline. This shade keeps the words readable.
-   --copy-r is the right edge of the headline block, set by the page. */
-@media (min-width:960px) { .hero::after { content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
-  background:linear-gradient(90deg,rgba(11,34,57,.94) 0,rgba(11,34,57,.86) calc(var(--copy-r,52%) - 6%),rgba(11,34,57,0) calc(var(--copy-r,52%) + 9%)); } }
+/* On desktop the map sits right of the middle: out from under the headline, as far as its whole swing still
+   fits on screen. --copy-r is the right edge of the headline block, set by the page. --map-s is how wide the
+   turning map reaches and --map-x is where its middle goes. hero.js works out the same place for the live map
+   (opts.beside, BESIDE_GAP, BESIDE_EDGE), so change the two together. The shade keeps the words readable
+   where the map still runs under them. */
+@media (min-width:960px) {
+  .hero { --map-s:calc((100vh - 118px) * 1.206);
+    --map-x:clamp(50%,calc(var(--copy-r,52%) + 12px + var(--map-s) / 2),calc(100% - 32px - var(--map-s) / 2)); }
+  .hero-copy { max-width:min(600px,47vw); }    /* on narrower desktops the words leave the map more room */
+  .hero-note { transform:translateX(calc(var(--map-x) - 50%)); }
+  .hero::after { content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+    background:linear-gradient(90deg,rgba(11,34,57,.94) 0,rgba(11,34,57,.86) calc(var(--copy-r,52%) - 70px),rgba(11,34,57,0) calc(var(--copy-r,52%) + 50px)); }
+}
 @media (max-width:959px) {
   .hero { background:radial-gradient(60% 75% at 50% 78%,rgba(44,106,163,.5),rgba(44,106,163,0) 70%),
     linear-gradient(180deg,var(--navy-900) 0%,#0e2b49 60%,#113457 100%); }
