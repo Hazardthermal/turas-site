@@ -37,10 +37,13 @@ import tx_match as m  # noqa: E402
 
 BASE = "https://bids.turasadventure.com"
 SUPABASE_URL = "https://vqdkpgkyxgvosmlwnwjd.supabase.co"
-# Public anon key, the same one the signup form on index.html uses.
-ANON_KEY = os.environ.get("SUPABASE_ANON_KEY") or (
-    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZxZGtwZ2t5eGd2b3NtbHdud2pkIiwicm9sZSI6"
-    "ImFub24iLCJpYXQiOjE3OTc1MjIxODIsImV4cCI6MjExMzA5ODE4Mn0.VlklySWIrKzGeBlPcsvNTmWPT7RqcfjX5NtImog7-HE")
+# public_open_bids is locked to the service role (visitors may not pull the full bid list),
+# so the build needs the service key from the repo secret SUPABASE_SERVICE_KEY.
+SERVICE_KEY = os.environ.get("SUPABASE_SERVICE_KEY", "")
+# Visitors who aren't signed in see at most this many bids in any list (Stuart, 2026-12-17).
+# Each bid page keeps its title, agency and due date for search, but details and the link
+# to the documents are for signed-in subscribers only.
+TEASER = 3
 CT = ZoneInfo("America/Chicago")
 MIN_PLACE = 2          # bids needed before a place, agency or combo gets its own page
 CLOSED_KEEP_DAYS = 45
@@ -62,8 +65,10 @@ RESERVED = set(TRADE_SLUG.values()) | {"region", "agency", "bid"}
 def load_bids(path: str | None) -> list[dict]:
     if path:
         return json.loads(pathlib.Path(path).read_text())
+    if not SERVICE_KEY:
+        sys.exit("SUPABASE_SERVICE_KEY is not set (Settings > Secrets and variables > Actions)")
     r = requests.post(f"{SUPABASE_URL}/rest/v1/rpc/public_open_bids", json={}, timeout=60,
-                      headers={"apikey": ANON_KEY, "Authorization": f"Bearer {ANON_KEY}"})
+                      headers={"apikey": SERVICE_KEY, "Authorization": f"Bearer {SERVICE_KEY}"})
     r.raise_for_status()
     return r.json()
 
@@ -178,7 +183,7 @@ def fmt_due(d: datetime, now: datetime) -> str:
     return f'<span class="due">Due {s} ({days} days)</span>'
 
 
-def bid_list(bids: list[dict], now: datetime, limit: int | None = None) -> str:
+def bid_list(bids: list[dict], now: datetime, limit: int = TEASER) -> str:
     if not bids:
         return '<p class="lead">Nothing open in this list right now. New bids are added every morning, so check back, or join the free pilot and we\'ll email you the next one.</p>'
     items = []
@@ -190,8 +195,12 @@ def bid_list(bids: list[dict], now: datetime, limit: int | None = None) -> str:
         items.append(f'<li><a class="t" href="/texas/bid/{b["id"]}/">{E(b["_title"])}</a>'
                      f'<div class="m">{" · ".join(meta)}</div></li>')
     more = ""
-    if limit and len(bids) > limit:
-        more = f'<p class="note">Showing the {limit} closing soonest of {len(bids)}.</p>'
+    if len(bids) > limit:
+        rest = len(bids) - limit
+        more = (f'<div class="box box-cta"><h3>{rest} more open bid{"s" if rest != 1 else ""} in this list</h3>'
+                f'<p>Subscribers see every bid with full details and links to the documents, plus a Monday email of the new ones. '
+                f'First month free.</p><a class="btn" href="/#join">Start your free month</a> '
+                f'<a class="arrow" href="/app/">Subscriber sign in</a></div>')
     return f'<ul class="bids">{"".join(items)}</ul>{more}'
 
 
@@ -268,7 +277,7 @@ def build(bids: list[dict], out: pathlib.Path, now: datetime) -> dict:
 <h2>By trade</h2>{link_list([(m.TRADES[t][0], f"/texas/{TRADE_SLUG[t]}/", len(by_trade[t])) for t in m.TRADES])}
 <h2>By area</h2>{link_list([(m.REGIONS[r][0], f"/texas/region/{REGION_SLUG[r]}/", len(by_region[r])) for r in m.REGIONS])}
 <h2>By city and county</h2>{link_list(sorted(((place_names[s], f"/texas/{s}/", len(v)) for s, v in places.items()), key=lambda x: -x[2]))}
-<h2>Closing soonest</h2>{bid_list(bids, now, 60)}
+<h2>Closing soonest</h2>{bid_list(bids, now)}
 <h2>By agency</h2>{link_list(sorted(((agency_names[s], f"/texas/agency/{s}/", len(v)) for s, v in agencies.items()), key=lambda x: -x[2]))}
 </main>{side()}</div>"""
     write("/texas/", page("/texas/", f"Open Texas Government Bids and RFPs ({len(bids)} open) | Turas",
@@ -289,13 +298,13 @@ def build(bids: list[dict], out: pathlib.Path, now: datetime) -> dict:
             if n >= MIN_PLACE:
                 area_links.append((place_names[s], f"/texas/{s}/{slug}/", n))
         body = f"""<h1>Texas {E(TRADE_NOUN[t])} bids</h1>
-<p class="lead">{len(tb)} open {E(TRADE_NOUN[t])} bids and RFPs from Texas government agencies, updated {today}. Each one links to the agency's official posting.</p>
+<p class="lead">{len(tb)} open {E(TRADE_NOUN[t])} bids and RFPs from Texas government agencies, updated {today}.</p>
 <div class="layout"><main>{bid_list(tb, now)}
 {"<h2>By area</h2>" + link_list(area_links) if area_links else ""}
 <h2>Other trades</h2>{link_list([(m.TRADES[o][0], f"/texas/{TRADE_SLUG[o]}/", len(by_trade[o])) for o in m.TRADES if o != t])}
 </main>{side(t)}</div>"""
         write(f"/texas/{slug}/", page(f"/texas/{slug}/", f"Texas {TRADE_NOUN[t].title()} Bids and RFPs ({len(tb)} open) | Turas",
-                                      f"{len(tb)} open Texas government {TRADE_NOUN[t]} bids from the state, cities and counties. Updated daily with due dates and links to the official solicitations.",
+                                      f"{len(tb)} open Texas government {TRADE_NOUN[t]} bids from the state, cities and counties. Updated daily with due dates.",
                                       [("Home", "/"), ("Texas bids", "/texas/"), (label, f"/texas/{slug}/")], body), 9)
 
     # regions (+ trade under region)
@@ -329,7 +338,7 @@ def build(bids: list[dict], out: pathlib.Path, now: datetime) -> dict:
 <p class="lead">{len(pb)} open bids and RFPs in {E(name)}, Texas, updated {today}.</p>
 <div class="layout"><main>{"<h2>By trade</h2>" + link_list(tl) if tl else ""}<h2>All open bids</h2>{bid_list(pb, now)}</main>{side()}</div>"""
         write(f"/texas/{s}/", page(f"/texas/{s}/", f"{name}, TX Government Bids and RFPs ({len(pb)} open) | Turas",
-                                   f"{len(pb)} open government bids, RFPs and RFQs in {name}, Texas. Updated daily with due dates and links to the official postings.",
+                                   f"{len(pb)} open government bids, RFPs and RFQs in {name}, Texas. Updated daily with due dates.",
                                    [("Home", "/"), ("Texas bids", "/texas/"), (name, f"/texas/{s}/")], body), 8)
         for t in m.TRADES:
             sub = [b for b in pb if t in b["_trades"]]
@@ -351,7 +360,7 @@ def build(bids: list[dict], out: pathlib.Path, now: datetime) -> dict:
 <p class="lead">{len(ab)} open solicitations from {E(name)}, updated {today}.</p>
 <div class="layout"><main>{bid_list(ab, now)}</main>{side()}</div>"""
         write(p, page(p, f"{name} Bids and RFPs ({len(ab)} open) | Turas",
-                      f"{len(ab)} open bids, RFPs and RFQs from {name}. Due dates and links to the official postings, updated daily.",
+                      f"{len(ab)} open bids, RFPs and RFQs from {name}. Due dates, updated daily.",
                       [("Home", "/"), ("Texas bids", "/texas/"), (name, p)], body), 6)
 
     # bid pages
@@ -369,25 +378,22 @@ def build(bids: list[dict], out: pathlib.Path, now: datetime) -> dict:
         if b["_trades"]:
             facts.append(("Trade", ", ".join(f'<a href="/texas/{TRADE_SLUG[t]}/">{E(m.TRADES[t][0])}</a>' for t in b["_trades"])))
         facts.append(("Source", E(b["_source"])))
-        desc = re.sub(r"\s+", " ", b.get("description") or "").strip()
-        desc_html = f'<h2>Description</h2><div class="desc">{E(desc)}</div>' if desc and desc.lower() != b["_title"].lower() else ""
-        url = b.get("url") or ""
-        official = f'<p><a class="btn" href="{E(url)}" rel="nofollow noopener" target="_blank">View the official solicitation</a></p>' if url.startswith("http") else ""
+        gate = ('<div class="box box-cta"><h3>See the full bid</h3><p>The description, contacts and the link to the bid documents '
+                'are for subscribers. Start your free month to see this bid and every other open Texas bid for your trade.</p>'
+                '<a class="btn" href="/#join">Start your free month</a> <a class="arrow" href="/app/">Subscriber sign in</a></div>')
         body = f"""<h1>{E(b["_title"])}</h1>
 <div class="layout"><main>
 <dl class="facts">{"".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts)}</dl>
-{official}{desc_html}
-<p class="note">Bid documents, addenda and the exact deadline are on the agency's site. Check there before you bid.</p>
+{gate}
 {"<h2>Similar open bids</h2>" + bid_list(related, now) if related else ""}
 </main>{side(trade)}</div>"""
         due_s = b["_due"].strftime("%b %-d, %Y")
         where = f" in {b['_place']}" if b["_place"] else ""
         p = f"/texas/bid/{b['id']}/"
         write(p, page(p, f"{b['_title'][:70]} | {b['_agency'][:40]} | Turas",
-                      f"{b['_agency']} bid{where}: {b['_title'][:110]}. Due {due_s}. Details and link to the official solicitation.",
+                      f"{b['_agency']} bid{where}: {b['_title'][:110]}. Due {due_s}.",
                       [("Home", "/"), ("Texas bids", "/texas/"), (b["_title"][:50], p)], body), 4)
-        manifest[str(b["id"])] = {"title": b["_title"], "agency": b["_agency"], "trade": trade,
-                                  "due": b["_due"].isoformat(), "closed": None}
+        manifest[str(b["id"])] = {"title": b["_title"], "agency": b["_agency"], "trade": trade, "closed": None}
 
     # closed bids: keep a noindex page for a while so old links and search results land somewhere useful
     for bid_id, info in old_manifest.items():
