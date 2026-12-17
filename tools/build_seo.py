@@ -147,6 +147,7 @@ HEAD = """<meta name="theme-color" content="#0b2239"><link rel="icon" href="/ass
 TOP = f"""<header class="nav"><div class="wrap nav-in">{LOGO}<nav class="nav-links" aria-label="Main">{NAV_LINKS}</nav><a class="btn btn-sm" href="/#join">Free 4-week pilot</a>
 <details class="nav-menu"><summary aria-label="Menu"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></summary><div>{NAV_LINKS}</div></details></div></header>"""
 FOOT = f"""<footer class="foot"><div class="wrap"><div class="foot-top">{LOGO}<div class="foot-links"><a href="/">Home</a><a href="/texas/">All Texas bids</a><a href="/bid-help/">Bid help</a><a href="/app/">Subscriber login</a><a href="mailto:digest@turasadventure.com">digest@turasadventure.com</a></div></div>
+<p class="foot-ask">Please provide feedback and new ideas at <a href="mailto:turassupport@turasadventure.com">turassupport@turasadventure.com</a></p>
 <div class="foot-legal"><div>Turas, Austin, Texas. Bid details come from the agencies' own public postings and can change. Always check the official solicitation before you bid.</div></div></div></footer>"""
 
 

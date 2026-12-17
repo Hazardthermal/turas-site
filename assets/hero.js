@@ -1,10 +1,11 @@
-// Turas homepage hero: a 3D map of Texas drawn with dots.
-// Hills and gold lights show where government bids are open today. The numbers come from
-// /texas/_hero.json, which tools/build_seo.py rewrites every morning. The map shape comes from
-// /assets/texas-geo.json (built once by tools/build_hero_geo.py in the private repo).
+// The Turas map: a 3D map of Texas drawn with dots, used on the home page and in the subscriber portal.
+// Hills and gold lights show where government bids are open. On the home page the numbers come from
+// /texas/_hero.json, which tools/build_seo.py rewrites every morning; the portal counts the
+// subscriber's own matching bids. The map shape comes from /assets/texas-geo.json (built once by
+// tools/build_hero_geo.py in the private repo).
 //
-// This file is only loaded on desktops that can afford it. The page decides that (see the
-// small script at the end of index.html) and shows a still picture everywhere else.
+// This file is only loaded where the page decides the device can run it (see the small script at
+// the end of index.html, and mapPanel() in app/app.js). Everyone else gets a still picture or a list.
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Points, LineSegments, Mesh,
   BufferGeometry, BufferAttribute, ShaderMaterial, Vector3, Vector2, Plane, Raycaster,
@@ -15,7 +16,11 @@ const FOV = 30;                 // camera field of view, degrees
 const PITCH = 0.8;             // how far the camera looks down on the map, radians
 const HEIGHT = 0.23;            // height of the tallest hill, in map units (the state is 2 wide)
 const SPACING = 0.0185;         // distance between dots
-const MAX_PINS = 8;             // city labels that are always on
+const MAX_PINS = 10;            // city labels to try to show (fewer fit when they would overlap)
+// The map swings slowly from side to side. 180 degrees faces it head-on with north at the top.
+const SWING_FROM = 100;         // degrees
+const SWING_TO = 260;           // degrees
+const SWING_SECONDS = 46;       // one full swing, there and back
 const PULSES = 6;               // busiest places send out rings
 
 // ---- shaders ---------------------------------------------------------------------------------
@@ -103,14 +108,14 @@ void main() {
 
 // One gold light per place with open bids.
 const MARK_VERT = /* glsl */ `
-uniform float uTime, uIntro, uSize, uHot;
+uniform float uTime, uIntro, uSize, uHot, uSel;
 attribute float aAmp, aIndex;
 varying float vAmp;
 varying float vHot;
 void main() {
   vec4 mv = modelViewMatrix * vec4(position.x, position.y * uIntro, position.z, 1.0);
   gl_Position = projectionMatrix * mv;
-  vHot = 1.0 - step(0.5, abs(aIndex - uHot));
+  vHot = max(1.0 - step(0.5, abs(aIndex - uHot)), 1.0 - step(0.5, abs(aIndex - uSel)));
   float beat = 1.0 + 0.12 * sin(uTime * 1.6 + aIndex * 1.7);
   gl_PointSize = uSize * (2.6 + 5.0 * aAmp + 3.0 * vHot) * beat * smoothstep(0.55, 1.0, uIntro) / -mv.z;
   vAmp = aAmp;
@@ -131,7 +136,7 @@ void main() {
 
 // A thin beam of light standing on each of the busiest places. Always turned to face the camera.
 const BEAM_VERT = /* glsl */ `
-uniform float uTime, uIntro, uWidth, uHot;
+uniform float uTime, uIntro, uWidth, uHot, uSel;
 attribute vec2 aCorner;   // side (-1 or 1), top (0 or 1)
 attribute float aLen, aIndex;
 varying vec2 vUv;
@@ -140,7 +145,7 @@ void main() {
   float grow = smoothstep(0.6, 1.0, uIntro);
   vec3 base = vec3(position.x, position.y * uIntro, position.z);
   vec4 mv = modelViewMatrix * vec4(base + vec3(0.0, aCorner.y * aLen * grow, 0.0), 1.0);
-  float hot = 1.0 - step(0.5, abs(aIndex - uHot));
+  float hot = max(1.0 - step(0.5, abs(aIndex - uHot)), 1.0 - step(0.5, abs(aIndex - uSel)));
   mv.x += aCorner.x * uWidth * (1.0 + hot * 0.6);
   gl_Position = projectionMatrix * mv;
   vUv = aCorner;
@@ -199,13 +204,13 @@ function segments(lines, closed, maxLen) {
   return out;
 }
 
-function geometry(xy, field, extra) {
+// Flat geometry for a list of x,y points. Its heights (aH) are filled in when the bid counts arrive.
+function geometry(xy, extra) {
   const n = xy.length / 2;
   const pos = new Float32Array(n * 3), h = new Float32Array(n);
   for (let i = 0; i < n; i++) {
     pos[3 * i] = xy[2 * i];
     pos[3 * i + 2] = -xy[2 * i + 1];      // north is away from the camera
-    h[i] = field(xy[2 * i], xy[2 * i + 1]);
   }
   const g = new BufferGeometry();
   g.setAttribute("position", new BufferAttribute(pos, 3));
@@ -223,14 +228,28 @@ function blended(opts) {
 }
 
 // ---- the scene -------------------------------------------------------------------------------
-// host: the .hero element. opts.geo / opts.data: promises or objects. opts.force: run even on
-// software rendering. opts.still: draw one settled frame and stop (used to make the still picture).
+// host: the element that holds .hero-map (the canvas goes in there) and .hero-pins (the labels).
+//   opts.geo, opts.data   promises or objects: texas-geo.json, and { places: [{ n, s, c, x, y, p }] }
+//   opts.layout           "center" puts the map in the middle of the host; "side" (the default) sets it
+//                         right of the headline on wide screens
+//   opts.href(place)      link for a place's label. Default: its /texas/ page, if it has one
+//   opts.onPick(place)    called when a place is clicked, instead of following a link
+//   opts.pad              { top, bottom, side } pixels to keep clear inside the host
+//   opts.pins             how many labels to try to show
+//   opts.calm             no swinging or pulsing (for people who have asked for less motion)
+//   opts.force            run even on software rendering
+//   opts.still            draw one settled frame and stop (used to make the still picture)
+// Returns { canvas, update(data), select(slug), destroy() }.
 export async function mount(host, opts = {}) {
   const stage = host.querySelector(".hero-map");
   const pinBox = host.querySelector(".hero-pins");
   if (!stage) return null;
-  const [geo, data] = await Promise.all([opts.geo, Promise.resolve(opts.data).catch(() => null)]);
+  const [geo, firstData] = await Promise.all([opts.geo, Promise.resolve(opts.data).catch(() => null)]);
   if (!geo || !geo.outline) return null;
+  const layout = opts.layout || "side";
+  const calm = !!opts.calm;
+  const hrefOf = opts.href || ((p) => (p.p ? "/texas/" + p.s + "/" : null));
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
   const canvas = document.createElement("canvas");
   canvas.className = "hero-canvas";
@@ -245,112 +264,183 @@ export async function mount(host, opts = {}) {
   }
   renderer.setClearColor(0x000000, 0);
 
-  // -- data: places with open bids become hills
+  // -- the fixed parts: dots, county lines and the outline
   const k = 1 / geo.scale;
   const toUnit = (a) => Array.from(a, (v) => v * k);
   const rings = geo.outline.map(toUnit);
-  const places = ((data && data.places) || []).filter((p) => p.c > 0).sort((a, b) => b.c - a.c)
-    .map((p) => ({ name: p.n, slug: p.s, count: p.c, page: !!p.p, x: p.x * k, y: p.y * k }));
-  const top = Math.max(8, places.length ? places[0].count : 0);
-  for (const p of places) {
-    p.amp = Math.log(1 + p.count) / Math.log(1 + top);
-    p.sig2 = 2 * (0.024 + 0.038 * p.amp) ** 2;
-  }
-  const field = (x, y) => {
-    let s = 0;
-    for (const p of places) {
-      const d2 = (x - p.x) ** 2 + (y - p.y) ** 2;
-      if (d2 < p.sig2 * 5) s += p.amp * Math.exp(-d2 / p.sig2);
-    }
-    return (1.45 * s) / (1 + 0.45 * s);      // close hills add up, but level off instead of spiking
-  };
-  for (const p of places) p.h = field(p.x, p.y) * HEIGHT;
+  let reach = 0;                 // how far the state reaches from the point it turns on
+  for (const r of rings) for (let i = 0; i < r.length; i += 2) reach = Math.max(reach, Math.hypot(r[i], r[i + 1]));
 
-  // -- objects
   const uniforms = {
     uTime: { value: 0 }, uIntro: { value: 0 }, uHeight: { value: HEIGHT }, uSize: { value: 1 },
     uPointer: { value: new Vector3(0, 0, 0) }, uRipple: { value: new Vector3(0, 0, -1) },
-    uSolid: { value: opts.still ? 1 : 0.7 }, uHot: { value: -1 }, uWidth: { value: 0.014 },
-    uPulse: { value: Array.from({ length: PULSES }, (_, i) => {
-      const p = places[i];
-      return p ? [p.x, -p.y, i * 0.37, 0.35 + 0.65 * p.amp] : [0, 0, 0, 0];
-    }).flat() },
+    uSolid: { value: opts.still ? 1 : 0.7 }, uHot: { value: -1 }, uSel: { value: -1 }, uWidth: { value: 0.014 },
+    uPulse: { value: new Array(PULSES * 4).fill(0) },
   };
   const scene = new Scene();
   const map = new Group();
   scene.add(map);
 
+  const dotXY = fillDots(rings, SPACING);
+  const countyXY = segments(geo.counties.map(toUnit), false, 0.03);
+  const outlineXY = segments(rings, true, 0.02);
   const dots = new Points(
-    geometry(fillDots(rings, SPACING), field, (g, n) => {
+    geometry(dotXY, (g, n) => {
       const seed = new Float32Array(n);
       for (let i = 0; i < n; i++) seed[i] = (Math.sin(i * 12.9898) * 43758.5453) % 1 + 1;
       g.setAttribute("aSeed", new BufferAttribute(seed, 1));
     }),
     blended({ uniforms, vertexShader: DOT_VERT, fragmentShader: DOT_FRAG }));
   const lineMat = (alpha) => blended({ uniforms: { ...uniforms, uAlpha: { value: alpha } }, vertexShader: LINE_VERT, fragmentShader: LINE_FRAG });
-  const counties = new LineSegments(geometry(segments(geo.counties.map(toUnit), false, 0.03), field), lineMat(0.13));
-  const outline = new LineSegments(geometry(segments(rings, true, 0.02), field), lineMat(0.62));
+  const counties = new LineSegments(geometry(countyXY), lineMat(0.15));
+  const outline = new LineSegments(geometry(outlineXY), lineMat(0.74));
   map.add(counties, dots, outline);
-
-  if (places.length) {
-    const n = places.length;
-    const pos = new Float32Array(n * 3), amp = new Float32Array(n), idx = new Float32Array(n);
-    places.forEach((p, i) => { pos.set([p.x, p.h + 0.012, -p.y], i * 3); amp[i] = p.amp; idx[i] = i; });
-    const g = new BufferGeometry();
-    g.setAttribute("position", new BufferAttribute(pos, 3));
-    g.setAttribute("aAmp", new BufferAttribute(amp, 1));
-    g.setAttribute("aIndex", new BufferAttribute(idx, 1));
-    map.add(new Points(g, blended({ uniforms, vertexShader: MARK_VERT, fragmentShader: MARK_FRAG })));
-
-    const beams = places.slice(0, 14).filter((p) => p.count >= 2);
-    const bp = [], bc = [], bl = [], bi = [], tri = [];
-    beams.forEach((p, i) => {
-      const len = 0.06 + 0.16 * p.amp;
-      for (const [sx, ty] of [[-1, 0], [1, 0], [1, 1], [-1, 1]]) {
-        bp.push(p.x, p.h, -p.y); bc.push(sx, ty); bl.push(len); bi.push(places.indexOf(p));
-      }
-      tri.push(i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3);
-    });
-    const bg = new BufferGeometry();
-    bg.setAttribute("position", new BufferAttribute(new Float32Array(bp), 3));
-    bg.setAttribute("aCorner", new BufferAttribute(new Float32Array(bc), 2));
-    bg.setAttribute("aLen", new BufferAttribute(new Float32Array(bl), 1));
-    bg.setAttribute("aIndex", new BufferAttribute(new Float32Array(bi), 1));
-    bg.setIndex(tri);
-    const beamMesh = new Mesh(bg, blended({ uniforms, vertexShader: BEAM_VERT, fragmentShader: BEAM_FRAG }));
-    beamMesh.frustumCulled = false;
-    map.add(beamMesh);
-  }
+  const relief = [[dots, dotXY], [counties, countyXY], [outline, outlineXY]];
+  const markMat = blended({ uniforms, vertexShader: MARK_VERT, fragmentShader: MARK_FRAG });
+  const beamMat = blended({ uniforms, vertexShader: BEAM_VERT, fragmentShader: BEAM_FRAG });
   for (const o of map.children) o.frustumCulled = false;   // the shaders move things; never cull
 
-  // -- camera: sized so the map takes about half of a wide hero, sitting right of the headline
+  // -- the bid counts: places with open bids become hills, lights, beams and labels
+  let places = [], marks = null, beams = null;
+  let hot = -1, sel = -1, tipFor = -1, near = -1;
+  function setData(data) {
+    const keep = sel >= 0 && places[sel] ? places[sel].slug : null;
+    places = ((data && data.places) || []).filter((p) => p.c > 0)
+      .sort((a, b) => b.c - a.c || (a.s < b.s ? -1 : 1))
+      .map((p) => ({ name: p.n, slug: p.s, count: p.c, x: p.x * k, y: p.y * k, raw: p }));
+    const top = Math.max(8, places.length ? places[0].count : 0);
+    for (const p of places) {
+      p.amp = Math.log(1 + p.count) / Math.log(1 + top);
+      p.sig2 = 2 * (0.024 + 0.038 * p.amp) ** 2;
+    }
+    const field = (x, y) => {
+      let s = 0;
+      for (const p of places) {
+        const d2 = (x - p.x) ** 2 + (y - p.y) ** 2;
+        if (d2 < p.sig2 * 5) s += p.amp * Math.exp(-d2 / p.sig2);
+      }
+      return (1.45 * s) / (1 + 0.45 * s);      // close hills add up, but level off instead of spiking
+    };
+    for (const p of places) p.h = field(p.x, p.y) * HEIGHT;
+    for (const [obj, xy] of relief) {
+      const a = obj.geometry.getAttribute("aH");
+      for (let i = 0; i < a.count; i++) a.array[i] = field(xy[2 * i], xy[2 * i + 1]);
+      a.needsUpdate = true;
+    }
+    for (let i = 0; i < PULSES; i++) {
+      const p = places[i];
+      uniforms.uPulse.value.splice(i * 4, 4, ...(p ? [p.x, -p.y, i * 0.37, 0.35 + 0.65 * p.amp] : [0, 0, 0, 0]));
+    }
+    for (const old of [marks, beams]) if (old) { map.remove(old); old.geometry.dispose(); }
+    marks = beams = null;
+    if (places.length) {
+      const n = places.length;
+      const pos = new Float32Array(n * 3), amp = new Float32Array(n), idx = new Float32Array(n);
+      places.forEach((p, i) => { pos.set([p.x, p.h + 0.012, -p.y], i * 3); amp[i] = p.amp; idx[i] = i; });
+      const g = new BufferGeometry();
+      g.setAttribute("position", new BufferAttribute(pos, 3));
+      g.setAttribute("aAmp", new BufferAttribute(amp, 1));
+      g.setAttribute("aIndex", new BufferAttribute(idx, 1));
+      marks = new Points(g, markMat);
+
+      const lit = places.slice(0, 16).filter((p) => p.count >= 2);
+      const bp = [], bc = [], bl = [], bi = [], tri = [];
+      lit.forEach((p, i) => {
+        const len = 0.06 + 0.16 * p.amp;
+        for (const [sx, ty] of [[-1, 0], [1, 0], [1, 1], [-1, 1]]) {
+          bp.push(p.x, p.h, -p.y); bc.push(sx, ty); bl.push(len); bi.push(places.indexOf(p));
+        }
+        tri.push(i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3);
+      });
+      const bg = new BufferGeometry();
+      bg.setAttribute("position", new BufferAttribute(new Float32Array(bp), 3));
+      bg.setAttribute("aCorner", new BufferAttribute(new Float32Array(bc), 2));
+      bg.setAttribute("aLen", new BufferAttribute(new Float32Array(bl), 1));
+      bg.setAttribute("aIndex", new BufferAttribute(new Float32Array(bi), 1));
+      bg.setIndex(tri);
+      beams = new Mesh(bg, beamMat);
+      marks.frustumCulled = beams.frustumCulled = false;
+      map.add(marks, beams);
+    }
+    hot = near = tipFor = -1;
+    sel = keep ? places.findIndex((p) => p.slug === keep) : -1;
+    uniforms.uSel.value = sel;
+    buildPins();
+  }
+
+  // -- camera: sized so the whole swing of the map stays inside the host
   const camera = new PerspectiveCamera(FOV, 1, 0.1, 50);
-  const view = { w: 0, h: 0, dpr: 1 };
+  const view = { w: 0, h: 0, dpr: 1, turn: 0.003, clear: [] };
   const tanHalf = Math.tan((FOV * Math.PI) / 360);
+  const probe = new Vector3();
+  function aim(mapPx, cx, cy) {          // mapPx: width of the state on screen; cx, cy: where its middle sits
+    const dist = view.h / (tanHalf * mapPx);
+    camera.aspect = view.w / view.h;
+    camera.position.set(0, Math.sin(PITCH) * dist, Math.cos(PITCH) * dist);
+    camera.lookAt(0, 0.04, 0);
+    camera.setViewOffset(view.w, view.h, view.w / 2 - cx, view.h / 2 - cy, view.w, view.h);
+    camera.updateProjectionMatrix();
+    camera.updateMatrixWorld(true);
+  }
+  // The box on screen that the turning map can reach: the ground it sweeps, plus the hills and beams.
+  function swept() {
+    const b = [1e9, 1e9, -1e9, -1e9];
+    for (let i = 0; i < 24; i++) {
+      const a = (i / 24) * Math.PI * 2;
+      for (const [r, up] of [[reach * 0.97, 0], [reach * 0.62, HEIGHT + 0.2]]) {
+        probe.set(Math.cos(a) * r, up, Math.sin(a) * r).project(camera);
+        const x = (probe.x * 0.5 + 0.5) * view.w, y = (0.5 - probe.y * 0.5) * view.h;
+        b[0] = Math.min(b[0], x); b[1] = Math.min(b[1], y); b[2] = Math.max(b[2], x); b[3] = Math.max(b[3], y);
+      }
+    }
+    return b;
+  }
   function resize() {
     const w = stage.clientWidth, h = stage.clientHeight;
     if (!w || !h) return;
+    const narrowed = view.w && (view.w < 620) !== (w < 620);
     view.w = w; view.h = h;
     view.dpr = Math.min(window.devicePixelRatio || 1, view.cap || 2, w * h > 1.4e6 ? 1.5 : 2);
     renderer.setPixelRatio(view.dpr);
     renderer.setSize(w, h, false);
-    const wide = w >= 900 && !opts.still;
-    const mapPx = wide ? Math.min(w * 0.45, h * 0.94) : Math.min(w * 0.9, h * 1.0);
-    const dist = h / (tanHalf * mapPx);
-    camera.aspect = w / h;
-    camera.position.set(0, Math.sin(PITCH) * dist, Math.cos(PITCH) * dist);
-    camera.lookAt(0, 0.04, 0);
-    if (wide) camera.setViewOffset(w, h, -Math.min(w * 0.24, w / 2 - mapPx * 0.6), -h * 0.03, w, h);
-    else camera.clearViewOffset();
-    camera.updateProjectionMatrix();
-    uniforms.uSize.value = (SPACING * 0.4 * h * view.dpr) / (2 * tanHalf);
-    layoutPins();
+    let mapPx = Math.min(w * 0.9, h);
+    if (opts.still) aim(mapPx, w / 2, h / 2);
+    else {
+      const pad = { top: 46, bottom: 26, side: 8, ...opts.pad };
+      const side = layout === "side" && w >= 900;
+      mapPx = side ? Math.min(w * 0.58, h * 1.4) : Math.min(w * 1.2, h * 1.4);
+      for (let i = 0; i < 3; i++) {        // shrink until the swing fits
+        aim(mapPx, w / 2, h / 2);
+        const b = swept();
+        const f = Math.min((h - pad.top - pad.bottom) / (b[3] - b[1]), side ? 9 : (w - 2 * pad.side) / (b[2] - b[0]));
+        if (f >= 1) break;
+        mapPx *= f;
+      }
+      aim(mapPx, w / 2, h / 2);
+      const b = swept();
+      aim(mapPx, side ? w * 0.7 : w / 2, h / 2 + pad.top + (h - pad.top - pad.bottom) / 2 - (b[1] + b[3]) / 2);
+    }
+    view.turn = 2 / mapPx;               // dragging across half the map turns it about a radian
+    uniforms.uSize.value = (SPACING * 0.44 * h * view.dpr) / (2 * tanHalf);
+    keepClear();
+    if (narrowed) buildPins();
+  }
+  // Text and buttons that sit over the map (.hero-copy, .map-keep): labels stay out of their way.
+  function keepClear() {
+    view.clear = [];
+    if (opts.still) return;
+    const s = stage.getBoundingClientRect();
+    for (const el of host.querySelectorAll(".hero-copy, .map-keep")) {
+      const c = el.getBoundingClientRect();
+      if (c.width && c.height) view.clear.push([c.left - s.left - 10, c.top - s.top - 10, c.right - s.left + 10, c.bottom - s.top + 10]);
+    }
   }
 
   // -- labels: real links over the map, so they work with the keyboard and without the mouse
   const pins = [];
   const tip = document.createElement("a");
-  const label = (el, p) => {
+  let dragEnd = -1e9;
+  function label(el, p) {
     el.innerHTML = "";
     const name = document.createElement("span");
     name.textContent = p.name;
@@ -359,140 +449,213 @@ export async function mount(host, opts = {}) {
     const more = document.createElement("i");
     more.textContent = p.count === 1 ? " open bid" : " open bids";
     el.append(name, num, more);
-    if (p.page) el.href = "/texas/" + p.slug + "/"; else el.removeAttribute("href");
+    const href = opts.onPick ? "#" : hrefOf(p.raw);
+    if (href) el.href = href; else el.removeAttribute("href");
     el.setAttribute("aria-label", `${p.name}: ${p.count}${more.textContent}`);
-  };
-  const v3 = new Vector3();
-  function screen(p, yUp) {
-    v3.set(p.x, yUp, -p.y).applyMatrix4(map.matrixWorld).project(camera);
-    return [(v3.x * 0.5 + 0.5) * view.w, (0.5 - v3.y * 0.5) * view.h];
   }
-  function layoutPins() {
+  function pick(i, e) {
+    const p = places[i];
+    if (!p) return;
+    if (opts.onPick) { if (e) e.preventDefault(); opts.onPick(p.raw); return; }
+    const href = hrefOf(p.raw);
+    if (href && !e) location.href = href;         // labels are links and follow themselves
+  }
+  function buildPins() {
     if (!pinBox || opts.still) return;
     pinBox.innerHTML = "";
     pins.length = 0;
-    map.rotation.set(0, 0, 0);
-    map.updateMatrixWorld(true);
-    camera.updateMatrixWorld(true);
-    const copy = host.querySelector(".hero-copy");
-    const clear = copy ? copy.getBoundingClientRect().right - stage.getBoundingClientRect().left + 12 : view.w * 0.4;
-    const taken = [];
-    for (const p of places) {
-      if (pins.length >= MAX_PINS || p.count < 2) break;
-      const [x, y] = screen(p, p.h + 0.03);
-      const w = 28 + p.name.length * 6.9 + String(p.count).length * 8.5, h = 25;
-      const box = [x - w / 2 - 3, y - h - 16, x + w / 2 + 3, y - 14];
-      if (box[0] < clear || box[2] > view.w - 8 || box[1] < 12) continue;
-      if (taken.some((t) => box[0] < t[2] && box[2] > t[0] && box[1] < t[3] && box[3] > t[1])) continue;
-      taken.push(box);
+    const want = opts.pins || (view.w && view.w < 620 ? 5 : MAX_PINS);
+    for (let i = 0; i < places.length && pins.length < want; i++) {
+      const p = places[i];
+      if (p.count < 2 && pins.length >= 3) break;
       const el = document.createElement("a");
-      el.className = "pin";
+      el.className = "pin off";
       label(el, p);
-      el.addEventListener("pointerenter", () => { hot = places.indexOf(p); });
-      el.addEventListener("pointerleave", () => { hot = -1; });
-      el.addEventListener("focus", () => { hot = places.indexOf(p); });
-      el.addEventListener("blur", () => { hot = -1; });
+      el.addEventListener("pointerenter", () => { hot = i; wake(); });
+      el.addEventListener("pointerleave", () => { if (hot === i) hot = -1; });
+      el.addEventListener("focus", () => { hot = i; wake(); });
+      el.addEventListener("blur", () => { if (hot === i) hot = -1; });
+      el.addEventListener("click", (e) => {
+        if (performance.now() - dragEnd < 350) return e.preventDefault();
+        if (opts.onPick) { pick(i, e); if (e.detail) el.blur(); }     // a mouse click should not leave the map waiting on this label
+      });
       pinBox.append(el);
-      pins.push({ el, p });
+      pins.push({ el, p, i, w: 0, shown: false });
     }
+    for (const q of pins) q.w = q.el.offsetWidth || 30 + q.p.name.length * 7 + String(q.p.count).length * 9;
     tip.className = "pin pin-tip";
     tip.hidden = true;
     tip.tabIndex = -1;
     pinBox.append(tip);
   }
+  const v3 = new Vector3();
+  function screen(p, yUp) {
+    v3.set(p.x, yUp, -p.y).applyMatrix4(map.matrixWorld).project(camera);
+    return [(v3.x * 0.5 + 0.5) * view.w, (0.5 - v3.y * 0.5) * view.h];
+  }
+  // Labels move with the map, so each frame the busiest places get first call on the space.
+  // A label gives way when it would cover another one, the headline, or run off the edge.
+  const taken = [];
+  function layPin(q, active, show) {
+    const [x, y] = screen(q.p, (q.p.h + 0.03) * uniforms.uIntro.value);
+    const on = q.i === active;
+    const w = q.w + (on ? 68 : 0), g = q.shown ? 0 : 6;      // a little stickiness, so labels do not flicker
+    const x0 = x - w / 2 - 3, y0 = y - 41, x1 = x + w / 2 + 3, y1 = y - 14;
+    const hits = (t) => x0 - g < t[2] && x1 + g > t[0] && y0 - g < t[3] && y1 + g > t[1];
+    const inside = x0 - g >= 4 && x1 + g <= view.w - 4 && y0 - g >= 4 && y1 <= view.h - 4 && !view.clear.some(hits);
+    const ok = show && (on || inside) && !taken.some(hits);
+    if (ok) taken.push([x0, y0, x1, y1]);
+    q.shown = ok;
+    q.el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%) translateY(-16px)`;
+    q.el.classList.toggle("off", !ok);
+    q.el.classList.toggle("on", on);
+    q.el.classList.toggle("sel", q.i === sel);
+  }
+  function layPins(active, show) {
+    taken.length = 0;
+    for (const q of pins) if (q.i === active || q.i === sel) layPin(q, active, show);
+    for (const q of pins) if (q.i !== active && q.i !== sel) layPin(q, active, show);
+  }
 
-  // -- pointer: tilt the map, lift the dots under the cursor, name the nearest place
+  // -- pointer: lift the dots under the cursor, name the nearest place, drag to turn the map
   const pointer = { x: 0, y: 0, inside: false, px: -1, py: -1 };
   const ray = new Raycaster(), ground = new Plane(new Vector3(0, 1, 0), 0), hit = new Vector3(), ndc = new Vector2();
-  let hot = -1, tipFor = -1, strength = 0, rippleAt = -1;
+  let strength = 0, rippleAt = -1, drag = null, heldUntil = 0;
   function groundPoint(px, py) {
     ndc.set((px / view.w) * 2 - 1, 1 - (py / view.h) * 2);
     ray.setFromCamera(ndc, camera);
     if (!ray.ray.intersectPlane(ground, hit)) return null;
     return map.worldToLocal(hit);
   }
+  function nearest(px, py) {             // the place whose light is closest to a point on screen, within reach
+    let best = 30 * 30, at = -1;
+    for (let i = 0; i < places.length; i++) {
+      const [x, y] = screen(places[i], places[i].h + 0.02);
+      const d = (x - px) ** 2 + (y - py) ** 2;
+      if (d < best) { best = d; at = i; }
+    }
+    return at;
+  }
+  const pickable = (i) => i >= 0 && !!(opts.onPick || hrefOf(places[i].raw));
+  const pinHover = () => !!pinBox && (pinBox.matches(":hover") || pinBox.contains(document.activeElement));
+  const SKIP = "a,button,input,label,summary,select,textarea,.hero-copy,.map-keep";
+
+  // -- the swing: a slow turn from side to side that waits while you aim at something
+  const half = ((SWING_TO - SWING_FROM) / 2) * (Math.PI / 180);
+  const mid = ((SWING_TO + SWING_FROM) / 2 - 180) * (Math.PI / 180);
+  const rate = (2 * Math.PI) / SWING_SECONDS;
+  let phase = calm ? 0 : Math.asin(-0.2), speed = calm ? 0 : rate;
+  let turn = opts.still ? -0.1 : mid + half * Math.sin(phase);     // where the swing or a drag has the map
+  const lean = { x: 0, y: 0 };                                        // a small tilt toward the pointer
+
   function onMove(e) {
     const r = stage.getBoundingClientRect();
     pointer.px = e.clientX - r.left; pointer.py = e.clientY - r.top;
     pointer.x = (pointer.px / r.width) * 2 - 1; pointer.y = (pointer.py / r.height) * 2 - 1;
     pointer.inside = true;
+    if (drag && e.pointerId === drag.id) {
+      const dx = e.clientX - drag.x;
+      if (!drag.moved && Math.abs(dx) > 4) {
+        drag.moved = true;
+        host.classList.add("hero-drag");
+        try { host.setPointerCapture(e.pointerId); } catch (err) { /* fine without it */ }
+      }
+      if (drag.moved) {
+        const next = clamp(drag.turn + dx * view.turn, mid - half, mid + half);
+        if (next !== turn) drag.dir = next > turn ? 1 : -1;
+        turn = next;
+      }
+    }
     wake();
   }
-  function onLeave() { pointer.inside = false; pointer.x = pointer.y = 0; if (!pinHover()) hot = -1; }
-  const pinHover = () => pinBox && pinBox.matches(":hover");
+  function onLeave() { pointer.inside = false; pointer.x = pointer.y = 0; near = -1; }
+  function onDown(e) {
+    if (e.pointerType === "touch" || e.button !== 0 || e.target.closest(SKIP)) return;
+    drag = { id: e.pointerId, x: e.clientX, turn, moved: false, dir: Math.cos(phase) >= 0 ? 1 : -1 };
+  }
+  function onUp(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (drag.moved) {                    // carry on swinging from here, the way it was last pushed
+      const s = clamp((turn - mid) / half, -1, 1);
+      phase = drag.dir >= 0 ? Math.asin(s) : Math.PI - Math.asin(s);
+      speed = 0;
+      heldUntil = performance.now() + 900;
+      dragEnd = performance.now();
+      host.classList.remove("hero-drag");
+    }
+    drag = null;
+    wake();
+  }
   function onClick(e) {
-    if (e.target.closest("a,button,input,label,summary")) return;
+    if (performance.now() - dragEnd < 350) return;
+    if (e.target.closest(SKIP)) return;
     const r = stage.getBoundingClientRect();
-    const g = groundPoint(e.clientX - r.left, e.clientY - r.top);
+    const px = e.clientX - r.left, py = e.clientY - r.top;
+    const i = nearest(px, py);
+    if (pickable(i)) return pick(i);
+    const g = groundPoint(px, py);
     if (g && Math.abs(g.x) < 1.3 && Math.abs(g.z) < 1.3) { uniforms.uRipple.value.set(g.x, g.z, 0); rippleAt = time; wake(); }
   }
+  const listen = [];
+  const on = (target, type, fn, o) => { target.addEventListener(type, fn, o); listen.push([target, type, fn, o]); };
   if (!opts.still) {
-    host.addEventListener("pointermove", onMove, { passive: true });
-    host.addEventListener("pointerleave", onLeave, { passive: true });
-    host.addEventListener("click", onClick);
+    on(host, "pointermove", onMove, { passive: true });
+    on(host, "pointerleave", onLeave, { passive: true });
+    on(host, "pointerdown", onDown, { passive: true });
+    on(window, "pointerup", onUp, { passive: true });
+    on(window, "pointercancel", onUp, { passive: true });
+    on(host, "click", onClick);
   }
 
   // -- loop
-  let time = opts.still ? 11.2 : 0, last = 0, raf = 0, visible = true, onScreen = true, started = 0;
-  let slow = 0, frames = 0, sleepy = false, lastActive = 0, lost = false, drawn = 0;
-  const yaw = { v: opts.still ? -0.1 : -0.34, t: 0 }, pitch = { v: 0, t: 0 };
+  let time = opts.still || calm ? 11.2 : 0, last = 0, raf = 0, visible = true, onScreen = true, started = 0;
+  let slow = 0, frames = 0, sleepy = calm, lastActive = 0, lost = false, dead = false;
 
   function frame(now) {
     raf = 0;
-    if (lost) return;
-    // nobody touching the map: the slow drift looks the same at half the frame rate
-    if (!opts.still && started && now - started > 2600 && !pointer.inside && rippleAt < 0 && now - drawn < 30) {
-      raf = requestAnimationFrame(frame);
-      return;
-    }
-    drawn = now;
+    if (lost || dead) return;
     const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016);
     last = now;
-    time += dt;
+    if (!calm) time += dt;
     if (!started) started = now;
-    const intro = opts.still ? 1 : Math.min(1, (now - started) / 2200);
+    const intro = opts.still || calm ? 1 : Math.min(1, (now - started) / 2200);
     uniforms.uIntro.value = 1 - (1 - intro) ** 3;
     uniforms.uTime.value = time;
 
-    // tilt eases toward the pointer, with a slow sway when nobody is touching it
-    yaw.t = Math.sin(time * 0.17) * 0.07 + pointer.x * 0.2;
-    pitch.t = pointer.y * 0.07;
     const ease = 1 - Math.exp(-dt * 3.2);
-    if (!opts.still) { yaw.v += (yaw.t - yaw.v) * ease; pitch.v += (pitch.t - pitch.v) * ease; }
-    map.rotation.set(pitch.v, yaw.v, 0);
+    const hovering = pinHover();
+    if (!opts.still) {
+      if (!drag || !drag.moved) {
+        const wait = calm || drag || hovering || pickable(near) || now < heldUntil;
+        speed += ((wait ? 0 : rate) - speed) * (1 - Math.exp(-dt * 5));
+        phase += speed * dt;
+        turn = mid + half * Math.sin(phase);
+      }
+      lean.x += ((pointer.inside && !drag ? pointer.x * 0.05 : 0) - lean.x) * ease;
+      lean.y += ((pointer.inside ? pointer.y * 0.06 : 0) - lean.y) * ease;
+    }
+    map.rotation.set(lean.y, clamp(turn + lean.x, mid - half, mid + half), 0);
     map.updateMatrixWorld(true);
 
-    let near = -1;
-    if (pointer.inside && !opts.still) {
+    near = -1;
+    let over = false;
+    if (pointer.inside && !opts.still && !(drag && drag.moved)) {
       const g = groundPoint(pointer.px, pointer.py);
-      const on = g && Math.abs(g.x) < 1.2 && Math.abs(g.z) < 1.2;
-      if (on) uniforms.uPointer.value.set(g.x, g.z, strength);
-      strength += ((on ? 1 : 0) - strength) * ease * 1.6;
-      // nearest place to the cursor, measured on screen
-      let best = 30 * 30;
-      for (let i = 0; i < places.length && on; i++) {
-        const [x, y] = screen(places[i], places[i].h + 0.02);
-        const d = (x - pointer.px) ** 2 + (y - pointer.py) ** 2;
-        if (d < best) { best = d; near = i; }
-      }
-    } else strength += (0 - strength) * ease * 1.6;
+      over = !!g && Math.abs(g.x) < 1.2 && Math.abs(g.z) < 1.2;
+      if (over) { uniforms.uPointer.value.set(g.x, g.z, strength); near = nearest(pointer.px, pointer.py); }
+    }
+    strength += ((over ? 1 : 0) - strength) * ease * 1.6;
     uniforms.uPointer.value.z = strength;
     if (rippleAt >= 0) {
       uniforms.uRipple.value.z = time - rippleAt;
       if (time - rippleAt > 2.4) { rippleAt = -1; uniforms.uRipple.value.z = -1; }
     }
 
-    const hover = pinHover();
-    const active = hover ? hot : near >= 0 ? near : hot;    // a label under the mouse wins, then the nearest light, then keyboard focus
+    const active = hovering && hot >= 0 ? hot : near >= 0 ? near : hot;    // a label under the mouse wins, then the nearest light, then keyboard focus
     uniforms.uHot.value = active;
-    for (const q of pins) {
-      const [x, y] = screen(q.p, (q.p.h + 0.03) * uniforms.uIntro.value);
-      q.el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%) translateY(-16px)`;
-      q.el.style.opacity = intro < 0.75 ? 0 : 1;
-      q.el.classList.toggle("on", places.indexOf(q.p) === active);
-    }
-    // the floating label for places that have no fixed one
-    const loose = !hover && near >= 0 && !pins.some((q) => places.indexOf(q.p) === near) ? near : -1;
+    layPins(active, intro >= 0.75);
+    // the floating label for places that have no fixed one on show
+    const loose = !hovering && near >= 0 && !pins.some((q) => q.i === near && q.shown) ? near : -1;
     if (loose !== tipFor) {
       tipFor = loose;
       tip.hidden = loose < 0;
@@ -503,43 +666,58 @@ export async function mount(host, opts = {}) {
       const [x, y] = screen(p, p.h + 0.03);
       tip.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%) translateY(-16px)`;
     }
-    host.classList.toggle("hero-point", near >= 0 && places[near].page && !hover);
+    host.classList.toggle("hero-point", pickable(near) && !hovering);
+    host.classList.toggle("hero-grab", over && !pickable(near) && !hovering);
 
     renderer.render(scene, camera);
     if (opts.still) return;
 
     // Slow machine? Drop the resolution once, then stop animating if that is not enough.
-    if (intro === 1 && frames < 240) {
+    if (intro === 1 && frames < 240 && !calm) {
       frames++;
       if (dt > 0.04) slow++;
       if (frames === 120 && slow > 50) { view.cap = 1; slow = 0; resize(); }
       if (frames === 240 && slow > 50) sleepy = true;
     }
-    if (pointer.inside || rippleAt >= 0) lastActive = now;
-    if (sleepy && now - lastActive > 1200) return;   // wakes again on pointer move or click
+    if (pointer.inside || rippleAt >= 0 || drag || hovering) lastActive = now;
+    if (sleepy && intro === 1 && now - lastActive > 1200) return;   // wakes again on pointer move, click or new data
     if (visible && onScreen) raf = requestAnimationFrame(frame);
   }
-  function wake() { if (!raf && visible && onScreen && !lost) { last = 0; raf = requestAnimationFrame(frame); } }
+  function wake() { if (!raf && visible && onScreen && !lost && !dead) { last = 0; lastActive = performance.now(); raf = requestAnimationFrame(frame); } }
 
-  // -- life cycle: only draw while the hero is on screen and the tab is in front
+  // -- life cycle: only draw while the map is on screen and the tab is in front
   stage.prepend(canvas);
   resize();
+  setData(firstData);
   const ro = new ResizeObserver(() => { resize(); wake(); });
   ro.observe(stage);
   const io = new IntersectionObserver((es) => { onScreen = es[0].isIntersecting; wake(); }, { threshold: 0.02 });
   io.observe(stage);
-  document.addEventListener("visibilitychange", () => { visible = !document.hidden; wake(); });
-  canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); lost = true; host.classList.remove("hero-live"); });
-  host.addEventListener("click", (e) => {       // click a light that has no fixed label
-    if (tipFor >= 0 && places[tipFor].page && !e.target.closest("a,button,input,label,summary")) {
-      location.href = "/texas/" + places[tipFor].slug + "/";
-    }
-  });
+  on(document, "visibilitychange", () => { visible = !document.hidden; wake(); });
+  on(canvas, "webglcontextlost", (e) => { e.preventDefault(); lost = true; host.classList.remove("hero-live"); });
 
+  const api = {
+    canvas,
+    update(data) { setData(data); wake(); },
+    select(slug) { sel = slug ? places.findIndex((p) => p.slug === slug) : -1; uniforms.uSel.value = sel; keepClear(); wake(); },
+    destroy() {
+      dead = true;
+      cancelAnimationFrame(raf);
+      ro.disconnect(); io.disconnect();
+      for (const [t, type, fn, o] of listen) t.removeEventListener(type, fn, o);
+      for (const o of [dots, counties, outline, marks, beams]) if (o) { o.geometry.dispose(); o.material.dispose(); }
+      renderer.dispose();
+      renderer.forceContextLoss();
+      canvas.remove();
+      if (pinBox) pinBox.innerHTML = "";
+      host.classList.remove("hero-live", "hero-point", "hero-grab", "hero-drag");
+    },
+  };
   if (opts.still) {
     frame(0);
-    return { canvas, capture: () => { frame(0); return canvas.toDataURL("image/png"); } };
+    api.capture = () => { frame(0); return canvas.toDataURL("image/png"); };
+    return api;
   }
   raf = requestAnimationFrame((t) => { frame(t); host.classList.add("hero-live"); });
-  return { canvas, places };
+  return api;
 }

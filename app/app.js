@@ -13,7 +13,7 @@ const PAGE = 40;
 const TZ = "America/Chicago";
 // Trades and places come from /taxonomy.json (shared with the signup page and the Monday digest;
 // source: Hazardthermal/claude digest/taxonomy.json). Loaded before the app starts.
-const TAX = { cats: {}, groups: [], catAlias: {}, regions: {}, regionAlias: {}, places: {} };
+const TAX = { cats: {}, catGroup: {}, groups: [], catAlias: {}, regions: {}, regionAlias: {}, places: {} };
 async function loadTaxonomy() {
   const t = await (await fetch("/taxonomy.json", { cache: "no-cache" })).json();
   for (const c of t.categories) {
@@ -21,6 +21,7 @@ async function loadTaxonomy() {
     let g = TAX.groups.find((x) => x.name === c.group);
     if (!g) TAX.groups.push((g = { name: c.group, keys: [] }));
     g.keys.push(c.key);
+    TAX.catGroup[c.key] = TAX.groups.indexOf(g);      // picks the tag colour
   }
   TAX.catAlias = t.category_aliases || {};
   for (const r of t.regions) TAX.regions[r.key] = r.label;
@@ -47,7 +48,7 @@ const PRODUCTS = {
   tx_digest: { name: "Texas Bid Digest", price: "$29/mo", blurb: "Every open Texas bid for your trades, in one email each Monday, plus full search here." },
   surplus_alerts: { name: "Surplus deal alerts", price: "$19/mo", blurb: "Government surplus auctions closing soon across Texas: vehicles, equipment, computers and more." },
   early_warning: { name: "Early-warning contracts", price: "$19/mo add-on", blurb: "Public contracts ending in the next 15 months, who holds them now and what they're worth, so you're ready before the rebid." },
-  niche_feed: { name: "National HVAC bid feed", price: "$29/mo", blurb: "HVAC, refrigeration and boiler bids from federal and large-city portals." },
+  niche_feed: { name: "Turas HVAC (nationwide)", price: "$29/mo", blurb: "Every open HVAC, refrigeration and boiler bid in the US, in its own section at the top of your Monday email. It doesn't use your trade or area picks." },
 };
 const EW_TRADES = {
   roofing: "Roofing", hvac: "HVAC", janitorial: "Janitorial and cleaning", landscaping: "Mowing and grounds", tree: "Tree work",
@@ -65,6 +66,9 @@ const $ = (s, el = document) => el.querySelector(s);
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const safeUrl = (u) => (/^https?:\/\//i.test(u || "") ? u : null);
 const like = (s) => s.replace(/[%_\\,()]/g, " ").trim();
+// A row of buttons where one is picked, for short lists such as "Due within".
+const seg = (name, map, sel, tones = {}) => `<div class="seg" role="radiogroup">${Object.entries(map).map(([k, v]) =>
+  `<label class="${tones[k] || ""}"><input type="radio" name="${name}" value="${esc(k)}"${String(k) === String(sel) ? " checked" : ""}><span>${esc(v)}</span></label>`).join("")}</div>`;
 const opts = (map, sel) => Object.entries(map).map(([k, v]) => `<option value="${esc(k)}"${k === sel ? " selected" : ""}>${esc(v)}</option>`).join("");
 const money = (v) => (v == null || v === "" || Number(v) === 0 ? null : Number(v) >= 1e6 ? `$${(Number(v) / 1e6).toFixed(1)}M` : `$${Number(v).toLocaleString("en-US", { maximumFractionDigits: 0 })}`);
 const DAY = 864e5;
@@ -214,6 +218,7 @@ async function route() {
   if (!S.session) return;
   let tab = location.hash.replace(/^#/, "").split("?")[0];
   if (!VIEWS[tab]) tab = has("tx_digest", "niche_feed") ? "bids" : "account";
+  if (MAP) { MAP.destroy(); MAP = null; }
   document.querySelectorAll(".tabs a").forEach((a) => a.classList.toggle("on", a.dataset.tab === tab));
   window.scrollTo(0, 0);
   await VIEWS[tab]($("#view"));
@@ -252,14 +257,57 @@ function locked(el, product, title) {
 }
 
 // ---------- Bids ----------
+// The 3D map at the top is the same one as on the home page (assets/hero.js). Here it counts the
+// subscriber's own matching bids, and clicking a place filters the list to it.
+const slugify = (s) => String(s).toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 70);
+let MAP = null;                       // the running map, shut down whenever the view changes
+let bidsRun = 0;
+// A bid counts as new for three days after we first saw it. Bids found on the first day of collecting
+// were already open before then, so they are backlog, not new (the Monday email does the same).
+const NEW_DAYS = 3;
+const BACKLOG_UNTIL = Date.parse("2026-12-18T18:42:00Z");
+const newSince = () => Math.max(Date.now() - NEW_DAYS * DAY, BACKLOG_UNTIL);
+const mapParts = {};                  // map code, outline and place coordinates, fetched once
+function canDrawMap() {
+  if (QS.get("hero") === "off") return false;
+  try {
+    const gl = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: QS.get("hero") !== "on" });
+    if (!gl) return false;
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return true;
+  } catch { return false; }
+}
+const placeXY = () => (mapParts.xy ||= fetch("/assets/tx-places.json").then((r) => r.json()).catch(() => ({})));
+
 async function viewBids(el) {
   if (!has("tx_digest", "niche_feed")) return locked(el, "tx_digest", "Search every open Texas bid");
   const p = prefs();
   const myTrades = expandTrades(p.trades);
-  const f = Object.assign({ q: "", trade: myTrades.length ? "mine" : "", region: "mine", agency: "", days: "60" },
+  // Turas HVAC subscribers get a switch for the nationwide HVAC feed; it starts on when HVAC is all they have.
+  const hvacSub = has("niche_feed"), hvacFirst = hvacSub && !has("tx_digest");
+  const f = Object.assign({ q: "", trade: myTrades.length ? "mine" : "", region: "mine", agency: "", days: "60", fresh: false, hvac: hvacFirst },
     store.get("bidFilters", {}));
+  if (!hvacSub) f.hvac = false;
+  if (!["7", "14", "30", "60", "365"].includes(String(f.days))) f.days = "60";
+  if (f.trade && f.trade !== "mine" && !TAX.cats[f.trade]) f.trade = "";
+  const showMap = !store.get("mapHidden", false) && canDrawMap();
+  let place = null;                   // { s, n, labels } once a place is picked on the map
   el.innerHTML = `
-    <div class="head"><div><h1>Open bids</h1><p class="muted small">Updated every morning from the Texas ESBD, city and county portals, and SAM.gov.</p></div></div>
+    <section class="mapcard" id="bmap"${showMap ? "" : " hidden"}>
+      <div class="hero-map"></div>
+      <nav class="hero-pins" aria-label="Open bids by place"></nav>
+      <div class="mapcard-top">
+        <div class="map-keep"><h1>Open bids</h1><p id="map-line">Finding your bids…</p></div>
+        <button class="mapbtn map-keep" id="map-hide" type="button">Hide map</button>
+      </div>
+      <div class="mapcard-foot">
+        <button class="btn map-keep" id="map-go" type="button">See the list</button>
+        <button class="mapbtn map-keep" id="map-clear" type="button" hidden>Show all of Texas</button>
+        <span class="map-hint map-keep">Click a light to see that place. Drag to turn the map.</span>
+      </div>
+    </section>
+    <div class="head" id="bhead"${showMap ? " hidden" : ""}><div><h1>Open bids</h1><p class="muted small">Updated every morning from the Texas ESBD, city and county portals, and SAM.gov.</p></div>
+      ${store.get("mapHidden", false) && canDrawMap() ? '<button class="btn ghost small" id="map-show" type="button">Show map</button>' : ""}</div>
     <form class="filters" id="bf">
       <div class="search"><label for="f-q">Search titles</label><input id="f-q" type="search" placeholder="e.g. mowing, roof, generator" value="${esc(f.q)}"></div>
       <div><label for="f-trade">Trade</label><select id="f-trade"><option value="">All trades</option>
@@ -268,85 +316,215 @@ async function viewBids(el) {
         <option value="mine"${f.region === "mine" ? " selected" : ""}>My areas</option><option value=""${f.region === "" ? " selected" : ""}>All of Texas</option>
         <optgroup label="Regions">${opts(Object.fromEntries(Object.entries(TAX.regions).map(([k, v]) => ["region:" + k, v])), f.region)}</optgroup><option value="us"${f.region === "us" ? " selected" : ""}>Federal &amp; other states</option></select></div>
       <div><label for="f-agency">Agency</label><input id="f-agency" type="search" placeholder="e.g. TxDOT" value="${esc(f.agency)}"></div>
-      <div><label for="f-days">Due within</label><select id="f-days">
-        ${opts({ 7: "7 days", 14: "14 days", 30: "30 days", 60: "60 days", 365: "Any time" }, String(f.days))}</select></div>
+      <div class="quick">
+        <span class="qlabel">Due within</span>
+        ${seg("f-days", { 7: "7 days", 14: "14 days", 30: "30 days", 60: "60 days", 365: "Any time" }, f.days, { 7: "hot", 14: "warm" })}
+        <label class="switch"><input type="checkbox" id="f-new"${f.fresh ? " checked" : ""}><i></i><span>New only</span></label>
+        ${hvacSub ? `<label class="switch gold"><input type="checkbox" id="f-hvac"${f.hvac ? " checked" : ""}><i></i><span>Turas HVAC, nationwide</span></label>` : ""}
+        <button class="linkbtn" type="button" id="f-reset" hidden>Clear filters</button>
+      </div>
     </form>
+    <div class="chiprow" id="bchips"></div>
     <div class="count"><span id="bcount"></span><span id="bhint" class="small"></span></div>
     <div class="list" id="blist"></div><div class="more"><button class="btn ghost" id="bmore" hidden>Show more</button></div>`;
-  let offset = 0, seq = 0;
-  const read = () => ({ q: $("#f-q").value, trade: $("#f-trade").value, region: $("#f-region").value, agency: $("#f-agency").value, days: $("#f-days").value });
+  const run = ++bidsRun;                // a slow answer that belongs to an earlier visit to this page is dropped
+  let offset = 0, seq = 0, mapSeq = 0;
+  const read = () => ({ q: $("#f-q").value, trade: $("#f-trade").value, region: $("#f-region").value, agency: $("#f-agency").value,
+    days: $("#bf").elements["f-days"].value || "60", fresh: $("#f-new").checked, hvac: !!$("#f-hvac")?.checked });
+  // Every filter except the area, shared by the list and the map counts.
+  function narrow(q, v) {
+    const now = new Date();
+    q = q.gte("due_at", now.toISOString()).lte("due_at", new Date(+now + Number(v.days) * DAY).toISOString());
+    const trades = v.hvac ? [] : v.trade === "mine" ? expandTrades(prefs().trades) : TAX.cats[v.trade] ? [v.trade] : [];
+    if (v.hvac) q = q.eq("niche", "hvac");        // the HVAC feed is every HVAC bid, whatever trades are picked
+    if (trades.length) q = q.overlaps("trades", trades);
+    if (like(v.q)) q = q.ilike("title", `%${like(v.q)}%`);
+    if (like(v.agency)) q = q.ilike("agency", `%${like(v.agency)}%`);
+    if (v.fresh) q = q.gte("first_seen_at", new Date(newSince()).toISOString());
+    return q;
+  }
+  function drawChips(v) {
+    const chip = (key, text, cls = "") => `<button type="button" class="tchip ${cls}${v.trade === key ? " on" : ""}" data-trade="${esc(key)}">${esc(text)}</button>`;
+    const mine = myTrades.slice(0, 8);
+    $("#bchips").innerHTML =
+      (place ? `<span class="tchip place on">${esc(place.n)} <button type="button" id="place-x" aria-label="Show all of Texas again">×</button></span>` : "")
+      + (mine.length && !v.hvac ? chip("mine", "All my trades") + mine.map((k) => chip(k, TAX.cats[k], "g" + TAX.catGroup[k])).join("") + chip("", "Every trade") : "");
+    $("#f-trade").disabled = $("#f-region").disabled = v.hvac;      // the HVAC feed ignores trade and area
+    const changed = v.q || v.agency || v.fresh || place || v.days !== "60" || v.region !== "mine" || v.trade !== (myTrades.length ? "mine" : "") || v.hvac !== hvacFirst;
+    $("#f-reset").hidden = !changed;
+  }
   async function load(reset) {
     const my = ++seq;
     const v = read(); store.set("bidFilters", v);
+    drawChips(v);
     if (reset) { offset = 0; $("#blist").innerHTML = '<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>'; }
-    const now = new Date();
-    let q = sb.from("bids")
-      .select("id,source,title,agency,city,county,state,due_at,url,trades,regions,location_label,first_seen_at", { count: "exact" })
-      .gte("due_at", now.toISOString()).lte("due_at", new Date(+now + Number(v.days) * DAY).toISOString())
+    let q = narrow(sb.from("bids")
+      .select("id,source,title,agency,city,county,state,due_at,url,trades,regions,location_label,first_seen_at", { count: "exact" }), v)
       .order("due_at", { ascending: true }).range(offset, offset + PAGE - 1);
     const pr = prefs();
-    let hint = "";
-    if (v.region === "us") q = q.or("state.is.null,state.neq.TX");
+    let hint = "", where = "";
+    if (place) { q = q.eq("state", "TX").in("location_label", place.labels); where = ` in ${esc(place.n)}`; }
+    else if (v.hvac) { where = " across the US"; hint = "Every HVAC, refrigeration and boiler bid, whatever your trades and areas."; }
+    else if (v.region === "us") { q = q.or("state.is.null,state.neq.TX"); where = " outside Texas"; }
     else {
       q = q.eq("state", "TX");
       const loc = expandPlaces(pr.regions);
       const regs = v.region === "mine" ? (loc.all ? [] : loc.places) : v.region && TAX.places[v.region] ? [v.region] : [];
       const withUnknown = v.region !== "mine" || loc.statewide;
       if (regs.length) {
+        where = v.region === "mine" ? " in your areas" : ` in ${esc(TAX.places[v.region].replace(" (region)", ""))}`;
         q = q.or(`regions.ov.{${regs.join(",")}}${withUnknown ? ",regions.eq.{}" : ""}`);
         if (withUnknown) hint = "Includes statewide bids with no single location.";
       }
     }
-    const trades = v.trade === "mine" ? expandTrades(pr.trades) : TAX.cats[v.trade] ? [v.trade] : [];
-    if (trades.length) q = q.overlaps("trades", trades);
-    if (like(v.q)) q = q.ilike("title", `%${like(v.q)}%`);
-    if (like(v.agency)) q = q.ilike("agency", `%${like(v.agency)}%`);
     const { data, count, error } = await q;
-    if (my !== seq) return;
+    if (my !== seq || run !== bidsRun) return;
     if (error) { console.error(error); $("#blist").innerHTML = '<div class="empty">Couldn\'t load bids. Refresh to try again.</div>'; return; }
     if (reset) $("#blist").innerHTML = "";
-    $("#bcount").textContent = `${(count ?? 0).toLocaleString()} open bid${count === 1 ? "" : "s"}`;
+    $("#bcount").innerHTML = `<b>${(count ?? 0).toLocaleString()}</b> open bid${count === 1 ? "" : "s"}${where}`;
     $("#bhint").textContent = hint;
     if (!data.length && reset) $("#blist").innerHTML = '<div class="empty">No open bids match these filters. Try a wider area or a longer due date.</div>';
     $("#blist").insertAdjacentHTML("beforeend", data.map(bidRow).join(""));
     offset += data.length;
     $("#bmore").hidden = offset >= (count ?? 0);
   }
+
+  // -- the map: one light per place, counted from the bids that match the filters above
+  async function counts(v) {
+    const xy = await placeXY();
+    const rows = [];
+    for (let from = 0; from < 3000; from += 1000) {      // the server hands back at most 1,000 rows a call
+      const { data, error } = await narrow(sb.from("bids").select("location_label"), v).eq("state", "TX").order("id").range(from, from + 999);
+      if (error) throw error;
+      rows.push(...data);
+      if (data.length < 1000) break;
+    }
+    const by = new Map();
+    for (const r of rows) {
+      const s = r.location_label ? slugify(r.location_label) : "";
+      if (!xy[s]) continue;
+      const e = by.get(s) || { n: r.location_label, s, c: 0, x: xy[s][0], y: xy[s][1], labels: new Set() };
+      e.c++; e.labels.add(r.location_label);
+      by.set(s, e);
+    }
+    return { total: rows.length, places: [...by.values()].map((e) => ({ ...e, labels: [...e.labels] })) };
+  }
+  function mapLine(d) {
+    const line = $("#map-line");
+    if (!line) return;
+    const n = (x) => `<b>${x.toLocaleString()}</b>`;
+    line.innerHTML = place ? `${n(place.c)} open bid${place.c === 1 ? "" : "s"} in ${esc(place.n)}.`
+      : d ? `${n(d.total)} open Texas bid${d.total === 1 ? "" : "s"}<span class="wide-only"> match${d.total === 1 ? "es" : ""} your filters,</span> in ${n(d.places.length)} place${d.places.length === 1 ? "" : "s"}.` : "";
+    $("#map-clear").hidden = !place;
+    $("#map-go").textContent = place ? `See ${place.c === 1 ? "the bid" : `the ${place.c} bids`}` : "See the list";
+  }
+  function pickPlace(pl) {
+    place = pl && (!place || place.s !== pl.s) ? pl : null;       // clicking the same place again lets go of it
+    mapLine(lastCounts);
+    MAP?.select(place ? place.s : null);
+    load(true);
+    if (place) $("#bf").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  }
+  let lastCounts = null;
+  async function refreshMap() {
+    if (!showMap) return;
+    const my = ++mapSeq;
+    let d;
+    try { d = await counts(read()); } catch (e) { console.error(e); return; }
+    if (my !== mapSeq || run !== bidsRun) return;
+    lastCounts = d;
+    if (place) {                         // keep the picked place if it still has bids under the new filters
+      const still = d.places.find((x) => x.s === place.s);
+      if (still) place = still; else { place = null; load(true); }
+    }
+    mapLine(d);
+    if (MAP) { MAP.update(d); MAP.select(place ? place.s : null); return; }
+    if (mapParts.failed) return;
+    try {
+      mapParts.mod ||= import("/assets/hero.js");
+      mapParts.geo ||= fetch("/assets/texas-geo.json").then((r) => r.json());
+      const host = $("#bmap");
+      const map = await (await mapParts.mod).mount(host, {
+        geo: mapParts.geo, data: d, layout: "center", pad: host.clientWidth < 620 ? { top: 96, bottom: 44 } : { top: 44, bottom: 30 },
+        force: QS.get("hero") === "on", calm: matchMedia("(prefers-reduced-motion: reduce)").matches,
+        onPick: pickPlace,
+      });
+      if (!map) throw new Error("no map");
+      if (run !== bidsRun || MAP) return map.destroy();      // the view changed while it loaded
+      MAP = map;
+      if (lastCounts !== d) MAP.update(lastCounts);
+      MAP.select(place ? place.s : null);
+    } catch (e) {                        // no 3D on this device: the list below works on its own
+      mapParts.failed = true;
+      $("#bmap").hidden = true; $("#bhead").hidden = false;
+    }
+  }
+
   let timer;
-  $("#bf").addEventListener("input", (e) => { clearTimeout(timer); timer = setTimeout(() => load(true), e.target.tagName === "SELECT" ? 0 : 350); });
-  $("#bf").addEventListener("submit", (e) => { e.preventDefault(); load(true); });
+  const quick = (t) => t.tagName === "SELECT" || t.type === "radio" || t.type === "checkbox";
+  $("#bf").addEventListener("input", (e) => { clearTimeout(timer); timer = setTimeout(() => { load(true); refreshMap(); }, quick(e.target) ? 0 : 350); });
+  $("#bf").addEventListener("submit", (e) => { e.preventDefault(); load(true); refreshMap(); });
   $("#bmore").addEventListener("click", () => load(false));
+  $("#f-reset").addEventListener("click", () => {
+    $("#f-q").value = ""; $("#f-agency").value = ""; $("#f-new").checked = false;
+    if ($("#f-hvac")) $("#f-hvac").checked = hvacFirst;
+    $("#f-trade").value = myTrades.length ? "mine" : ""; $("#f-region").value = "mine";
+    $("#bf").elements["f-days"].value = "60";
+    place = null;
+    load(true); refreshMap();
+  });
+  // trade chips above the list, and the trade tags on each bid, set the Trade box
+  const setTrade = (key) => { if ($("#f-hvac")) $("#f-hvac").checked = false; $("#f-trade").value = key; load(true); refreshMap(); };
+  $("#bchips").addEventListener("click", (e) => {
+    if (e.target.id === "place-x") return pickPlace(null);
+    const b = e.target.closest("[data-trade]");
+    if (b) setTrade(b.dataset.trade);
+  });
+  $("#blist").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-trade]");
+    if (b) { setTrade(b.dataset.trade); $("#bf").scrollIntoView({ block: "start" }); }
+  });
+  $("#map-go").addEventListener("click", () => $("#bf").scrollIntoView({ behavior: "smooth", block: "start" }));
+  $("#map-clear").addEventListener("click", () => pickPlace(null));
+  $("#map-hide").addEventListener("click", () => { store.set("mapHidden", true); route(); });
+  $("#map-show")?.addEventListener("click", () => { store.set("mapHidden", false); route(); });
   load(true);
+  refreshMap();
 }
 function bidRow(b) {
   const url = safeUrl(b.url);
-  const isNew = b.first_seen_at && Date.now() - new Date(b.first_seen_at) < 3 * DAY;
+  const isNew = b.first_seen_at && new Date(b.first_seen_at) >= newSince();
   const loc = b.location_label || (b.state && b.state !== "TX" ? b.state : "");
-  return `<article class="item"><div>
+  const days = (new Date(b.due_at) - Date.now()) / DAY;
+  return `<article class="item ${days <= 3 ? "hot" : days <= 7 ? "warm" : ""}"><div>
       <h3>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(b.title)}</a>` : esc(b.title)}</h3>
       <div class="meta"><span>${esc((b.agency || "Agency not listed").replace(/\s+-\s+\d+$/, ""))}</span>${loc ? `<span>${esc(loc)}</span>` : ""}${sourceLabel(b.source).startsWith(loc || "\u0000") ? "" : `<span>${esc(sourceLabel(b.source))}</span>`}</div>
-      <div>${isNew ? '<span class="pill new">New</span>' : ""}${(b.trades || []).filter((t) => TAX.cats[t]).map((t) => `<span class="pill">${esc(TAX.cats[t])}</span>`).join("")}</div>
-    </div><div class="side"><div class="due">Due ${esc(when(b.due_at))}</div>${leftPill(b.due_at)}</div></article>`;
+      <div>${isNew ? '<span class="pill new">New</span>' : ""}${(b.trades || []).filter((t) => TAX.cats[t]).map((t) =>
+        `<button type="button" class="pill g${TAX.catGroup[t]}" data-trade="${esc(t)}" title="Show only ${esc(TAX.cats[t])}">${esc(TAX.cats[t])}</button>`).join("")}</div>
+    </div><div class="side"><div class="due">Due ${esc(when(b.due_at))}</div>${leftPill(b.due_at)}
+      ${url ? `<a class="btn small view" href="${esc(url)}" target="_blank" rel="noopener">View bid</a>` : ""}</div></article>`;
 }
 
 // ---------- Surplus ----------
 async function viewSurplus(el) {
   if (!has("surplus_alerts")) return locked(el, "surplus_alerts", "Government surplus deals");
   const f = Object.assign({ q: "", cat: "", loc: "", days: "7" }, store.get("surplusFilters", {}));
+  if (!["1", "3", "7", "30"].includes(String(f.days))) f.days = "7";
   el.innerHTML = `
     <div class="head"><div><h1>Surplus auctions</h1><p class="muted small">Texas government surplus closing soon, from Public Surplus. Bid on the auction site.</p></div></div>
     <form class="filters" id="sf">
       <div class="search wide"><label for="s-q">Search</label><input id="s-q" type="search" placeholder="e.g. F-150, mower, laptop" value="${esc(f.q)}"></div>
       <div><label for="s-cat">Category</label><select id="s-cat"><option value="">All categories</option>${opts(Object.fromEntries(SURPLUS_CATS.map((c) => [c, c])), f.cat)}</select></div>
       <div><label for="s-loc">Location</label><input id="s-loc" type="search" placeholder="e.g. Houston" value="${esc(f.loc)}"></div>
-      <div><label for="s-days">Closing within</label><select id="s-days">${opts({ 1: "24 hours", 3: "3 days", 7: "7 days", 30: "30 days" }, String(f.days))}</select></div>
+      <div class="quick"><span class="qlabel">Closing within</span>
+        ${seg("s-days", { 1: "24 hours", 3: "3 days", 7: "7 days", 30: "30 days" }, f.days, { 1: "hot", 3: "warm" })}</div>
     </form>
     <div class="count"><span id="scount"></span></div><div class="list" id="slist"></div>
     <div class="more"><button class="btn ghost" id="smore" hidden>Show more</button></div>`;
   let offset = 0, seq = 0;
   async function load(reset) {
     const my = ++seq;
-    const v = { q: $("#s-q").value, cat: $("#s-cat").value, loc: $("#s-loc").value, days: $("#s-days").value };
+    const v = { q: $("#s-q").value, cat: $("#s-cat").value, loc: $("#s-loc").value, days: $("#sf").elements["s-days"].value || "7" };
     store.set("surplusFilters", v);
     if (reset) { offset = 0; $("#slist").innerHTML = '<div class="skeleton"></div><div class="skeleton"></div>'; }
     const now = new Date();
@@ -370,13 +548,14 @@ async function viewSurplus(el) {
           <div class="meta"><span>${esc(s.seller_agency || "")}</span>${loc ? `<span title="${esc(s.location)}">${esc(loc)}, TX</span>` : ""}</div>
           <div>${s.category ? `<span class="pill">${esc(s.category)}</span>` : ""}</div>
         </div><div class="side"><div class="money">${money(s.current_bid) || "No bids yet"}</div>${est}
-          <div class="small">Closes ${esc(when(s.closes_at))}</div></div></article>`;
+          <div class="small">Closes ${esc(when(s.closes_at))}</div>
+          ${url ? `<a class="btn small view" href="${esc(url)}" target="_blank" rel="noopener">View auction</a>` : ""}</div></article>`;
     }).join(""));
     offset += data.length;
     $("#smore").hidden = offset >= (count ?? 0);
   }
   let timer;
-  $("#sf").addEventListener("input", (e) => { clearTimeout(timer); timer = setTimeout(() => load(true), e.target.tagName === "SELECT" ? 0 : 350); });
+  $("#sf").addEventListener("input", (e) => { clearTimeout(timer); timer = setTimeout(() => load(true), e.target.tagName === "SELECT" || e.target.type === "radio" ? 0 : 350); });
   $("#sf").addEventListener("submit", (e) => { e.preventDefault(); load(true); });
   $("#smore").addEventListener("click", () => load(false));
   load(true);
@@ -386,14 +565,16 @@ async function viewSurplus(el) {
 async function viewEarly(el) {
   if (!has("early_warning")) return locked(el, "early_warning", "See contracts before they're rebid");
   const f = Object.assign({ q: "", agency: "", trade: "", months: "15" }, store.get("ewFilters", {}));
+  if (!["4", "9", "15"].includes(String(f.months))) f.months = "15";
   el.innerHTML = `
     <div class="head"><div><h1>Contracts coming up for rebid</h1>
       <p class="muted small">State agency and city contracts ending soon, who holds them and what they're worth. The replacement is usually advertised 3 to 5 months before the end date.</p></div></div>
-    <form class="filters" id="ef" style="grid-template-columns:1.6fr 1.3fr 1.3fr 1fr">
+    <form class="filters three" id="ef">
       <div class="search"><label for="e-q">Search contracts</label><input id="e-q" type="search" placeholder="e.g. mowing, janitorial, HVAC" value="${esc(f.q)}"></div>
       <div><label for="e-agency">Agency or city</label><input id="e-agency" type="search" placeholder="e.g. TxDOT, Austin" value="${esc(f.agency)}"></div>
       <div><label for="e-trade">Trade</label><select id="e-trade"><option value="">All trades</option>${opts(EW_TRADES, f.trade)}</select></div>
-      <div><label for="e-months">Ending within</label><select id="e-months">${opts({ 4: "4 months", 9: "9 months", 15: "15 months" }, String(f.months))}</select></div>
+      <div class="quick"><span class="qlabel">Ending within</span>
+        ${seg("e-months", { 4: "4 months", 9: "9 months", 15: "15 months" }, f.months, { 4: "hot", 9: "warm" })}</div>
     </form>
     <div class="count"><span id="ecount"></span></div><div class="list" id="elist"></div>
     <div class="more"><button class="btn ghost" id="emore" hidden>Show more</button></div>
@@ -402,7 +583,7 @@ async function viewEarly(el) {
   let offset = 0, seq = 0, groups = new Map();
   async function load(reset) {
     const my = ++seq;
-    const v = { q: $("#e-q").value, agency: $("#e-agency").value, trade: $("#e-trade").value, months: $("#e-months").value };
+    const v = { q: $("#e-q").value, agency: $("#e-agency").value, trade: $("#e-trade").value, months: $("#ef").elements["e-months"].value || "15" };
     store.set("ewFilters", v);
     if (reset) { offset = 0; groups = new Map(); $("#elist").innerHTML = '<div class="skeleton"></div><div class="skeleton"></div>'; }
     const today = new Date().toISOString().slice(0, 10);
@@ -429,7 +610,7 @@ async function viewEarly(el) {
     $("#elist").innerHTML = groups.size ? [...groups.values()].map(ewRow).join("") : '<div class="empty">No contracts match. Try a wider window or all trades.</div>';
   }
   let timer;
-  $("#ef").addEventListener("input", (e) => { clearTimeout(timer); timer = setTimeout(() => load(true), e.target.tagName === "SELECT" ? 0 : 350); });
+  $("#ef").addEventListener("input", (e) => { clearTimeout(timer); timer = setTimeout(() => load(true), e.target.tagName === "SELECT" || e.target.type === "radio" ? 0 : 350); });
   $("#ef").addEventListener("submit", (e) => { e.preventDefault(); load(true); });
   $("#emore").addEventListener("click", () => load(false));
   load(true);
@@ -454,21 +635,21 @@ async function viewAccount(el) {
   const myTrades = expandTrades(p.trades);
   const loc = expandPlaces(p.regions);
   const subOf = (k) => S.subs.find((s) => s.product === k);
-  const shown = ["tx_digest", "surplus_alerts", "early_warning", ...(subOf("niche_feed") ? ["niche_feed"] : [])];
+  const shown = ["tx_digest", "niche_feed", "surplus_alerts", "early_warning"];
   el.innerHTML = `
     <div class="head"><div><h1>Your account</h1><p class="muted small">Signed in as ${esc(email())}</p></div></div>
     ${S.subs.length ? "" : `<div class="section"><h2>Welcome to Turas</h2><p>This email isn't subscribed to anything yet. ${billingOn() ? "Pick a service below to start your free month." : S.pilotOpen ? "Pick a service below to start your free pilot." : ""}</p></div>`}
     <div class="cards">${shown.map((k) => {
       const s = subOf(k); const on = s && LIVE.includes(s.status); const P = PRODUCTS[k];
       const status = statusLabel(s);
-      return `<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h2>${esc(P.name)}</h2>
+      return `<div class="card${k === "niche_feed" ? " premium" : ""}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h2>${esc(P.name)}</h2>
           ${status ? `<span class="status ${on ? "on" : "off"}">${status}</span>` : ""}</div>
         <p class="small muted">${esc(P.blurb)}</p>
         <p class="small">${esc(planNote(s, P))}</p>
         ${stripeBilled(s) ? `<button class="linkbtn" data-manage="${k}">${s.cancel_at_period_end ? "Renew" : "Manage billing or cancel"}</button>`
          : on ? `<button class="linkbtn danger" data-cancel="${k}">Unsubscribe</button>`
          : billingOn() && P.price ? `<button class="btn small" data-buy="${k}">${S.billing.has_stripe ? "Add" : "Start free month"}</button>`
-             : S.pilotOpen && k !== "niche_feed" ? `<button class="btn small" data-join="${k}">${s ? "Turn back on" : "Add free"}</button>`
+             : S.pilotOpen ? `<button class="btn small" data-join="${k}">${s ? "Turn back on" : "Add free"}</button>`
              : `<p class="small">Email <a href="mailto:digest@turasadventure.com">digest@turasadventure.com</a> to add this.</p>`}</div>`;
     }).join("")}</div>
     ${S.subs.length ? `
