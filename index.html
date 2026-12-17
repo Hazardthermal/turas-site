@@ -38,6 +38,23 @@
   .hp { position:absolute; left:-9999px; }
   .small { font-size:13px; color:var(--muted); }
   #msg { margin-top:14px; font-weight:600; }
+  .catgroups { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:12px; }
+  .catgroup { border:1px solid #E1E6ED; border-radius:8px; padding:10px 12px; }
+  .catgroup h4 { margin:0 0 6px; font-size:14px; color:var(--navy); display:flex; justify-content:space-between; align-items:center; }
+  .catgroup h4 button { background:none; border:0; color:var(--navy); font-size:12px; text-decoration:underline; cursor:pointer; padding:0; }
+  .catgroup label, .seg label, .opts label { font-weight:400; margin:3px 0; display:flex; gap:8px; align-items:flex-start; }
+  .seg { display:flex; gap:22px; flex-wrap:wrap; }
+  .opts { margin-top:12px; }
+  .search { position:relative; margin-top:12px; }
+  .search input { width:100%; padding:11px 12px; border:1px solid #C9D1DC; border-radius:6px; font-size:16px; }
+  .suggest { position:absolute; left:0; right:0; top:100%; background:#fff; border:1px solid #C9D1DC; border-top:0; border-radius:0 0 6px 6px; z-index:5; max-height:260px; overflow:auto; }
+  .suggest:empty { display:none; }
+  .suggest div { padding:8px 12px; cursor:pointer; }
+  .suggest div:hover, .suggest div.on { background:#EEF3F9; }
+  .suggest small { color:var(--muted); }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  .chip { background:#E8F0F8; color:var(--navy); border-radius:16px; padding:4px 6px 4px 12px; font-size:14px; display:inline-flex; align-items:center; gap:4px; }
+  .chip button { background:none; border:0; cursor:pointer; color:var(--navy); font-size:16px; line-height:1; padding:0 4px; }
   footer { background:#0f2a44; color:#b8c6d6; padding:28px 0; font-size:13px; }
   footer a { color:#fff; }
   @media (max-width:600px){ h1{font-size:30px;} .btn.secondary{margin:10px 0 0;} }
@@ -139,29 +156,28 @@
         <label><input type="checkbox" name="products" value="early_warning"> Early Warning</label>
       </div>
 
-      <label>Your trades (for the bid digest)</label>
-      <div class="checks">
-        <label><input type="checkbox" name="trades" value="grounds"> Mowing &amp; grounds</label>
-        <label><input type="checkbox" name="trades" value="tree_vegetation"> Tree &amp; vegetation</label>
-        <label><input type="checkbox" name="trades" value="litter_debris"> Litter, debris &amp; hauling</label>
-        <label><input type="checkbox" name="trades" value="janitorial"> Janitorial &amp; cleaning</label>
-        <label><input type="checkbox" name="trades" value="construction_paving"> Construction &amp; paving</label>
-        <label><input type="checkbox" name="trades" value="mep"> HVAC, plumbing, electrical</label>
-        <label><input type="checkbox" name="trades" value="supplies_equipment"> Supplies &amp; equipment</label>
-        <label><input type="checkbox" name="trades" value="it_professional"> IT &amp; professional services</label>
-        <label><input type="checkbox" name="trades" value="other"> Other (reply to tell us)</label>
-      </div>
+      <label>What do you bid on?</label>
+      <p class="small" style="margin:0 0 8px">Tick every type of work or supply you want bids for. Bids are matched using the state's official NIGP purchasing codes plus the bid's own wording.</p>
+      <div id="cats" class="catgroups"><p class="small">Loading categories…</p></div>
+      <p class="small">Don't see your work? Email <a href="mailto:digest@turasadventure.com">digest@turasadventure.com</a> and we'll add it.</p>
 
-      <label>Where you work</label>
-      <div class="checks">
-        <label><input type="checkbox" name="regions" value="statewide"> All of Texas</label>
-        <label><input type="checkbox" name="regions" value="dfw"> Dallas–Fort Worth</label>
-        <label><input type="checkbox" name="regions" value="houston"> Houston / Gulf Coast</label>
-        <label><input type="checkbox" name="regions" value="central"> Austin / Waco / Central</label>
-        <label><input type="checkbox" name="regions" value="san_antonio"> San Antonio</label>
-        <label><input type="checkbox" name="regions" value="south"> South Texas / RGV</label>
-        <label><input type="checkbox" name="regions" value="east"> East Texas</label>
-        <label><input type="checkbox" name="regions" value="west"> West Texas / Panhandle</label>
+      <label>Where do you work?</label>
+      <div class="seg">
+        <label><input type="radio" name="where" value="all" checked> Anywhere in Texas</label>
+        <label><input type="radio" name="where" value="some"> Only certain areas</label>
+      </div>
+      <div id="places" hidden>
+        <p class="small" style="margin:10px 0 6px">Pick whole regions, and/or search for single counties and cities.</p>
+        <div id="regionChecks" class="checks"></div>
+        <div class="search">
+          <input type="text" id="placeSearch" placeholder="Type a county or city, e.g. Travis or Round Rock" autocomplete="off" aria-label="Search counties and cities">
+          <div id="suggest" class="suggest" role="listbox"></div>
+        </div>
+        <div id="chips" class="chips"></div>
+      </div>
+      <div class="opts">
+        <label><input type="checkbox" id="optStatewide" checked> Include state agency bids that cover all of Texas or list no single location</label>
+        <label><input type="checkbox" id="optFederal"> Include federal (SAM.gov) bids in Texas</label>
       </div>
 
       <label style="font-weight:400;display:flex;gap:8px;margin-top:18px">
@@ -190,17 +206,93 @@ const ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZ
 const form = document.getElementById("signup");
 const msg = document.getElementById("msg");
 const vals = (name) => [...form.querySelectorAll(`input[name=${name}]:checked`)].map(i => i.value);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const picked = new Map(); // token -> label, for single counties and cities
+let PLACES = [];
+fetch("/taxonomy.json").then((r) => r.json()).then((t) => {
+  const groups = {};
+  t.categories.forEach((c) => (groups[c.group] = groups[c.group] || []).push(c));
+  document.getElementById("cats").innerHTML = Object.entries(groups).map(([g, cs]) =>
+    `<div class="catgroup"><h4>${esc(g)} <button type="button" data-all>Select all</button></h4>` +
+    cs.map((c) => `<label><input type="checkbox" name="trades" value="${esc(c.key)}"> ${esc(c.label)}</label>`).join("") +
+    `</div>`).join("");
+  document.querySelectorAll("[data-all]").forEach((b) => b.addEventListener("click", () => {
+    const boxes = [...b.closest(".catgroup").querySelectorAll("input")];
+    const on = !boxes.every((x) => x.checked);
+    boxes.forEach((x) => (x.checked = on));
+    b.textContent = on ? "Clear" : "Select all";
+  }));
+  document.getElementById("regionChecks").innerHTML = t.regions.map((r) =>
+    `<label><input type="checkbox" name="regionpick" value="region:${esc(r.key)}"> ${esc(r.label)}</label>`).join("");
+  const regionLabel = Object.fromEntries(t.regions.map((r) => [r.key, r.label.split(" (")[0]]));
+  PLACES = [
+    ...t.counties.map((c) => ({ tok: "county:" + c.key, label: c.label, sub: regionLabel[c.region] })),
+    ...t.cities.map((c) => ({ tok: "city:" + c.key, label: c.label, sub: "City · " + regionLabel[c.region] })),
+  ];
+}).catch(() => {
+  document.getElementById("cats").innerHTML = '<p class="small">Could not load the list. Please refresh the page.</p>';
+});
+
+const places = document.getElementById("places");
+document.querySelectorAll("input[name=where]").forEach((r) => r.addEventListener("change", () => {
+  places.hidden = form.querySelector("input[name=where]:checked").value !== "some";
+}));
+const search = document.getElementById("placeSearch");
+const suggest = document.getElementById("suggest");
+const chips = document.getElementById("chips");
+function drawChips() {
+  chips.innerHTML = [...picked].map(([tok, label]) =>
+    `<span class="chip">${esc(label)}<button type="button" aria-label="Remove ${esc(label)}" data-tok="${esc(tok)}">×</button></span>`).join("");
+}
+chips.addEventListener("click", (e) => {
+  const tok = e.target.dataset && e.target.dataset.tok;
+  if (tok) { picked.delete(tok); drawChips(); }
+});
+function pick(p) { picked.set(p.tok, p.label); drawChips(); search.value = ""; suggest.innerHTML = ""; search.focus(); }
+let matches = [];
+search.addEventListener("input", () => {
+  const q = search.value.trim().toLowerCase();
+  matches = q.length < 2 ? [] : PLACES.filter((p) => p.label.toLowerCase().startsWith(q) && !picked.has(p.tok))
+    .concat(PLACES.filter((p) => !p.label.toLowerCase().startsWith(q) && p.label.toLowerCase().includes(q) && !picked.has(p.tok)))
+    .slice(0, 8);
+  suggest.innerHTML = matches.map((p, i) =>
+    `<div data-i="${i}" class="${i ? "" : "on"}">${esc(p.label)} <small>${esc(p.sub)}</small></div>`).join("");
+});
+suggest.addEventListener("mousedown", (e) => {
+  const row = e.target.closest("[data-i]");
+  if (row) { e.preventDefault(); pick(matches[+row.dataset.i]); }
+});
+search.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") { e.preventDefault(); if (matches[0]) pick(matches[0]); }
+});
+search.addEventListener("blur", () => setTimeout(() => (suggest.innerHTML = ""), 150));
+
+function locationTokens() {
+  const toks = [];
+  if (form.querySelector("input[name=where]:checked").value === "all") toks.push("all");
+  else toks.push(...vals("regionpick"), ...picked.keys());
+  if (document.getElementById("optStatewide").checked) toks.push("statewide");
+  if (document.getElementById("optFederal").checked) toks.push("federal");
+  return toks;
+}
+
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
   const body = {
     email: form.email.value, name: form.name.value, company: form.company.value,
     website: form.website.value, products: vals("products"), trades: vals("trades"),
-    regions: vals("regions"), consent: document.getElementById("consent").checked,
+    regions: locationTokens(), consent: document.getElementById("consent").checked,
   };
   if (!body.email || !body.products.length || !body.consent) {
     msg.style.color = "#B00020";
     msg.textContent = "Please add your email, pick a service, and tick the consent box.";
     return;
+  }
+  if (body.products.includes("tx_digest") && !body.trades.length) {
+    msg.style.color = "#B00020"; msg.textContent = "Please tick at least one type of work for the bid digest."; return;
+  }
+  if (!body.regions.some((t) => t === "all" || t.includes(":"))) {
+    msg.style.color = "#B00020"; msg.textContent = "Please pick at least one region, county or city, or choose Anywhere in Texas."; return;
   }
   msg.style.color = "#5b6675"; msg.textContent = "Sending…";
   try {
@@ -208,7 +300,7 @@ form.addEventListener("submit", async (e) => {
       headers: { "Content-Type": "application/json", "Authorization": "Bearer " + ANON, "apikey": ANON },
       body: JSON.stringify(body) });
     if (!r.ok) throw new Error(r.status);
-    form.reset();
+    form.reset(); picked.clear(); drawChips(); places.hidden = true;
     msg.style.color = "#1b7f3b";
     msg.textContent = "You're in. Your first email arrives next Monday from digest@turasadventure.com.";
   } catch (err) {
