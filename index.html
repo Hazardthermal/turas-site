@@ -374,6 +374,11 @@ document.querySelectorAll("[data-pick]").forEach((a) => a.addEventListener("clic
       const b = await navigator.getBattery().catch(() => null);
       if (b && !b.charging && b.level < 0.2) return;
     }
+    // No usable WebGL 2: keep the picture and skip the three.js download.
+    const gl = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: q !== "on" });
+    if (!gl) return;
+    const lose = gl.getExtension("WEBGL_lose_context");
+    if (lose) lose.loseContext();
     const geo = fetch("/assets/texas-geo.json").then((r) => r.json());
     const m = await import("/assets/hero.js");
     await m.mount(hero, { geo, data, force: q === "on" });
