@@ -47,7 +47,7 @@ const PRODUCTS = {
   tx_digest: { name: "Texas Bid Digest", price: "$29/mo", blurb: "Every open Texas bid for your trades, in one email each Monday, plus full search here." },
   surplus_alerts: { name: "Surplus deal alerts", price: "$19/mo", blurb: "Government surplus auctions closing soon across Texas: vehicles, equipment, computers and more." },
   early_warning: { name: "Early-warning contracts", price: "$19/mo add-on", blurb: "Public contracts ending in the next 15 months, who holds them now and what they're worth, so you're ready before the rebid." },
-  niche_feed: { name: "National HVAC bid feed", price: "", blurb: "HVAC, refrigeration and boiler bids from federal and large-city portals." },
+  niche_feed: { name: "National HVAC bid feed", price: "$29/mo", blurb: "HVAC, refrigeration and boiler bids from federal and large-city portals." },
 };
 const EW_TRADES = {
   roofing: "Roofing", hvac: "HVAC", janitorial: "Janitorial and cleaning", landscaping: "Mowing and grounds", tree: "Tree work",
@@ -114,22 +114,62 @@ function sourceLabel(src) {
 }
 
 // ---------- state ----------
-const S = { session: null, subs: [], pilotOpen: false };
+const S = { session: null, subs: [], pilotOpen: false, billing: { mode: "off", has_stripe: false } };
 const email = () => S.session?.user?.email || "";
-const has = (...p) => S.subs.some((s) => p.includes(s.product) && ["pilot", "active"].includes(s.status));
+const LIVE = ["pilot", "trialing", "active", "past_due"]; // statuses with access
+const has = (...p) => S.subs.some((s) => p.includes(s.product) && LIVE.includes(s.status));
+
+// ---------- billing (Stripe) ----------
+// ?billing=test lets us try Stripe test mode on the live site without changing it for visitors.
+const QS = new URLSearchParams(location.search);
+if (QS.get("billing") === "test") sessionStorage.setItem("billing_test", "1");
+const billingTest = () => sessionStorage.getItem("billing_test") === "1";
+const billingOn = () => S.billing.mode === "live" || (S.billing.mode === "test" && billingTest());
+const stripeBilled = (s) => !!s?.current_period_end && s.status !== "cancelled";
+const day = (iso) => new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: TZ });
+const statusLabel = (s) => !s ? "" : ({ pilot: "Free pilot", pending: "Checkout not finished", paused: "Paused", cancelled: "Cancelled",
+  past_due: "Payment failed", trialing: s.cancel_at_period_end ? `Free month, ends ${day(s.current_period_end)}` : "Free month",
+  active: s.cancel_at_period_end ? `Ends ${day(s.current_period_end)}` : "Active" })[s.status] || s.status;
+const planNote = (s, P) => {
+  if (!P.price) return "";
+  if (s?.status === "trialing" && s.current_period_end)
+    return s.cancel_at_period_end ? `Cancelled. Access until ${day(s.current_period_end)}, no charge.`
+      : `Free until ${day(s.current_period_end)}, then ${P.price}.`;
+  if (stripeBilled(s)) return s.cancel_at_period_end ? `Cancelled. Access until ${day(s.current_period_end)}.`
+      : s.status === "past_due" ? "Your last payment didn't go through. Update your card under Manage billing."
+      : `${P.price}, renews ${day(s.current_period_end)}.`;
+  if (s?.status === "active") return P.price;
+  return billingOn() ? (S.billing.has_stripe ? P.price : `First month free, then ${P.price}`) : `Free during the pilot, then ${P.price}`;
+};
+async function billingCall(path, body) {
+  const { data: { session } } = await sb.auth.getSession();
+  const r = await fetch(`${SUPABASE_URL}/functions/v1/billing/${path}`, { method: "POST",
+    headers: { "Content-Type": "application/json", "Authorization": "Bearer " + session.access_token, "apikey": PUBLISHABLE_KEY },
+    body: JSON.stringify(body || {}) });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok || !data.url) throw new Error(data.error || r.status);
+  location.href = data.url;
+}
+const buy = (product, btn) => { if (btn) btn.disabled = true;
+  billingCall("checkout", { products: [product], billing_test: billingTest() })
+    .catch(() => { if (btn) btn.disabled = false; toast("Couldn't open checkout. Please try again."); }); };
+const manageBilling = (btn) => { if (btn) btn.disabled = true;
+  billingCall("portal").catch(() => { if (btn) btn.disabled = false; toast("Couldn't open billing. Please try again."); }); };
 const prefs = () => {
   const s = S.subs.find((x) => x.product === "tx_digest") || S.subs[0] || {};
   return { trades: s.trades || [], regions: s.regions || [], name: s.name || "", company: s.company || "" };
 };
 
 async function loadAccount() {
-  const [{ data, error }, pilot] = await Promise.all([
-    sb.from("subscribers").select("id,product,email,name,company,trades,regions,status,created_at,unsubscribed_at").order("created_at"),
+  const [{ data, error }, pilot, billing] = await Promise.all([
+    sb.from("subscribers").select("id,product,email,name,company,trades,regions,status,created_at,unsubscribed_at,current_period_end,cancel_at_period_end").order("created_at"),
     sb.rpc("portal_pilot_open"),
+    sb.rpc("portal_billing"),
   ]);
   if (error) throw error;
   S.subs = data || [];
-  S.pilotOpen = pilot.data === true;
+  S.billing = billing.data || { mode: "off", has_stripe: false };
+  S.pilotOpen = pilot.data === true && !billingOn();
   $("#pilot-banner").hidden = !(S.pilotOpen && S.subs.some((s) => s.status === "pilot"));
 }
 
@@ -137,6 +177,8 @@ async function loadAccount() {
 function showLogin(errMsg) {
   $("#boot").hidden = true; $("#app").hidden = true; $("#login").hidden = false;
   $("#login-err").textContent = errMsg || "";
+  if (QS.get("welcome")) $(".login-card p.muted").textContent =
+    "You're in. Your free month has started. Sign in with the email you used at checkout to see your bids and settings.";
   $("#login-form").hidden = false; $("#code-form").hidden = true;
 }
 $("#login-form").addEventListener("submit", async (e) => {
@@ -182,15 +224,21 @@ async function enterApp() {
   $("#boot").hidden = true; $("#login").hidden = true; $("#app").hidden = false;
   if (/access_token|error_description/.test(location.hash)) history.replaceState(null, "", location.pathname + "#bids");
   route();
+  // Back from Stripe Checkout: the webhook can take a few seconds to mark the free month as started.
+  if (QS.get("welcome") && S.subs.some((s) => s.status === "pending"))
+    setTimeout(async () => { await loadAccount().catch(() => {}); route(); }, 5000);
 }
 
 function locked(el, product, title) {
   const p = PRODUCTS[product];
   el.innerHTML = `<div class="locked"><h2>${esc(title)}</h2><p>${esc(p.blurb)}</p>
-    ${S.pilotOpen
+    ${billingOn()
+      ? `<p>${esc(planNote(null, p))}.</p><button class="btn" id="buy">${S.billing.has_stripe ? "Add" : "Start free month of"} ${esc(p.name)}</button>`
+      : S.pilotOpen
       ? `<p><b>Free during the pilot</b>, then ${esc(p.price)}. No card needed now; we'll ask before any charge.</p>
          <button class="btn" id="join">Add ${esc(p.name)}</button>`
       : `<p>${esc(p.price)}. Email <a href="mailto:digest@turasadventure.com">digest@turasadventure.com</a> to add it.</p>`}</div>`;
+  $("#buy")?.addEventListener("click", (e) => buy(product, e.target));
   $("#join")?.addEventListener("click", async (e) => {
     e.target.disabled = true;
     const { error } = await sb.rpc("portal_join", { p_product: product });
@@ -408,15 +456,17 @@ async function viewAccount(el) {
   el.innerHTML = `
     <div class="head"><div><h1>Your account</h1><p class="muted small">Signed in as ${esc(email())}</p></div>
       <button class="btn ghost small" id="signout">Sign out</button></div>
-    ${S.subs.length ? "" : `<div class="section"><h2>Welcome to Turas</h2><p>This email isn't subscribed to anything yet. ${S.pilotOpen ? "Pick a service below to start your free pilot." : ""}</p></div>`}
+    ${S.subs.length ? "" : `<div class="section"><h2>Welcome to Turas</h2><p>This email isn't subscribed to anything yet. ${billingOn() ? "Pick a service below to start your free month." : S.pilotOpen ? "Pick a service below to start your free pilot." : ""}</p></div>`}
     <div class="cards">${shown.map((k) => {
-      const s = subOf(k); const on = s && ["pilot", "active"].includes(s.status); const P = PRODUCTS[k];
-      const status = !s ? "" : s.status === "pilot" ? "Free pilot" : s.status === "active" ? "Active" : s.status === "paused" ? "Paused" : "Cancelled";
+      const s = subOf(k); const on = s && LIVE.includes(s.status); const P = PRODUCTS[k];
+      const status = statusLabel(s);
       return `<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h2>${esc(P.name)}</h2>
           ${status ? `<span class="status ${on ? "on" : "off"}">${status}</span>` : ""}</div>
         <p class="small muted">${esc(P.blurb)}</p>
-        <p class="small">${P.price ? (s?.status === "active" ? esc(P.price) : `Free during the pilot, then ${esc(P.price)}`) : ""}</p>
-        ${on ? `<button class="linkbtn danger" data-cancel="${k}">Unsubscribe</button>`
+        <p class="small">${esc(planNote(s, P))}</p>
+        ${stripeBilled(s) ? `<button class="linkbtn" data-manage="${k}">${s.cancel_at_period_end ? "Renew" : "Manage billing or cancel"}</button>`
+         : on ? `<button class="linkbtn danger" data-cancel="${k}">Unsubscribe</button>`
+         : billingOn() && P.price ? `<button class="btn small" data-buy="${k}">${S.billing.has_stripe ? "Add" : "Start free month"}</button>`
              : S.pilotOpen && k !== "niche_feed" ? `<button class="btn small" data-join="${k}">${s ? "Turn back on" : "Add free"}</button>`
              : `<p class="small">Email <a href="mailto:digest@turasadventure.com">digest@turasadventure.com</a> to add this.</p>`}</div>`;
     }).join("")}</div>
@@ -448,11 +498,16 @@ async function viewAccount(el) {
       <button class="btn navy" type="submit">Save preferences</button>
     </form>
     <div class="section"><h2>Billing</h2>
-      <p class="small">${S.subs.some((s) => s.status === "active") ? "Questions about your plan? Email digest@turasadventure.com." : "Nothing to pay during the pilot and no card on file. Nothing is charged unless you choose a paid plan."}</p></div>
-    <div class="section"><h2>Stop everything</h2>
+      ${S.billing.has_stripe
+        ? `<p class="small">Update your card, see invoices or cancel. If you cancel, you keep access until the end of the month you've paid for (or your free month), and you won't be charged again.</p>
+           <button class="btn ghost small" data-manage="all">Manage billing</button>`
+        : `<p class="small">${S.subs.some((s) => s.status === "active") ? "Questions about your plan? Email digest@turasadventure.com." : "Nothing to pay during the pilot and no card on file. Nothing is charged unless you choose a paid plan."}</p>`}</div>
+    ${S.subs.some((s) => LIVE.includes(s.status) && !stripeBilled(s)) ? `<div class="section"><h2>Stop everything</h2>
       <p class="small muted">Unsubscribe from every Turas email. You can turn services back on here any time during the pilot.</p>
-      <button class="btn ghost small danger" id="cancel-all">Unsubscribe from all</button></div>` : ""}`;
+      <button class="btn ghost small danger" id="cancel-all">Unsubscribe from all</button></div>` : ""}` : ""}`;
   $("#signout").addEventListener("click", async () => { await sb.auth.signOut(); location.hash = ""; });
+  el.querySelectorAll("[data-buy]").forEach((b) => b.addEventListener("click", () => buy(b.dataset.buy, b)));
+  el.querySelectorAll("[data-manage]").forEach((b) => b.addEventListener("click", () => manageBilling(b)));
   el.querySelectorAll("[data-join]").forEach((b) => b.addEventListener("click", async () => {
     b.disabled = true;
     const { error } = await sb.rpc("portal_join", { p_product: b.dataset.join });
