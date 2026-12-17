@@ -9,9 +9,7 @@
    "keywords": "mowing|landscap|grounds?\\s*(maint|keeping|services)|lawn|turf\\b|irrigation|right[- ]of[- ]way\\s+maint|athletic field|\\bsod\\b",
    "nigp": [
     "98836",
-    "98852",
-    "98850",
-    "98854"
+    "98852"
    ]
   },
   {
@@ -20,8 +18,8 @@
    "group": "Facilities & grounds",
    "keywords": "\\btrees?\\b|arborist|trimming|\\bbrush\\b|vegetation|herbicide (appl|spray)|stump|land clearing|mulch",
    "nigp": [
-    "98805",
-    "98840"
+    "98888",
+    "98889"
    ]
   },
   {
@@ -30,8 +28,7 @@
    "group": "Facilities & grounds",
    "keywords": "janitor|custodial|cleaning serv|pressure wash|power wash|window wash|window clean|carpet clean|floor care|hood (and duct )?clean|duct clean|sanitiz|disinfect(ion)? serv|porta(ble)? (toilet|restroom)",
    "nigp": [
-    "91039",
-    "91023"
+    "91039"
    ]
   },
   {
@@ -40,8 +37,7 @@
    "group": "Facilities & grounds",
    "keywords": "pest control|exterminat|termite|rodent|mosquito|bed bug|integrated pest",
    "nigp": [
-    "91048",
-    "91055"
+    "91059"
    ]
   },
   {
@@ -51,8 +47,13 @@
    "keywords": "\\bhvac|heating|air condition|chiller|boiler|cooling tower|refrigerat|ventilat|mechanical (serv|maint|system)",
    "nigp": [
     "031",
-    "91047",
-    "91027"
+    "740",
+    "820",
+    "91036",
+    "91450",
+    "91136",
+    "99247",
+    "91017"
    ]
   },
   {
@@ -72,9 +73,12 @@
    "group": "Facilities & grounds",
    "keywords": "electrical|electrician|lighting|generator|\\bups\\b|switchgear|substation|wiring|transformer",
    "nigp": [
-    "91431",
+    "280",
     "285",
-    "295"
+    "91082",
+    "91438",
+    "93625",
+    "91232"
    ]
   },
   {
@@ -83,8 +87,8 @@
    "group": "Facilities & grounds",
    "keywords": "roof",
    "nigp": [
-    "91078",
-    "91464"
+    "91066",
+    "91473"
    ]
   },
   {
@@ -93,8 +97,10 @@
    "group": "Facilities & grounds",
    "keywords": "painting|flooring|carpet (install|repl)|tile|drywall|ceiling|millwork|cabinet|interior (finish|renov)",
    "nigp": [
-    "91065",
-    "91026"
+    "360",
+    "91054",
+    "91025",
+    "91009"
    ]
   },
   {
@@ -103,9 +109,11 @@
    "group": "Facilities & grounds",
    "keywords": "fire (alarm|sprinkler|suppression|extinguisher)|sprinkler (system|inspect)|access control|security (camera|system)|\\bcctv|video surveillance|card reader|intrusion",
    "nigp": [
-    "68005",
-    "34000",
-    "93626"
+    "340",
+    "68002",
+    "93633",
+    "99042",
+    "83834"
    ]
   },
   {
@@ -115,7 +123,11 @@
    "keywords": "building maint|facility maint|facilities maint|handyman|elevator|escalator|door repair|overhead door|locksmith|glass|glazing|building repair",
    "nigp": [
     "910",
-    "931"
+    "295",
+    "91048",
+    "91055",
+    "91078",
+    "96894"
    ]
   },
   {
@@ -125,7 +137,10 @@
    "keywords": "construction|renovat|remodel|addition|build[- ]out|new building|tenant finish|design[- ]build|\\bcmar\\b|job order contract|\\bjoc\\b",
    "nigp": [
     "909",
-    "912"
+    "911",
+    "912",
+    "914",
+    "91065"
    ]
   },
   {
@@ -135,7 +150,8 @@
    "keywords": "\\bbridge|highway|roadway|road (construct|improv|repair|rehab|maint)|street (improv|rehab|maint|reconstr)|drainage|culvert|excavat|earthwork|grading|dredg|levee|\\bdam\\b|channel",
    "nigp": [
     "913",
-    "911"
+    "91350",
+    "91384"
    ]
   },
   {
@@ -144,9 +160,9 @@
    "group": "Construction",
    "keywords": "paving|pavement|asphalt|concrete|sidewalk|curb|striping|seal ?coat|crack seal|parking lot",
    "nigp": [
-    "91350",
     "91276",
-    "750"
+    "91396",
+    "98832"
    ]
   },
   {
@@ -155,8 +171,7 @@
    "group": "Construction",
    "keywords": "water(line| line| main)|wastewater|sewer|pipeline|utility (line|relocat|construct)|storm ?water|directional bor|water treatment|well drilling|manhole",
    "nigp": [
-    "91356",
-    "91370"
+    "91356"
    ]
   },
   {
@@ -165,7 +180,7 @@
    "group": "Construction",
    "keywords": "fenc|\\bgates?\\b|guard ?rail|handrail",
    "nigp": [
-    "98832"
+    "98815"
    ]
   },
   {
@@ -174,9 +189,8 @@
    "group": "Environmental & waste",
    "keywords": "refuse|garbage|solid waste|recycl|dumpster|roll-?off|compactor|waste (collect|haul|disposal)|landfill|compost|shredding",
    "nigp": [
-    "968",
-    "92670",
-    "975"
+    "91027",
+    "92677"
    ]
   },
   {
@@ -184,7 +198,9 @@
    "label": "Litter, debris & clean-up",
    "group": "Environmental & waste",
    "keywords": "litter|debris|clean-?up|street sweep|sweeping|illegal dump|haul-?off|abatement",
-   "nigp": []
+   "nigp": [
+    "98856"
+   ]
   },
   {
    "key": "hazmat_environmental",
@@ -192,7 +208,8 @@
    "group": "Environmental & waste",
    "keywords": "hazardous|asbestos|\\blead\\b|mold|remediat|environmental (serv|assess|consult)|phase (i|1)\\b|spill|air (quality|monitor)|groundwater|soil|lab(oratory)? (testing|analysis)",
    "nigp": [
-    "926"
+    "926",
+    "91047"
    ]
   },
   {
@@ -204,7 +221,6 @@
     "070",
     "071",
     "072",
-    "075",
     "060"
    ]
   },
@@ -214,10 +230,9 @@
    "group": "Fleet & transportation",
    "keywords": "(vehicle|fleet|auto(motive)?|truck|equipment|engine|transmission|tire) (repair|maint|service)|body shop|towing|car wash|vehicle wash|oil change|alignment",
    "nigp": [
-    "907",
     "928",
-    "936",
-    "939"
+    "931",
+    "936"
    ]
   },
   {
@@ -226,8 +241,7 @@
    "group": "Fleet & transportation",
    "keywords": "traffic (control|signal|sign|management)|\\bsignage|\\bsigns?\\b|barricade|pavement marking|flagging|parking (meter|enforcement|management)",
    "nigp": [
-    "550",
-    "96878"
+    "550"
    ]
   },
   {
@@ -238,8 +252,7 @@
    "nigp": [
     "925",
     "906",
-    "905",
-    "911"
+    "905"
    ]
   },
   {
@@ -259,8 +272,7 @@
    "keywords": "audit|accounting|\\bcpa\\b|actuar|legal|attorney|law firm|financial (advis|serv)|investment|banking|collection agenc|insurance|benefits admin|payroll",
    "nigp": [
     "946",
-    "953",
-    "96108"
+    "953"
    ]
   },
   {
@@ -269,8 +281,7 @@
    "group": "Professional services",
    "keywords": "staffing|temporary (personnel|staff|labor)|temp(orary)? services|personnel services|recruit",
    "nigp": [
-    "96260",
-    "96270"
+    "96269"
    ]
   },
   {
@@ -291,8 +302,7 @@
    "keywords": "marketing|advertis|public relations|outreach|media|printing|print services|graphic design|video production|photograph|translation|interpret|signage design|web(site)? design",
    "nigp": [
     "915",
-    "966",
-    "961"
+    "966"
    ]
   },
   {
@@ -318,7 +328,8 @@
     "209",
     "838",
     "725",
-    "880"
+    "880",
+    "939"
    ]
   },
   {
@@ -334,7 +345,8 @@
     "490",
     "493",
     "465",
-    "466"
+    "466",
+    "710"
    ]
   },
   {
@@ -392,13 +404,10 @@
     "020",
     "025",
     "045",
-    "055",
     "545",
     "560",
     "650",
-    "710",
-    "765",
-    "800"
+    "765"
    ]
   },
   {
@@ -423,6 +432,7 @@
    "keywords": "uniform|apparel|clothing|boots|footwear|linen|laundry|textile|protective (clothing|equipment)|\\bppe\\b",
    "nigp": [
     "200",
+    "800",
     "850",
     "860"
    ]
@@ -434,6 +444,7 @@
    "keywords": "rental|lease of|leasing|office space|real estate|event|venue|hotel|lodging|travel|charter",
    "nigp": [
     "971",
+    "975",
     "993",
     "977"
    ]
