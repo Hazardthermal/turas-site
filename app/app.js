@@ -11,15 +11,38 @@ const sb = createClient(SUPABASE_URL, PUBLISHABLE_KEY, {
 
 const PAGE = 40;
 const TZ = "America/Chicago";
-const TRADES = {
-  grounds: "Mowing, grounds & landscaping", tree_vegetation: "Tree & vegetation", litter_debris: "Litter, debris & hauling",
-  janitorial: "Janitorial & cleaning", construction_paving: "Construction & paving", mep: "HVAC, plumbing & electrical",
-  supplies_equipment: "Supplies & equipment", it_professional: "IT & professional services",
-};
-const REGIONS = {
-  dfw: "Dallas–Fort Worth", houston: "Houston / Gulf Coast", central: "Austin / Waco / Central", san_antonio: "San Antonio",
-  south: "South Texas / RGV", east: "East Texas", west: "West Texas / Panhandle",
-};
+// Trades and places come from /taxonomy.json (shared with the signup page and the Monday digest;
+// source: Hazardthermal/claude digest/taxonomy.json). Loaded before the app starts.
+const TAX = { cats: {}, groups: [], catAlias: {}, regions: {}, regionAlias: {}, places: {} };
+async function loadTaxonomy() {
+  const t = await (await fetch("/taxonomy.json", { cache: "no-cache" })).json();
+  for (const c of t.categories) {
+    TAX.cats[c.key] = c.label;
+    let g = TAX.groups.find((x) => x.name === c.group);
+    if (!g) TAX.groups.push((g = { name: c.group, keys: [] }));
+    g.keys.push(c.key);
+  }
+  TAX.catAlias = t.category_aliases || {};
+  for (const r of t.regions) TAX.regions[r.key] = r.label;
+  TAX.regionAlias = t.region_aliases || {};
+  for (const r of t.regions) TAX.places["region:" + r.key] = r.label + " (region)";
+  for (const c of t.counties) TAX.places["county:" + c.key] = c.label;
+  for (const c of t.cities) TAX.places["city:" + c.key] = c.label;
+}
+// Old keys (signups before the taxonomy) map to their new keys.
+const expandTrades = (list) => [...new Set((list || []).flatMap((k) => TAX.catAlias[k] || [k]).filter((k) => TAX.cats[k]))];
+function expandPlaces(list) {
+  const out = new Set();
+  for (const t of list || []) {
+    if (TAX.regionAlias[t]) TAX.regionAlias[t].forEach((r) => out.add("region:" + r));
+    else out.add(t);
+  }
+  const places = [...out].filter((t) => TAX.places[t]);
+  const all = out.has("all") || !places.length;
+  return { all, statewide: out.has("statewide") || !places.length, federal: out.has("federal"), places };
+}
+const catOptions = (sel) => TAX.groups.map((g) => `<optgroup label="${esc(g.name)}">${g.keys.map((k) =>
+  `<option value="${esc(k)}"${k === sel ? " selected" : ""}>${esc(TAX.cats[k])}</option>`).join("")}</optgroup>`).join("");
 const PRODUCTS = {
   tx_digest: { name: "Texas Bid Digest", price: "$29/mo", blurb: "Every open Texas bid for your trades, in one email each Monday, plus full search here." },
   surplus_alerts: { name: "Surplus deal alerts", price: "$19/mo", blurb: "Government surplus auctions closing soon across Texas: vehicles, equipment, computers and more." },
@@ -155,7 +178,7 @@ window.addEventListener("hashchange", route);
 
 async function enterApp() {
   $("#boot").hidden = false;
-  try { await loadAccount(); } catch (e) { console.error(e); return showLogin("Something went wrong loading your account. Please try again."); }
+  try { await Promise.all([loadAccount(), TAX.groups.length ? null : loadTaxonomy()]); } catch (e) { console.error(e); return showLogin("Something went wrong loading your account. Please try again."); }
   $("#boot").hidden = true; $("#login").hidden = true; $("#app").hidden = false;
   if (/access_token|error_description/.test(location.hash)) history.replaceState(null, "", location.pathname + "#bids");
   route();
@@ -182,17 +205,18 @@ function locked(el, product, title) {
 async function viewBids(el) {
   if (!has("tx_digest", "niche_feed")) return locked(el, "tx_digest", "Search every open Texas bid");
   const p = prefs();
-  const f = Object.assign({ q: "", trade: p.trades.some((t) => TRADES[t]) ? "mine" : "", region: "mine", agency: "", days: "60", scope: "tx" },
+  const myTrades = expandTrades(p.trades);
+  const f = Object.assign({ q: "", trade: myTrades.length ? "mine" : "", region: "mine", agency: "", days: "60" },
     store.get("bidFilters", {}));
   el.innerHTML = `
     <div class="head"><div><h1>Open bids</h1><p class="muted small">Updated every morning from the Texas ESBD, city and county portals, and SAM.gov.</p></div></div>
     <form class="filters" id="bf">
       <div class="search"><label for="f-q">Search titles</label><input id="f-q" type="search" placeholder="e.g. mowing, roof, generator" value="${esc(f.q)}"></div>
       <div><label for="f-trade">Trade</label><select id="f-trade"><option value="">All trades</option>
-        ${p.trades.some((t) => TRADES[t]) ? `<option value="mine"${f.trade === "mine" ? " selected" : ""}>My trades</option>` : ""}${opts(TRADES, f.trade)}</select></div>
+        ${myTrades.length ? `<option value="mine"${f.trade === "mine" ? " selected" : ""}>My trades</option>` : ""}${catOptions(f.trade)}</select></div>
       <div><label for="f-region">Area</label><select id="f-region">
         <option value="mine"${f.region === "mine" ? " selected" : ""}>My areas</option><option value=""${f.region === "" ? " selected" : ""}>All of Texas</option>
-        ${opts(REGIONS, f.region)}<option value="us"${f.region === "us" ? " selected" : ""}>Federal &amp; other states</option></select></div>
+        <optgroup label="Regions">${opts(Object.fromEntries(Object.entries(TAX.regions).map(([k, v]) => ["region:" + k, v])), f.region)}</optgroup><option value="us"${f.region === "us" ? " selected" : ""}>Federal &amp; other states</option></select></div>
       <div><label for="f-agency">Agency</label><input id="f-agency" type="search" placeholder="e.g. TxDOT" value="${esc(f.agency)}"></div>
       <div><label for="f-days">Due within</label><select id="f-days">
         ${opts({ 7: "7 days", 14: "14 days", 30: "30 days", 60: "60 days", 365: "Any time" }, String(f.days))}</select></div>
@@ -215,10 +239,15 @@ async function viewBids(el) {
     if (v.region === "us") q = q.or("state.is.null,state.neq.TX");
     else {
       q = q.eq("state", "TX");
-      const regs = v.region === "mine" ? (pr.regions.includes("statewide") ? [] : pr.regions.filter((r) => REGIONS[r])) : v.region ? [v.region] : [];
-      if (regs.length) { q = q.or(`regions.ov.{${regs.join(",")}},regions.eq.{}`); hint = "Includes statewide bids with no single location."; }
+      const loc = expandPlaces(pr.regions);
+      const regs = v.region === "mine" ? (loc.all ? [] : loc.places) : v.region && TAX.places[v.region] ? [v.region] : [];
+      const withUnknown = v.region !== "mine" || loc.statewide;
+      if (regs.length) {
+        q = q.or(`regions.ov.{${regs.join(",")}}${withUnknown ? ",regions.eq.{}" : ""}`);
+        if (withUnknown) hint = "Includes statewide bids with no single location.";
+      }
     }
-    const trades = v.trade === "mine" ? pr.trades.filter((t) => TRADES[t]) : v.trade ? [v.trade] : [];
+    const trades = v.trade === "mine" ? expandTrades(pr.trades) : TAX.cats[v.trade] ? [v.trade] : [];
     if (trades.length) q = q.overlaps("trades", trades);
     if (like(v.q)) q = q.ilike("title", `%${like(v.q)}%`);
     if (like(v.agency)) q = q.ilike("agency", `%${like(v.agency)}%`);
@@ -246,7 +275,7 @@ function bidRow(b) {
   return `<article class="item"><div>
       <h3>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(b.title)}</a>` : esc(b.title)}</h3>
       <div class="meta"><span>${esc((b.agency || "Agency not listed").replace(/\s+-\s+\d+$/, ""))}</span>${loc ? `<span>${esc(loc)}</span>` : ""}${sourceLabel(b.source).startsWith(loc || "\u0000") ? "" : `<span>${esc(sourceLabel(b.source))}</span>`}</div>
-      <div>${isNew ? '<span class="pill new">New</span>' : ""}${(b.trades || []).filter((t) => TRADES[t]).map((t) => `<span class="pill">${esc(TRADES[t])}</span>`).join("")}</div>
+      <div>${isNew ? '<span class="pill new">New</span>' : ""}${(b.trades || []).filter((t) => TAX.cats[t]).map((t) => `<span class="pill">${esc(TAX.cats[t])}</span>`).join("")}</div>
     </div><div class="side"><div class="due">Due ${esc(when(b.due_at))}</div>${leftPill(b.due_at)}</div></article>`;
 }
 
@@ -362,6 +391,8 @@ async function viewEarly(el) {
 // ---------- Account ----------
 async function viewAccount(el) {
   const p = prefs();
+  const myTrades = expandTrades(p.trades);
+  const loc = expandPlaces(p.regions);
   const subOf = (k) => S.subs.find((s) => s.product === k);
   const shown = ["tx_digest", "surplus_alerts", "early_warning", ...(subOf("niche_feed") ? ["niche_feed"] : [])];
   el.innerHTML = `
@@ -386,11 +417,24 @@ async function viewAccount(el) {
       <div class="row2"><div><label for="p-name">Name</label><input id="p-name" type="text" value="${esc(p.name)}" autocomplete="name"></div>
         <div><label for="p-company">Company</label><input id="p-company" type="text" value="${esc(p.company)}" autocomplete="organization"></div></div>
       <label>Trades</label>
-      <div class="checks">${Object.entries({ ...TRADES, other: "Other (tell us by email)" }).map(([k, v]) =>
-        `<label><input type="checkbox" name="trades" value="${k}"${p.trades.includes(k) ? " checked" : ""}> ${esc(v)}</label>`).join("")}</div>
-      <label>Areas</label>
-      <div class="checks"><label><input type="checkbox" name="regions" value="statewide"${p.regions.includes("statewide") || !p.regions.length ? " checked" : ""}> All of Texas</label>
-        ${Object.entries(REGIONS).map(([k, v]) => `<label><input type="checkbox" name="regions" value="${k}"${p.regions.includes(k) ? " checked" : ""}> ${esc(v)}</label>`).join("")}</div>
+      ${TAX.groups.map((g) => `<fieldset class="tgroup"><legend>${esc(g.name)}</legend><div class="checks">${g.keys.map((k) =>
+        `<label><input type="checkbox" name="trades" value="${k}"${myTrades.includes(k) ? " checked" : ""}> ${esc(TAX.cats[k])}</label>`).join("")}</div></fieldset>`).join("")}
+      <div class="checks" style="margin-top:6px"><label><input type="checkbox" name="trades" value="other"${p.trades.includes("other") ? " checked" : ""}> Something else (email us what)</label></div>
+      <label>Where you work</label>
+      <div class="checks" style="grid-template-columns:1fr">
+        <label><input type="radio" name="where" value="all"${loc.all ? " checked" : ""}> Anywhere in Texas</label>
+        <label><input type="radio" name="where" value="some"${loc.all ? "" : " checked"}> Only the places I pick</label></div>
+      <div id="places"${loc.all ? " hidden" : ""}>
+        <div class="checks" style="margin-top:10px">${Object.entries(TAX.regions).map(([k, v]) =>
+          `<label><input type="checkbox" name="region" value="region:${k}"${loc.places.includes("region:" + k) ? " checked" : ""}> ${esc(v)}</label>`).join("")}</div>
+        <label for="p-place">Add a county or city</label>
+        <input id="p-place" list="place-list" placeholder="Start typing, e.g. Travis County or Waco" autocomplete="off">
+        <datalist id="place-list">${Object.entries(TAX.places).filter(([k]) => !k.startsWith("region:")).map(([, v]) => `<option value="${esc(v)}">`).join("")}</datalist>
+        <div id="chips"></div>
+      </div>
+      <div class="checks" style="grid-template-columns:1fr;margin-top:12px">
+        <label><input type="checkbox" id="p-statewide"${loc.statewide ? " checked" : ""}> Also show statewide bids with no fixed location (most state agency bids)</label>
+        <label><input type="checkbox" id="p-federal"${loc.federal ? " checked" : ""}> Include federal (SAM.gov) notices in Texas</label></div>
       <button class="btn navy" type="submit">Save preferences</button>
     </form>
     <div class="section"><h2>Billing</h2>
@@ -418,18 +462,27 @@ async function viewAccount(el) {
     await loadAccount(); toast("You're unsubscribed from everything."); route();
   });
   const pf = $("#pf");
-  pf?.querySelectorAll('input[name=regions]').forEach((c) => c.addEventListener("change", () => {
-    const boxes = [...pf.querySelectorAll("input[name=regions]")];
-    if (c.value === "statewide" && c.checked) boxes.forEach((b) => b !== c && (b.checked = false));
-    else if (c.checked) boxes[0].checked = false;
-    if (!boxes.some((b) => b.checked)) boxes[0].checked = true;
-  }));
+  const chips = new Set(loc.places.filter((t) => !t.startsWith("region:")));
+  const drawChips = () => { if ($("#chips")) $("#chips").innerHTML = [...chips].map((t) =>
+    `<span class="pill chip">${esc(TAX.places[t])} <button type="button" data-rm="${esc(t)}" aria-label="Remove ${esc(TAX.places[t])}">×</button></span>`).join(""); };
+  drawChips();
+  pf?.querySelectorAll("input[name=where]").forEach((r) => r.addEventListener("change", () => ($("#places").hidden = r.value === "all" && r.checked)));
+  $("#p-place")?.addEventListener("change", (e) => {
+    const hit = Object.entries(TAX.places).find(([k, v]) => !k.startsWith("region:") && v.toLowerCase() === e.target.value.trim().toLowerCase());
+    if (hit) { chips.add(hit[0]); e.target.value = ""; drawChips(); }
+  });
+  $("#chips")?.addEventListener("click", (e) => { const t = e.target.dataset?.rm; if (t) { chips.delete(t); drawChips(); } });
   pf?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const vals = (n) => [...pf.querySelectorAll(`input[name=${n}]:checked`)].map((i) => i.value);
+    const placeTokens = () => {
+      const some = pf.querySelector("input[name=where][value=some]").checked;
+      const picked = some ? [...vals("region"), ...chips] : [];
+      return [...(picked.length ? picked : ["all"]), ...($("#p-statewide").checked ? ["statewide"] : []), ...($("#p-federal").checked ? ["federal"] : [])];
+    };
     const btn = pf.querySelector("button[type=submit]"); btn.disabled = true;
     const { error } = await sb.rpc("portal_save_prefs", {
-      p_trades: vals("trades"), p_regions: vals("regions"), p_name: $("#p-name").value, p_company: $("#p-company").value,
+      p_trades: vals("trades"), p_regions: placeTokens(), p_name: $("#p-name").value, p_company: $("#p-company").value,
     });
     btn.disabled = false;
     if (error) return toast("Couldn't save. Please try again.");
