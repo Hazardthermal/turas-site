@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Unsubscribe – Turas</title>
+<style>
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; color:#1d2733; background:#F4F6F9; line-height:1.5; }
+  .box { max-width:480px; margin:80px auto; background:#fff; border-radius:10px; padding:32px; border:1px solid #E1E6ED; }
+  .brand { color:#F2A900; font-weight:700; letter-spacing:1px; font-size:13px; }
+  h1 { color:#1F4E79; font-size:24px; margin:8px 0 12px; }
+  button { background:#F2A900; border:0; border-radius:6px; padding:12px 20px; font-weight:700; font-size:15px; cursor:pointer; }
+  a { color:#1F4E79; }
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="brand">TURAS</div>
+  <h1 id="h">Unsubscribe</h1>
+  <p id="msg">Click below to stop these emails.</p>
+  <p><button id="go">Unsubscribe</button></p>
+  <p style="font-size:13px;color:#5b6675">Changed your mind or want different matches? Email <a href="mailto:digest@turasadventure.com">digest@turasadventure.com</a>.</p>
+</div>
+<script>
+  const t = new URLSearchParams(location.search).get("t") || "";
+  const h = document.getElementById("h"), msg = document.getElementById("msg"), go = document.getElementById("go");
+  if (!t) { msg.textContent = "This link is missing its code. Reply \"unsubscribe\" to any email and we'll take you off."; go.hidden = true; }
+  go.addEventListener("click", async () => {
+    go.disabled = true; msg.textContent = "Working…";
+    try {
+      const r = await fetch("https://vqdkpgkyxgvosmlwnwjd.supabase.co/functions/v1/unsubscribe", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ t }),
+      });
+      if (!r.ok) throw new Error(r.status);
+      const d = await r.json();
+      h.textContent = "You're unsubscribed";
+      msg.textContent = d.product ? `You won't get the ${d.product} anymore.` : "You won't get these emails anymore.";
+      go.hidden = true;
+    } catch (e) {
+      go.disabled = false;
+      msg.textContent = "Something went wrong. Reply \"unsubscribe\" to any email and we'll take you off by hand.";
+    }
+  });
+</script>
+</body>
+</html>
