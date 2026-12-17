@@ -5,23 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Unsubscribe – Turas</title>
-<style>
-  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; color:#1d2733; background:#F4F6F9; line-height:1.5; }
-  .box { max-width:480px; margin:80px auto; background:#fff; border-radius:10px; padding:32px; border:1px solid #E1E6ED; }
-  .brand { color:#F2A900; font-weight:700; letter-spacing:1px; font-size:13px; }
-  h1 { color:#1F4E79; font-size:24px; margin:8px 0 12px; }
-  button { background:#F2A900; border:0; border-radius:6px; padding:12px 20px; font-weight:700; font-size:15px; cursor:pointer; }
-  a { color:#1F4E79; }
-</style>
+<meta name="theme-color" content="#0b2239">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="preload" href="/assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<div class="box">
-  <div class="brand">TURAS</div>
-  <h1 id="h">Unsubscribe</h1>
-  <p id="msg">Click below to stop these emails.</p>
-  <p><button id="go">Unsubscribe</button></p>
-  <p style="font-size:13px;color:#5b6675">Changed your mind or want different matches? Email <a href="mailto:digest@turasadventure.com">digest@turasadventure.com</a>.</p>
-</div>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="/" aria-label="Turas home"><svg width="30" height="20" viewBox="0 0 30 20" aria-hidden="true"><path d="M3 17 15 5l12 12" fill="none" stroke="#F2A900" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>TURAS</a>
+  </div>
+</header>
+<main class="mini">
+  <div class="mini-card">
+    <h1 id="h">Unsubscribe</h1>
+    <p id="msg">Click below to stop these emails.</p>
+    <p><button class="btn" id="go">Unsubscribe</button></p>
+    <p class="small" style="margin-bottom:0">Changed your mind or want different matches? Email <a href="mailto:digest@turasadventure.com">digest@turasadventure.com</a>.</p>
+  </div>
+</main>
 <script>
   const t = new URLSearchParams(location.search).get("t") || "";
   const h = document.getElementById("h"), msg = document.getElementById("msg"), go = document.getElementById("go");

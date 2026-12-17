@@ -82,13 +82,36 @@ def agency_name(a: str | None) -> str:
     return a.strip() or "Agency not listed"
 
 
+# bids.regions holds the signup taxonomy's tokens (region:x, county:x, city:x; see taxonomy.json).
+# The pages still use the 7 areas in tx_match.REGIONS, so map the tokens onto those.
+TAXONOMY_REGION = {"metroplex": "dfw", "gulf_coast": "houston", "capital": "central", "central": "central",
+                   "alamo": "san_antonio", "south": "south", "southeast": "east", "upper_east": "east",
+                   "high_plains": "west", "northwest": "west", "west": "west", "upper_rio_grande": "west"}
+
+
+def page_regions(tokens: list[str]) -> set[str]:
+    out, broad = set(), set()
+    for t in tokens:
+        kind, _, key = t.partition(":")
+        name = key.replace("_", " ")
+        if not key and kind in m.REGIONS:            # rows tagged before the taxonomy: plain area keys
+            out.add(kind)
+        elif kind == "county" and name in m.COUNTY_REGION:
+            out.add(m.COUNTY_REGION[name])
+        elif kind == "city" and name in m.CITY_REGION:
+            out.add(m.CITY_REGION[name])
+        elif kind == "region" and key in TAXONOMY_REGION:
+            broad.add(TAXONOMY_REGION[key])
+    return out or broad
+
+
 def enrich(b: dict) -> dict:
     trades = [t for t in (b.get("trades") or []) if t in m.TRADES] or m.bid_trades(b)
     label, regions = m.bid_location(b)
     if b.get("location_label"):
         label = b["location_label"]
     if b.get("regions"):
-        regions = set(b["regions"]) & set(m.REGIONS)
+        regions = page_regions(b["regions"]) or regions
     if label and (label.strip().isdigit() or len(label.strip()) < 3):
         label = None
     if not label:   # ESBD rows have no city, but "City of Waco" or "Hays County" says where the work is
@@ -109,31 +132,17 @@ def enrich(b: dict) -> dict:
 
 # ---- html ----------------------------------------------------------------------------------
 E = html.escape
-CSS = """
-:root{--navy:#1F4E79;--gold:#F2A900;--ink:#1d2733;--muted:#5b6675;--bg:#F4F6F9;--line:#E1E6ED}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);line-height:1.5;background:#fff}
-a{color:var(--navy)}.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-.top{background:var(--navy);color:#fff}.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;flex-wrap:wrap}
-.top a{color:#fff;text-decoration:none;font-size:15px}.top .brand{color:var(--gold);font-weight:700;letter-spacing:2px}
-.top nav a{margin-left:18px}.top nav a.btn{margin-left:18px}
-.btn{display:inline-block;background:var(--gold);color:#1d2733!important;font-weight:700;padding:10px 16px;border-radius:6px;text-decoration:none}
-.crumbs{font-size:13px;color:var(--muted);margin:18px 0 0}.crumbs a{color:var(--muted)}
-h1{font-size:32px;line-height:1.2;margin:8px 0 8px}h2{font-size:21px;margin:32px 0 10px}
-.lead{color:var(--muted);font-size:17px;margin:0 0 18px;max-width:760px}
-.layout{display:grid;grid-template-columns:1fr 300px;gap:28px;align-items:start;margin-bottom:48px}
-@media(max-width:860px){.layout{grid-template-columns:1fr}}
-.bids{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
-.bids li{padding:12px 0;border-bottom:1px solid var(--line)}
-.bids .t{font-weight:600;font-size:16px}.bids .m{font-size:14px;color:var(--muted)}
-.due{white-space:nowrap}.soon{color:#a33;font-weight:600}
-.box{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:16px}
-.box h3{margin:0 0 6px;font-size:18px;color:var(--navy)}.box p{margin:0 0 12px;font-size:15px}
-.links{columns:2;font-size:15px;padding-left:18px}.links li{margin:3px 0}
-dl.facts{display:grid;grid-template-columns:140px 1fr;gap:6px 14px;margin:16px 0}dl.facts dt{color:var(--muted)}dl.facts dd{margin:0}
-.desc{background:var(--bg);border-radius:8px;padding:14px 16px;font-size:15px;white-space:pre-line}
-.note{font-size:13px;color:var(--muted)}
-footer{background:#0f2a44;color:#b8c6d6;padding:24px 0;font-size:13px}footer a{color:#fff}
-"""
+# Styles live in /assets/site.css (shared with the home page). The top bar and footer below match index.html.
+LOGO = ('<a class="logo" href="/" aria-label="Turas home"><svg width="30" height="20" viewBox="0 0 30 20" aria-hidden="true">'
+        '<path d="M3 17 15 5l12 12" fill="none" stroke="#F2A900" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>TURAS</a>')
+NAV_LINKS = '<a href="/texas/">Texas bids</a><a href="/bid-help/">Bid help</a><a href="/app/">Subscriber login</a>'
+HEAD = """<meta name="theme-color" content="#0b2239"><link rel="icon" href="/assets/favicon.png"><link rel="apple-touch-icon" href="/assets/icon-192.png">
+<link rel="preload" href="/assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css">"""
+TOP = f"""<header class="nav"><div class="wrap nav-in">{LOGO}<nav class="nav-links" aria-label="Main">{NAV_LINKS}</nav><a class="btn btn-sm" href="/#join">Free 4-week pilot</a>
+<details class="nav-menu"><summary aria-label="Menu"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></summary><div>{NAV_LINKS}</div></details></div></header>"""
+FOOT = f"""<footer class="foot"><div class="wrap"><div class="foot-top">{LOGO}<div class="foot-links"><a href="/">Home</a><a href="/texas/">All Texas bids</a><a href="/bid-help/">Bid help</a><a href="/app/">Subscriber login</a><a href="mailto:digest@turasadventure.com">digest@turasadventure.com</a></div></div>
+<div class="foot-legal"><div>Turas, Austin, Texas. Bid details come from the agencies' own public postings and can change. Always check the official solicitation before you bid.</div></div></div></footer>"""
+
 
 
 def page(path: str, title: str, desc: str, crumbs: list[tuple[str, str]], body: str, noindex: bool = False) -> str:
@@ -142,18 +151,21 @@ def page(path: str, title: str, desc: str, crumbs: list[tuple[str, str]], body: 
     ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": n, "item": f"{BASE}{u}"} for i, (n, u) in enumerate(crumbs)]}
     robots = '<meta name="robots" content="noindex,follow">' if noindex else ""
+    head, layout, rest = body.partition('<div class="layout">')   # heading goes in the navy band, the rest below it
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">{robots}
 <link rel="canonical" href="{url}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
-<meta property="og:url" content="{url}"><meta property="og:type" content="website">
+<meta property="og:url" content="{url}"><meta property="og:type" content="website"><meta property="og:image" content="{BASE}/assets/og.jpg">
 <script type="application/ld+json">{json.dumps(ld)}</script>
-<style>{CSS}</style></head><body>
-<div class="top"><div class="wrap"><a class="brand" href="/">TURAS</a><nav><a href="/texas/">Texas bids</a><a href="/bid-help/">Bid help</a><a href="/app/">Subscriber login</a><a class="btn" href="/#join">Free 4-week pilot</a></nav></div></div>
-<div class="wrap"><div class="crumbs">{crumb_html}</div>
-{body}
-</div>
-<footer><div class="wrap">Turas, Austin, Texas. Bid details come from the agencies' own public postings and can change. Always check the official solicitation before you bid. <a href="/">Home</a> · <a href="/texas/">All Texas bids</a> · <a href="/bid-help/">Bid help</a></div></footer>
+{HEAD}</head><body>
+{TOP}
+<div class="pagehead"><div class="wrap"><div class="crumbs">{crumb_html}</div>
+{head}</div></div>
+<div class="page"><div class="wrap">
+{layout}{rest}
+</div></div>
+{FOOT}
 </body></html>
 """
 
@@ -186,15 +198,15 @@ def bid_list(bids: list[dict], now: datetime, limit: int | None = None) -> str:
 def side(trade: str | None = None) -> str:
     noun = TRADE_NOUN[trade] if trade else "your trade"
     return f"""<aside>
-<div class="box"><h3>Get these every Monday</h3><p>One email a week with the new Texas bids for {E(noun)}, from the state bid board and the big city and county portals. Free for 4 weeks, then $29 a month. Cancel any time.</p><a class="btn" href="/#join">Join the free pilot</a></div>
-<div class="box"><h3>Need help bidding?</h3><p>Found a bid but don't have time for the paperwork? We'll put the response together for you to review and sign.</p><a href="/bid-help/">See how it works</a></div>
+<div class="box box-cta"><h3>Get these every Monday</h3><p>One email a week with the new Texas bids for {E(noun)}, from the state bid board and the big city and county portals. Free for 4 weeks, then $29 a month. Cancel any time.</p><a class="btn" href="/#join">Join the free pilot</a></div>
+<div class="box"><h3>Need help bidding?</h3><p>Found a bid but don't have time for the paperwork? We'll put the response together for you to review and sign.</p><a class="arrow" href="/bid-help/">See how it works</a></div>
 </aside>"""
 
 
 def link_list(links: list[tuple[str, str, int]]) -> str:
     if not links:
         return ""
-    return '<ul class="links">' + "".join(f'<li><a href="{u}">{E(n)}</a> ({c})</li>' for n, u, c in links) + "</ul>"
+    return '<ul class="links">' + "".join(f'<li><a href="{u}">{E(n)} <span>{c}</span></a></li>' for n, u, c in links) + "</ul>"
 
 
 # ---- build ---------------------------------------------------------------------------------
@@ -241,6 +253,13 @@ def build(bids: list[dict], out: pathlib.Path, now: datetime) -> dict:
     def trade_links(subset: list[dict], prefix: str) -> list[tuple[str, str, int]]:
         c = Counter(t for b in subset for t in b["_trades"])
         return [(m.TRADES[t][0], f"{prefix}{TRADE_SLUG[t]}/", n) for t, n in c.most_common()]
+
+    # homepage map (assets/hero.js): open bids per place, with map coordinates from tx_places.json
+    coords = json.loads((pathlib.Path(__file__).resolve().parent / "tx_places.json").read_text())
+    hero = sorted(({"n": place_names[s], "s": s, "c": len(v), "x": coords[s][0], "y": coords[s][1], "p": int(s in places)}
+                   for s, v in by_place.items() if s in coords), key=lambda h: (-h["c"], h["s"]))
+    (root / "_hero.json").write_text(json.dumps({"updated": now.astimezone(CT).strftime("%Y-%m-%d"), "total": len(bids), "places": hero},
+                                                separators=(",", ":")))
 
     # hub
     body = f"""<h1>Open Texas government bids</h1>
