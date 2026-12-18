@@ -97,7 +97,7 @@
 },
 "118": {
 "agency": "City of San Antonio - PWD",
-"closed": null,
+"closed": "2026-12-18T17:55:01.516875+00:00",
 "title": "23-04124-01 2027 Task Order Contract Infrastructure Improvements Package 1",
 "trade": null
 },
@@ -115,7 +115,7 @@
 },
 "1201": {
 "agency": "Fao",
-"closed": null,
+"closed": "2026-12-18T17:55:01.516875+00:00",
 "title": "FMC Carswell Mobile Ultrasound and Echocardiogram",
 "trade": null
 },
@@ -127,13 +127,13 @@
 },
 "121": {
 "agency": "City of San Antonio - Capital Delivery Department",
-"closed": null,
+"closed": "2026-12-18T17:55:01.516875+00:00",
 "title": "23-03949 Wilcox Avenue Area Drainage (2022 Bond)",
 "trade": "construction_paving"
 },
 "124": {
 "agency": "City of San Antonio - Finance",
-"closed": null,
+"closed": "2026-12-18T17:55:01.516875+00:00",
 "title": "6100019942 Fire Hoses",
 "trade": null
 },
@@ -325,7 +325,7 @@
 },
 "154": {
 "agency": "KIPP Texas, Inc.",
-"closed": null,
+"closed": "2026-12-18T17:55:01.516875+00:00",
 "title": "E-Rate Category 2 - Equipment and Installation",
 "trade": "supplies_equipment"
 },
@@ -355,7 +355,7 @@
 },
 "159": {
 "agency": "Health & Human Services Commission",
-"closed": null,
+"closed": "2026-12-18T17:55:01.516875+00:00",
 "title": "OpCon On-Prem Workload Automation Software and Implementation Services",
 "trade": "it_professional"
 },
@@ -367,19 +367,19 @@
 },
 "160": {
 "agency": "Health & Human Services Commission",
-"closed": null,
+"closed": "2026-12-18T17:55:01.516875+00:00",
 "title": "RFI for HHSC, Software Asset Management and Software Assessment Services",
 "trade": "it_professional"
 },
 "161": {
 "agency": "Health & Human Services Commission",
-"closed": null,
+"closed": "2026-12-18T17:55:01.516875+00:00",
 "title": "Medicaid and Children\u2019s Health Insurance Program Dental Services",
 "trade": null
 },
 "162": {
 "agency": "Dept Of State Health Services",
-"closed": null,
+"closed": "2026-12-18T17:55:01.516875+00:00",
 "title": "HHS0018069 Rapid HCV test kits and controls",
 "trade": null
 },
@@ -421,7 +421,7 @@
 },
 "167": {
 "agency": "Railroad Commission of Texas",
-"closed": null,
+"closed": "2026-12-18T17:55:01.516875+00:00",
 "title": "Web-based Wellsite Activity and Cost Reporting System",
 "trade": "supplies_equipment"
 },
@@ -1090,7 +1090,7 @@
 "273": {
 "agency": "Texas Department of Transportation",
 "closed": null,
-"title": "TxDOT Aviation Division - Addenda",
+"title": "TxDOT Aviation Division- Notice to Bidders",
 "trade": null
 },
 "274": {
@@ -1935,7 +1935,7 @@
 },
 "3918": {
 "agency": "Fcc Beaumont",
-"closed": null,
+"closed": "2026-12-18T17:55:01.516875+00:00",
 "title": "Q2 Kosher and Halal",
 "trade": null
 },
@@ -1977,7 +1977,7 @@
 },
 "3965": {
 "agency": "Fcc Beaumont",
-"closed": null,
+"closed": "2026-12-18T17:55:01.516875+00:00",
 "title": "FY27 Q2 Produce",
 "trade": null
 },
@@ -3559,11 +3559,83 @@
 "title": "RFSQ - Professional Engineering Services Vendor Pool for Traffic Engineering Services for the Development and Implementation of Traffic & Mobility Infrastructure Projects for Harris County Office of the County Engineer",
 "trade": "it_professional"
 },
+"6536": {
+"agency": "City of Dallas",
+"closed": null,
+"title": "Merchant Services",
+"trade": null
+},
+"6537": {
+"agency": "City of Dallas",
+"closed": null,
+"title": "Employee Health Benefits Market Scan for the 2028 Plan Year (Request for Information)",
+"trade": null
+},
+"6541": {
+"agency": "City of Dallas",
+"closed": null,
+"title": "On-Call Brush, Bulky Item Supplemental Collection, Disaster Debris Collection and Disposal Services",
+"trade": "tree_vegetation"
+},
+"6542": {
+"agency": "City of Dallas",
+"closed": null,
+"title": "Licensed Food Establishment Inspection Services",
+"trade": null
+},
+"6543": {
+"agency": "City of Dallas",
+"closed": null,
+"title": "Litter Maintenance and Trash Removal Services",
+"trade": "litter_debris"
+},
+"6544": {
+"agency": "City of Dallas",
+"closed": null,
+"title": "Wastewater Flow Monitoring & Data Analysis Services",
+"trade": null
+},
 "66": {
 "agency": "Harris County",
 "closed": null,
 "title": "RFSQ Professional Architectural and/or Engineering Services to Provide Staff Augmentation Services for the Development and Implementation of Roads, Bridges, Drainage, Transportation, Parks, and Trails Projects for the Office of the County Engineer",
 "trade": "construction_paving"
+},
+"6620": {
+"agency": "City of McKinney",
+"closed": null,
+"title": "Erosion Control and Miscellaneous Drainage Repair",
+"trade": "construction_paving"
+},
+"6621": {
+"agency": "City of McKinney",
+"closed": null,
+"title": "Golf Cart Rentals",
+"trade": null
+},
+"6622": {
+"agency": "City of McKinney",
+"closed": null,
+"title": "Benefits Enrollment Platform",
+"trade": null
+},
+"6629": {
+"agency": "City of Dallas",
+"closed": null,
+"title": "Anhydrous Ammonia Maintenance and Inspection Services, Bulk Liquid Oxygen Maintenance",
+"trade": null
+},
+"6655": {
+"agency": "City of Austin",
+"closed": null,
+"title": "IFQ 1100 AGM1041 - LM6000 Hydraulic Control Unit",
+"trade": null
+},
+"6677": {
+"agency": "Texas Southern University",
+"closed": null,
+"title": "Preventive Maintenance Services for HVAC Equipment & Services (campuswide)",
+"trade": "mep"
 },
 "669": {
 "agency": "City of Dallas",
@@ -3576,6 +3648,120 @@
 "closed": null,
 "title": "RFSQ - Professional Architectural and/or Engineering Services for Halls Aldine Westfield South Stormwater Detention Basin for the Harris County Flood Control District",
 "trade": "it_professional"
+},
+"6702": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Catering Services for Austin District",
+"trade": null
+},
+"6703": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, Dallas Co., Row Traffic Materials",
+"trade": "construction_paving"
+},
+"6704": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, Dallas Co., Bridge Beam Repair",
+"trade": "construction_paving"
+},
+"6705": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, Ellis Co., Crash Cushion Attenuator Repair",
+"trade": "construction_paving"
+},
+"6706": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, Dallas Co., Bridge Beam Repair",
+"trade": "construction_paving"
+},
+"6707": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, Kaufman Co., Reflectorized Pavement Markings & Markers",
+"trade": "construction_paving"
+},
+"6708": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, Dallas Co., Row Traffic Materials",
+"trade": "construction_paving"
+},
+"6709": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, Dallas Co., Row Traffic Materials",
+"trade": "construction_paving"
+},
+"6710": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, Kaufman Co., Reflectorized Pavement Markings & Markers",
+"trade": "construction_paving"
+},
+"6711": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, Navarro Co., Cable Barrier Repair",
+"trade": "construction_paving"
+},
+"6712": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, Kaufman Co., Vegetation Management",
+"trade": "tree_vegetation"
+},
+"6715": {
+"agency": "City of Lubbock",
+"closed": null,
+"title": "Roof Replacement for Fleet Maintenance Building",
+"trade": "construction_paving"
+},
+"6718": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "TxDOT Aviation Division- Notice to Consultants",
+"trade": "it_professional"
+},
+"6720": {
+"agency": "Tx Dept Crim. Justice/inst Div",
+"closed": null,
+"title": "Jersey Knit",
+"trade": null
+},
+"6725": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Trafficware National Electrical Manufacturers Association (NEMA) Traffic Signal Cabinet Assemblies",
+"trade": "mep"
+},
+"6728": {
+"agency": "Tx Dept Crim. Justice/inst Div",
+"closed": null,
+"title": "Cargo Gooseneck Trailer",
+"trade": null
+},
+"6731": {
+"agency": "Texas Dept. Of Agriculture",
+"closed": null,
+"title": "Houston Livestock Show Rodeo GO TEXAN Popup Store",
+"trade": null
+},
+"6739": {
+"agency": "East Texas A&M",
+"closed": null,
+"title": "Mobile Kitchen - Food Trailer",
+"trade": null
+},
+"6740": {
+"agency": "City of San Antonio",
+"closed": null,
+"title": "6100020030 Constituent and Legislative Management Solution",
+"trade": null
 },
 "68": {
 "agency": "Harris County",
