@@ -1,50 +1,34 @@
 """Trade and location matching for Texas bids.
 
-Copied from Hazardthermal/claude digest/weekly.py so the public pages group bids the same way
-the Monday digest does. Keep the two in step when the keyword lists change.
+Trades come from bids.trades, which Hazardthermal/claude scrapers/tag_bids.py fills with the same rules
+as the Monday digest; this file only groups them into the 8 public trades. The location helpers are a
+copy of digest/weekly.py's older rules, used when a bid has no stored location.
 """
 from __future__ import annotations
 
 import re
 
+# The 8 trades on the public pages. Each groups the finer trades that Hazardthermal/claude
+# digest/weekly.py stores in bids.trades (digest/taxonomy.json keys), so the public pages, the portal
+# and the Monday email all file a bid the same way. Reshaped after contractor feedback (2026-12-19):
+# mowing, landscaping and tree work are one trade; construction is split into "Construction / remodel"
+# and "Concrete / paving / masonry".
 TRADES = {
-    "grounds": ("Mowing, grounds & landscaping",
-                r"mowing|landscap|grounds?\s+(maint|keeping|services)|lawn|turf\b|irrigation|"
-                r"right[- ]of[- ]way\s+maint|athletic field|sod\b"),
-    "tree_vegetation": ("Tree & vegetation work",
-                        r"\btree|trimming|\bbrush\b|vegetation|herbicide|stump|land clearing|mulch"),
-    "litter_debris": ("Litter, debris & hauling",
-                      r"litter|debris|\btrash|refuse|hauling|haul-?off|dumpster|roll-?off|waste (removal|collection|disposal)|"
-                      r"clean-?up|street sweep|sweeping|illegal dump|recycl"),
-    "janitorial": ("Janitorial & cleaning",
-                   r"janitor|custodial|cleaning|pressure wash|power wash|window wash|carpet|floor care|"
-                   r"hood (and duct )?clean|sanitiz|disinfect"),
-    "construction_paving": ("Construction & paving",
-                            r"paving|pavement|asphalt|concrete|sidewalk|construction|renovation|remodel|roof|demolition|"
-                            r"striping|seal ?coat|crack seal|bridge|drainage|culvert|fence|fencing|excavat"),
-    "mep": ("HVAC, plumbing & electrical",
-            r"\bhvac|heating|air condition|plumb|electrical|electrician|mechanical|boiler|chiller|generator|"
-            r"fire alarm|fire sprinkler|backflow|lighting|elevator"),
-    "supplies_equipment": ("Supplies & equipment",
-                           r"suppl(y|ies)|equipment|vehicle|truck|\bparts\b|furniture|uniform|tires?\b|"
-                           r"chemicals?|tools?\b|purchase of|procurement of"),
-    "it_professional": ("IT & professional services",
-                        r"software|\bit\b services|information technology|consult|engineering services|"
-                        r"\baudit|network|cyber|professional services|staffing|architect|appraisal|legal services"),
+    "grounds": ("Mowing, landscaping & tree work", ["grounds", "tree_vegetation"]),
+    "construction_remodel": ("Construction / remodel", ["construction_building", "painting_flooring", "roofing",
+                                                         "building_maintenance", "fencing", "water_utilities"]),
+    "concrete_paving": ("Concrete / paving / masonry", ["paving_concrete", "roads_bridges"]),
+    "mep": ("HVAC, plumbing & electrical", ["hvac", "plumbing", "electrical", "fire_security_systems"]),
+    "janitorial": ("Janitorial & cleaning", ["janitorial", "pest_control"]),
+    "litter_debris": ("Litter, hauling & recycling", ["litter_debris", "waste_recycling", "hazmat_environmental"]),
+    "supplies_equipment": ("Supplies & equipment", ["tools_equipment", "chemicals_materials", "furniture_office", "vehicles",
+                                                    "uniforms_textiles", "food_catering", "traffic_signs", "medical_lab",
+                                                    "rentals_travel", "vehicle_repair"]),
+    "it_professional": ("IT & professional services", ["software_it", "computers_telecom", "engineering_architecture",
+                                                       "consulting", "accounting_legal", "staffing", "training_education",
+                                                       "marketing_printing"]),
 }
-TRADE_RE = {k: re.compile(v[1], re.I) for k, v in TRADES.items()}
-SHORT = {"grounds": "grounds", "tree_vegetation": "tree", "litter_debris": "litter & hauling",
-         "janitorial": "janitorial", "construction_paving": "construction", "mep": "HVAC, plumbing & electrical",
-         "supplies_equipment": "supplies & equipment", "it_professional": "IT & professional"}
-# A title that names goods, not a service, is a purchase: show it under supplies only.
-GOODS_RE = re.compile(r"\b(parts|supplies|items|equipment|mowers?|herbicides?|chemicals?|systems?|products?|"
-                      r"vehicles?|trucks?|tractors?)\b", re.I)
-SERVICE_RE = re.compile(r"\bservices?\b|maintenance|removal|cleaning|repair|installation|abatement|contract", re.I)
-# Description matches that are known false friends for a trade.
-NOT_TRADE = {
-    "janitorial": re.compile(r"wastewater|sludge|lift station|manufactur|protective equipment", re.I),
-    "litter_debris": re.compile(r"cloud|hazardous|chemo|medical|monitoring|housing unit", re.I),
-}
+PUBLIC_TRADE = {k: t for t, (_, keys) in TRADES.items() for k in keys}
 
 
 REGIONS = {
@@ -98,23 +82,13 @@ def bid_text(b: dict) -> str:
 
 
 def bid_trades(b: dict) -> list[str]:
-    title = b.get("title") or ""
-    if GOODS_RE.search(title) and not SERVICE_RE.search(title):
-        return ["supplies_equipment"]
-    hits = [k for k, rx in TRADE_RE.items() if rx.search(title) and not (k in NOT_TRADE and NOT_TRADE[k].search(title))]
-    if hits:
-        return hits
-    # No trade named in the title: fall back to the description and NIGP codes, but only
-    # for a trade with at least two distinct keyword hits there.
-    text = bid_text(b)
-    scored = []
-    for k, rx in TRADE_RE.items():
-        if k in NOT_TRADE and NOT_TRADE[k].search(text):
-            continue
-        n = len({m.group(0).lower() for m in rx.finditer(text)})
-        if n >= 2:
-            scored.append((n, k))
-    return [k for _, k in sorted(scored, reverse=True)]
+    """Public trades for a bid, from the trades the daily tagging job stored (most likely first)."""
+    out = []
+    for k in b.get("trades") or []:
+        t = PUBLIC_TRADE.get(k)
+        if t and t not in out:
+            out.append(t)
+    return out
 
 
 def bid_location(b: dict) -> tuple[str | None, set[str]]:
