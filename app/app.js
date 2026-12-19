@@ -42,6 +42,15 @@ function expandPlaces(list) {
   const all = out.has("all") || !places.length;
   return { all, statewide: out.has("statewide") || !places.length, federal: out.has("federal"), places };
 }
+// Saved keywords live in trades as "kw:carpet_tile"; excluded places live in regions as "not:county:harris".
+// (portal_save_prefs only takes ^[a-z0-9_:-]+$ tokens, so no new columns are needed.) The Monday email reads both.
+const kwToken = (s) => "kw:" + s.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 57);
+const myKeywords = (list) => (list || []).filter((t) => t.startsWith("kw:") && t.length > 3).map((t) => t.slice(3).replace(/_/g, " "));
+const myExcludes = (list) => (list || []).filter((t) => t.startsWith("not:")).map((t) => t.slice(4)).filter((t) => TAX.places[t]);
+// Words typed in the search box -> a Postgres full-text query: every word, each as a word start ("pave" finds "pavement").
+const tsQuery = (s) => (s.toLowerCase().match(/[a-z0-9]+/g) || []).slice(0, 8).map((w) => w + ":*").join(" & ");
+const placeByName = (name) => Object.entries(TAX.places).find(([k, v]) => !k.startsWith("region:") && v.toLowerCase() === name.trim().toLowerCase())?.[0] || "";
+const placeOptions = () => Object.entries(TAX.places).filter(([k]) => !k.startsWith("region:")).map(([, v]) => `<option value="${esc(v)}">`).join("");
 const catOptions = (sel) => TAX.groups.map((g) => `<optgroup label="${esc(g.name)}">${g.keys.map((k) =>
   `<option value="${esc(k)}"${k === sel ? " selected" : ""}>${esc(TAX.cats[k])}</option>`).join("")}</optgroup>`).join("");
 const PRODUCTS = {
@@ -285,11 +294,12 @@ async function viewBids(el) {
   const myTrades = expandTrades(p.trades);
   // Turas HVAC subscribers get a switch for the nationwide HVAC feed; it starts on when HVAC is all they have.
   const hvacSub = has("niche_feed"), hvacFirst = hvacSub && !has("tx_digest");
-  const f = Object.assign({ q: "", trade: myTrades.length ? "mine" : "", region: "mine", agency: "", days: "60", fresh: false, hvac: hvacFirst },
+  const f = Object.assign({ q: "", trade: myTrades.length ? "mine" : "", region: "mine", place: "", agency: "", days: "60", fresh: false, hvac: hvacFirst },
     store.get("bidFilters", {}));
   if (!hvacSub) f.hvac = false;
   if (!["7", "14", "30", "60", "365"].includes(String(f.days))) f.days = "60";
   if (f.trade && f.trade !== "mine" && !TAX.cats[f.trade]) f.trade = "";
+  if (f.place && !TAX.places[f.place]) f.place = "";
   const showMap = !store.get("mapHidden", false) && canDrawMap();
   let place = null;                   // { s, n, labels } once a place is picked on the map
   el.innerHTML = `
@@ -308,13 +318,15 @@ async function viewBids(el) {
     </section>
     <div class="head" id="bhead"${showMap ? " hidden" : ""}><div><h1>Open bids</h1><p class="muted small">Updated every morning from the Texas ESBD, city and county portals, and SAM.gov.</p></div>
       ${store.get("mapHidden", false) && canDrawMap() ? '<button class="btn ghost small" id="map-show" type="button">Show map</button>' : ""}</div>
-    <form class="filters" id="bf">
-      <div class="search"><label for="f-q">Search titles</label><input id="f-q" type="search" placeholder="e.g. mowing, roof, generator" value="${esc(f.q)}"></div>
+    <form class="filters five" id="bf">
+      <div class="search"><label for="f-q">Search for your scope</label><input id="f-q" type="search" placeholder="e.g. carpet, striping, backflow" value="${esc(f.q)}"></div>
       <div><label for="f-trade">Trade</label><select id="f-trade"><option value="">All trades</option>
         ${myTrades.length ? `<option value="mine"${f.trade === "mine" ? " selected" : ""}>My trades</option>` : ""}${catOptions(f.trade)}</select></div>
       <div><label for="f-region">Area</label><select id="f-region">
         <option value="mine"${f.region === "mine" ? " selected" : ""}>My areas</option><option value=""${f.region === "" ? " selected" : ""}>All of Texas</option>
         <optgroup label="Regions">${opts(Object.fromEntries(Object.entries(TAX.regions).map(([k, v]) => ["region:" + k, v])), f.region)}</optgroup><option value="us"${f.region === "us" ? " selected" : ""}>Federal &amp; other states</option></select></div>
+      <div><label for="f-place">City or county</label><input id="f-place" type="search" list="f-place-list" placeholder="e.g. Bexar County" value="${esc(TAX.places[f.place] || "")}" autocomplete="off">
+        <datalist id="f-place-list">${placeOptions()}</datalist></div>
       <div><label for="f-agency">Agency</label><input id="f-agency" type="search" placeholder="e.g. TxDOT" value="${esc(f.agency)}"></div>
       <div class="quick">
         <span class="qlabel">Due within</span>
@@ -325,21 +337,26 @@ async function viewBids(el) {
       </div>
     </form>
     <div class="chiprow" id="bchips"></div>
+    <div class="kwsave" id="kwsave" hidden></div>
     <div class="count"><span id="bcount"></span><span id="bhint" class="small"></span></div>
     <div class="list" id="blist"></div><div class="more"><button class="btn ghost" id="bmore" hidden>Show more</button></div>`;
   const run = ++bidsRun;                // a slow answer that belongs to an earlier visit to this page is dropped
   let offset = 0, seq = 0, mapSeq = 0;
-  const read = () => ({ q: $("#f-q").value, trade: $("#f-trade").value, region: $("#f-region").value, agency: $("#f-agency").value,
+  const read = () => ({ q: $("#f-q").value, trade: $("#f-trade").value, region: $("#f-region").value, place: placeByName($("#f-place").value), agency: $("#f-agency").value,
     days: $("#bf").elements["f-days"].value || "60", fresh: $("#f-new").checked, hvac: !!$("#f-hvac")?.checked });
   // Every filter except the area, shared by the list and the map counts.
   function narrow(q, v) {
     const now = new Date();
     q = q.gte("due_at", now.toISOString()).lte("due_at", new Date(+now + Number(v.days) * DAY).toISOString());
-    const trades = v.hvac ? [] : v.trade === "mine" ? expandTrades(prefs().trades) : TAX.cats[v.trade] ? [v.trade] : [];
+    // A keyword search looks in every trade unless one trade is picked: a scope like "carpet" can be filed anywhere.
+    const trades = v.hvac || (v.trade === "mine" && tsQuery(v.q)) ? [] : v.trade === "mine" ? expandTrades(prefs().trades) : TAX.cats[v.trade] ? [v.trade] : [];
     if (v.hvac) q = q.eq("niche", "hvac");        // the HVAC feed is every HVAC bid, whatever trades are picked
     if (trades.length) q = q.overlaps("trades", trades);
-    if (like(v.q)) q = q.ilike("title", `%${like(v.q)}%`);
+    if (tsQuery(v.q)) q = q.textSearch("search", tsQuery(v.q), { config: "english" });
     if (like(v.agency)) q = q.ilike("agency", `%${like(v.agency)}%`);
+    // Places the subscriber never wants to see (Account > "Don't show me bids from"), except when they look one up.
+    const ex = v.hvac ? [] : myExcludes(prefs().regions).filter((t) => t !== v.place);
+    if (ex.length) q = q.not("regions", "ov", `{${ex.join(",")}}`);
     if (v.fresh) q = q.gte("first_seen_at", new Date(newSince()).toISOString());
     return q;
   }
@@ -349,9 +366,29 @@ async function viewBids(el) {
     $("#bchips").innerHTML =
       (place ? `<span class="tchip place on">${esc(place.n)} <button type="button" id="place-x" aria-label="Show all of Texas again">×</button></span>` : "")
       + (mine.length && !v.hvac ? chip("mine", "All my trades") + mine.map((k) => chip(k, TAX.cats[k], "g" + TAX.catGroup[k])).join("") + chip("", "Every trade") : "");
-    $("#f-trade").disabled = $("#f-region").disabled = v.hvac;      // the HVAC feed ignores trade and area
-    const changed = v.q || v.agency || v.fresh || place || v.days !== "60" || v.region !== "mine" || v.trade !== (myTrades.length ? "mine" : "") || v.hvac !== hvacFirst;
+    $("#f-trade").disabled = $("#f-region").disabled = $("#f-place").disabled = v.hvac;      // the HVAC feed ignores trade and area
+    drawKwSave(v);
+    const changed = v.q || v.agency || v.fresh || place || v.place || v.days !== "60" || v.region !== "mine" || v.trade !== (myTrades.length ? "mine" : "") || v.hvac !== hvacFirst;
     $("#f-reset").hidden = !changed;
+  }
+  // Offer to save what's in the search box, so the Monday email also brings bids that name it.
+  function drawKwSave(v) {
+    const box = $("#kwsave"), words = (v.q || "").trim().toLowerCase().replace(/\s+/g, " ");
+    const tok = words ? kwToken(words) : "";
+    if (!has("tx_digest") || v.hvac || tok.length < 5) { box.hidden = true; return; }
+    const saved = prefs().trades.includes(tok);
+    box.hidden = false;
+    box.innerHTML = saved
+      ? `<span class="small">Bids that mention <b>${esc(words)}</b> are in your Monday email.</span>`
+      : `<span class="small">Want bids that mention <b>${esc(words)}</b> in your Monday email too, whatever trade they're filed under?</span>
+         <button class="btn small ghost" type="button" id="kw-add">Add to my email</button>`;
+    $("#kw-add")?.addEventListener("click", async (e) => {
+      e.target.disabled = true;
+      const p = prefs();
+      const { error } = await sb.rpc("portal_save_prefs", { p_trades: [...p.trades, tok], p_regions: p.regions, p_name: p.name, p_company: p.company });
+      if (error) { e.target.disabled = false; return toast("Couldn't save that. Please try again."); }
+      await loadAccount(); toast(`Saved. Bids that mention "${words}" will be in your Monday email.`); drawKwSave(read());
+    });
   }
   async function load(reset) {
     const my = ++seq;
@@ -364,6 +401,7 @@ async function viewBids(el) {
     const pr = prefs();
     let hint = "", where = "";
     if (place) { q = q.eq("state", "TX").in("location_label", place.labels); where = ` in ${esc(place.n)}`; }
+    else if (v.place && !v.hvac) { q = q.eq("state", "TX").contains("regions", [v.place]); where = ` in ${esc(TAX.places[v.place])}`; }
     else if (v.hvac) { where = " across the US"; hint = "Every HVAC, refrigeration and boiler bid, whatever your trades and areas."; }
     else if (v.region === "us") { q = q.or("state.is.null,state.neq.TX"); where = " outside Texas"; }
     else {
@@ -382,7 +420,9 @@ async function viewBids(el) {
     if (error) { console.error(error); $("#blist").innerHTML = '<div class="empty">Couldn\'t load bids. Refresh to try again.</div>'; return; }
     if (reset) $("#blist").innerHTML = "";
     $("#bcount").innerHTML = `<b>${(count ?? 0).toLocaleString()}</b> open bid${count === 1 ? "" : "s"}${where}`;
-    $("#bhint").textContent = hint;
+    const nEx = v.hvac ? 0 : myExcludes(pr.regions).filter((t) => t !== v.place).length;
+    if (tsQuery(v.q) && v.trade === "mine" && !v.hvac) hint = `Searching every trade for "${v.q.trim()}". ${hint}`.trim();
+    $("#bhint").textContent = [hint, nEx ? `Hiding ${nEx} place${nEx === 1 ? "" : "s"} you chose not to see (change this under Account).` : ""].filter(Boolean).join(" ");
     if (!data.length && reset) $("#blist").innerHTML = '<div class="empty">No open bids match these filters. Try a wider area or a longer due date.</div>';
     $("#blist").insertAdjacentHTML("beforeend", data.map(bidRow).join(""));
     offset += data.length;
@@ -466,7 +506,7 @@ async function viewBids(el) {
   $("#bf").addEventListener("submit", (e) => { e.preventDefault(); load(true); refreshMap(); });
   $("#bmore").addEventListener("click", () => load(false));
   $("#f-reset").addEventListener("click", () => {
-    $("#f-q").value = ""; $("#f-agency").value = ""; $("#f-new").checked = false;
+    $("#f-q").value = ""; $("#f-agency").value = ""; $("#f-place").value = ""; $("#f-new").checked = false;
     if ($("#f-hvac")) $("#f-hvac").checked = hvacFirst;
     $("#f-trade").value = myTrades.length ? "mine" : ""; $("#f-region").value = "mine";
     $("#bf").elements["f-days"].value = "60";
@@ -502,7 +542,14 @@ function bidRow(b) {
       <div>${isNew ? '<span class="pill new">New</span>' : ""}${(b.trades || []).filter((t) => TAX.cats[t]).map((t) =>
         `<button type="button" class="pill g${TAX.catGroup[t]}" data-trade="${esc(t)}" title="Show only ${esc(TAX.cats[t])}">${esc(TAX.cats[t])}</button>`).join("")}</div>
     </div><div class="side"><div class="due">Due ${esc(when(b.due_at))}</div>${leftPill(b.due_at)}
-      ${url ? `<a class="btn small view" href="${esc(url)}" target="_blank" rel="noopener">View bid</a>` : ""}</div></article>`;
+      ${url ? `<a class="btn small view" href="${esc(url)}" target="_blank" rel="noopener">View bid</a>` : ""}
+      <a class="wrongtrade" href="${esc(wrongTradeMail(b))}">Wrong trade?</a></div></article>`;
+}
+// Lets a subscriber flag a bid filed under the wrong trade; it lands in the shared support inbox.
+function wrongTradeMail(b) {
+  const now = (b.trades || []).map((t) => TAX.cats[t]).filter(Boolean).join(", ") || "none";
+  const body = `Bid: ${b.title}\nBid number in Turas: ${b.id}\nFiled under: ${now}\nIt should be: \n`;
+  return `mailto:turassupport@turasadventure.com?subject=${encodeURIComponent("Wrong trade on a bid")}&body=${encodeURIComponent(body)}`;
 }
 
 // ---------- Surplus ----------
@@ -692,6 +739,14 @@ async function viewAccount(el) {
       <div class="checks" style="grid-template-columns:1fr;margin-top:12px">
         <label><input type="checkbox" id="p-statewide"${loc.statewide ? " checked" : ""}> Also show statewide bids with no fixed location (most state agency bids)</label>
         <label><input type="checkbox" id="p-federal"${loc.federal ? " checked" : ""}> Include federal (SAM.gov) notices in Texas</label></div>
+      <label for="p-skip">Don't show me bids from</label>
+      <p class="small muted" style="margin:0 0 6px">For places you won't work, even if they're in an area you picked. They're left out of the Monday email and the bid list.</p>
+      <input id="p-skip" list="skip-list" placeholder="Start typing, e.g. Harris County or El Paso" autocomplete="off">
+      <datalist id="skip-list">${placeOptions()}</datalist>
+      <div id="skipchips"></div>
+      <label for="p-kw">Keywords</label>
+      <p class="small muted" style="margin:0 0 6px">Bids that mention any of these come in your Monday email too, whatever trade they're filed under. Separate them with commas.</p>
+      <input id="p-kw" type="text" placeholder="e.g. carpet, striping, backflow" value="${esc(myKeywords(p.trades).join(", "))}">
       <button class="btn navy" type="submit">Save preferences</button>
     </form>
     <div class="section"><h2>Billing</h2>
@@ -742,6 +797,15 @@ async function viewAccount(el) {
     if (hit) { chips.add(hit[0]); e.target.value = ""; drawChips(); }
   });
   $("#chips")?.addEventListener("click", (e) => { const t = e.target.dataset?.rm; if (t) { chips.delete(t); drawChips(); } });
+  const skips = new Set(myExcludes(p.regions));
+  const drawSkips = () => { if ($("#skipchips")) $("#skipchips").innerHTML = [...skips].map((t) =>
+    `<span class="pill chip">${esc(TAX.places[t])} <button type="button" data-rm="${esc(t)}" aria-label="Show ${esc(TAX.places[t])} again">×</button></span>`).join(""); };
+  drawSkips();
+  $("#p-skip")?.addEventListener("change", (e) => {
+    const hit = placeByName(e.target.value);
+    if (hit) { skips.add(hit); e.target.value = ""; drawSkips(); }
+  });
+  $("#skipchips")?.addEventListener("click", (e) => { const t = e.target.dataset?.rm; if (t) { skips.delete(t); drawSkips(); } });
   pf?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const vals = (n) => [...pf.querySelectorAll(`input[name=${n}]:checked`)].map((i) => i.value);
@@ -752,7 +816,8 @@ async function viewAccount(el) {
     };
     const btn = pf.querySelector("button[type=submit]"); btn.disabled = true;
     const { error } = await sb.rpc("portal_save_prefs", {
-      p_trades: vals("trades"), p_regions: placeTokens(), p_name: $("#p-name").value, p_company: $("#p-company").value,
+      p_trades: [...vals("trades"), ...new Set($("#p-kw").value.split(",").map((w) => w.trim()).filter(Boolean).map(kwToken).filter((t) => t.length > 4))].slice(0, 60),
+      p_regions: [...placeTokens(), ...[...skips].map((t) => "not:" + t)].slice(0, 60), p_name: $("#p-name").value, p_company: $("#p-company").value,
     });
     btn.disabled = false;
     if (error) return toast("Couldn't save. Please try again.");

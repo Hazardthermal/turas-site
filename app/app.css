@@ -87,9 +87,12 @@ input:focus, select:focus { outline:0; border-color:var(--navy); box-shadow:0 0 
 .filters { background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px; box-shadow:var(--shadow-1); display:grid;
   grid-template-columns:2fr 1.3fr 1.3fr 1.3fr; gap:10px; align-items:end; }
 .filters.three { grid-template-columns:1.6fr 1.3fr 1.3fr; }
+.filters.five { grid-template-columns:2fr 1.2fr 1.2fr 1.2fr 1.2fr; }
+.kwsave { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:10px 0 0; padding:10px 14px; background:#fff8e6; border:1px solid #f2d58a; border-radius:12px; }
 .filters label { margin:0 0 4px; font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.4px; }
 .filters .wide { grid-column:span 2; }
 @media (max-width:860px) { .filters, .filters.three { grid-template-columns:1fr 1fr; } .filters .search, .filters > div:nth-child(4):not(.quick) { grid-column:1 / -1; } }
+@media (max-width:860px) { .filters.five { grid-template-columns:1fr 1fr; } .filters.five > div:nth-child(4):not(.quick) { grid-column:auto; } }
 /* second row of the filter box: buttons and switches */
 .quick { grid-column:1 / -1; display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin-top:4px; padding-top:12px; border-top:1px solid var(--line); }
 .qlabel { font-size:12px; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:.4px; }
@@ -154,6 +157,7 @@ input:focus, select:focus { outline:0; border-color:var(--navy); box-shadow:0 0 
 .meta span + span::before { content:" · "; }
 .side { text-align:right; white-space:nowrap; }
 .due { font-weight:700; font-size:14px; }
+.wrongtrade { display:block; margin-top:6px; font-size:12px; color:var(--muted, #5b6b7c); }
 .pill { display:inline-block; font-size:12px; padding:2px 8px; border-radius:999px; background:#EEF2F7; color:#36475b; margin:4px 4px 0 0; }
 .pill[class*=" g"] { background:var(--b); color:var(--c); font-weight:600; }
 button.pill { border:0; font-family:inherit; line-height:inherit; cursor:pointer; }

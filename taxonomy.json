@@ -4,31 +4,32 @@
  "categories": [
   {
    "key": "grounds",
-   "label": "Mowing, grounds & landscaping",
+   "label": "Mowing, landscaping, tree & vegetation",
    "group": "Facilities & grounds",
-   "keywords": "mowing|landscap|grounds?\\s*(maint|keeping|services)|lawn|turf\\b|irrigation|right[- ]of[- ]way\\s+maint|athletic field|\\bsod\\b",
+   "keywords": "mowing|landscap|grounds?\\s*(maint|keeping|services)|lawn|turf\\b|irrigation|right[- ]of[- ]way\\s+maint|athletic field|\\bsod\\b|\\btrees?\\b|arborist|trimming|\\bbrush\\b|vegetation|herbicide (appl|spray)|stump|land clearing|mulch",
    "nigp": [
     "98836",
-    "98852"
-   ]
-  },
-  {
-   "key": "tree_vegetation",
-   "label": "Tree trimming & vegetation control",
-   "group": "Facilities & grounds",
-   "keywords": "\\btrees?\\b|arborist|trimming|\\bbrush\\b|vegetation|herbicide (appl|spray)|stump|land clearing|mulch",
-   "nigp": [
+    "98852",
     "98888",
     "98889"
+   ],
+   "naics": [
+    "561730",
+    "115112"
    ]
   },
   {
    "key": "janitorial",
    "label": "Janitorial & custodial",
    "group": "Facilities & grounds",
-   "keywords": "janitor|custodial|cleaning serv|pressure wash|power wash|window wash|window clean|carpet clean|floor care|hood (and duct )?clean|duct clean|sanitiz|disinfect(ion)? serv|porta(ble)? (toilet|restroom)",
+   "keywords": "janitor|custodial|cleaning serv|pressure wash|power wash|window wash|window clean|floor care|floor (strip|wax|clean)|(carpet|tile|upholstery|floor)s?\\b[\\w\\s&,/-]{0,25}?\\bclean|hood (and duct )?clean|duct clean|sanitiz|disinfect(ion)? serv|porta(ble)? (toilet|restroom)",
    "nigp": [
     "91039"
+   ],
+   "naics": [
+    "561720",
+    "561740",
+    "561790"
    ]
   },
   {
@@ -38,13 +39,16 @@
    "keywords": "pest control|exterminat|termite|rodent|mosquito|bed bug|integrated pest",
    "nigp": [
     "91059"
+   ],
+   "naics": [
+    "561710"
    ]
   },
   {
    "key": "hvac",
    "label": "HVAC & refrigeration",
    "group": "Facilities & grounds",
-   "keywords": "\\bhvac|heating|air condition|chiller|boiler|cooling tower|refrigerat|ventilat|mechanical (serv|maint|system)",
+   "keywords": "\\bhvac|heating|air condition|chiller|boiler|cooling tower|refrigerat|ventilat|mechanical (serv|maint|system)|building automation",
    "nigp": [
     "031",
     "740",
@@ -54,6 +58,9 @@
     "91136",
     "99247",
     "91017"
+   ],
+   "naics": [
+    "238220"
    ]
   },
   {
@@ -65,13 +72,14 @@
     "670",
     "91060",
     "93464"
-   ]
+   ],
+   "naics": []
   },
   {
    "key": "electrical",
    "label": "Electrical & lighting",
    "group": "Facilities & grounds",
-   "keywords": "electrical|electrician|lighting|generator|\\bups\\b|switchgear|substation|wiring|transformer",
+   "keywords": "electrical|electrician|lighting|generator|\\bups\\b|switchgear|substation|wiring|transformer|duct bank",
    "nigp": [
     "280",
     "285",
@@ -79,6 +87,9 @@
     "91438",
     "93625",
     "91232"
+   ],
+   "naics": [
+    "238210"
    ]
   },
   {
@@ -89,18 +100,28 @@
    "nigp": [
     "91066",
     "91473"
+   ],
+   "naics": [
+    "238160"
    ]
   },
   {
    "key": "painting_flooring",
-   "label": "Painting, flooring & interiors",
+   "label": "Painting, flooring, carpet & interiors",
    "group": "Facilities & grounds",
-   "keywords": "painting|flooring|carpet (install|repl)|tile|drywall|ceiling|millwork|cabinet|interior (finish|renov)",
+   "keywords": "painting|flooring|carpet|\\btile|drywall|ceiling|millwork|cabinet|interior (finish|renov)",
    "nigp": [
     "360",
     "91054",
     "91025",
     "91009"
+   ],
+   "naics": [
+    "238310",
+    "238320",
+    "238330",
+    "238340",
+    "238350"
    ]
   },
   {
@@ -114,13 +135,16 @@
     "93633",
     "99042",
     "83834"
+   ],
+   "naics": [
+    "561621"
    ]
   },
   {
    "key": "building_maintenance",
    "label": "General building maintenance & repair",
    "group": "Facilities & grounds",
-   "keywords": "building maint|facility maint|facilities maint|handyman|elevator|escalator|door repair|overhead door|locksmith|glass|glazing|building repair",
+   "keywords": "building maint|facility maint|facilities maint|handyman|elevator|escalator|door repair|overhead door|locksmith|glass|glazing|building repair|roll-?up door",
    "nigp": [
     "910",
     "295",
@@ -128,19 +152,24 @@
     "91055",
     "91078",
     "96894"
-   ]
+   ],
+   "naics": []
   },
   {
    "key": "construction_building",
-   "label": "Building construction & renovation",
+   "label": "Construction / remodel",
    "group": "Construction",
-   "keywords": "construction|renovat|remodel|addition|build[- ]out|new building|tenant finish|design[- ]build|\\bcmar\\b|job order contract|\\bjoc\\b",
+   "keywords": "construction|renovat|remodel|addition|build[- ]out|new building|tenant finish|design[- ]build|\\bcmar\\b|job order contract|\\bjoc\\b|facility improvements|park (improvements|phase)|civil work|home (rehab|repair)",
    "nigp": [
     "909",
     "911",
     "912",
     "914",
     "91065"
+   ],
+   "naics": [
+    "236",
+    "238390"
    ]
   },
   {
@@ -152,26 +181,39 @@
     "913",
     "91350",
     "91384"
+   ],
+   "naics": [
+    "237310",
+    "237990"
    ]
   },
   {
    "key": "paving_concrete",
-   "label": "Paving, concrete & striping",
+   "label": "Concrete / paving / masonry",
    "group": "Construction",
-   "keywords": "paving|pavement|asphalt|concrete|sidewalk|curb|striping|seal ?coat|crack seal|parking lot",
+   "keywords": "paving|pavement|asphalt|concrete|sidewalk|curb|striping|seal ?coat|crack seal|parking lot|masonry|\\bbrick|\\bcmu\\b|retaining wall|stone (wall|work)|stucco|flatwork|driveway|crack fill|milling (and|&) overlay|(asphalt|street|road|pavement) overlay|overlay (project|program)",
    "nigp": [
     "91276",
     "91396",
     "98832"
+   ],
+   "naics": [
+    "238110",
+    "238140"
    ]
   },
   {
    "key": "water_utilities",
    "label": "Water, sewer & utility lines",
    "group": "Construction",
-   "keywords": "water(line| line| main)|wastewater|sewer|pipeline|utility (line|relocat|construct)|storm ?water|directional bor|water treatment|well drilling|manhole",
+   "keywords": "water(line| line| main)|wastewater|sewer|pipeline|utility (line|relocat|construct)|storm ?water|directional bor|water treatment|well drilling|manhole|strmwater|detention (basin|pond)|storage tank|water towers?",
    "nigp": [
     "91356"
+   ],
+   "naics": [
+    "237110",
+    "237120",
+    "237130"
    ]
   },
   {
@@ -181,6 +223,9 @@
    "keywords": "fenc|\\bgates?\\b|guard ?rail|handrail",
    "nigp": [
     "98815"
+   ],
+   "naics": [
+    "238990"
    ]
   },
   {
@@ -191,6 +236,11 @@
    "nigp": [
     "91027",
     "92677"
+   ],
+   "naics": [
+    "562111",
+    "562119",
+    "562920"
    ]
   },
   {
@@ -200,7 +250,8 @@
    "keywords": "litter|debris|clean-?up|street sweep|sweeping|illegal dump|haul-?off|abatement",
    "nigp": [
     "98856"
-   ]
+   ],
+   "naics": []
   },
   {
    "key": "hazmat_environmental",
@@ -210,6 +261,10 @@
    "nigp": [
     "926",
     "91047"
+   ],
+   "naics": [
+    "562211",
+    "562910"
    ]
   },
   {
@@ -222,7 +277,8 @@
     "071",
     "072",
     "060"
-   ]
+   ],
+   "naics": []
   },
   {
    "key": "vehicle_repair",
@@ -233,16 +289,18 @@
     "928",
     "931",
     "936"
-   ]
+   ],
+   "naics": []
   },
   {
    "key": "traffic_signs",
    "label": "Traffic control, signals & signs",
    "group": "Fleet & transportation",
-   "keywords": "traffic (control|signal|sign|management)|\\bsignage|\\bsigns?\\b|barricade|pavement marking|flagging|parking (meter|enforcement|management)",
+   "keywords": "traffic (control|signal|sign|management)|\\bsignage|\\bsigns?\\b|barricade|pavement marking|flagging|beacon|wrong-way|parking (meter|enforcement|management)",
    "nigp": [
     "550"
-   ]
+   ],
+   "naics": []
   },
   {
    "key": "engineering_architecture",
@@ -253,7 +311,8 @@
     "925",
     "906",
     "905"
-   ]
+   ],
+   "naics": []
   },
   {
    "key": "consulting",
@@ -263,7 +322,8 @@
    "nigp": [
     "918",
     "958"
-   ]
+   ],
+   "naics": []
   },
   {
    "key": "accounting_legal",
@@ -273,7 +333,8 @@
    "nigp": [
     "946",
     "953"
-   ]
+   ],
+   "naics": []
   },
   {
    "key": "staffing",
@@ -282,7 +343,8 @@
    "keywords": "staffing|temporary (personnel|staff|labor)|temp(orary)? services|personnel services|recruit",
    "nigp": [
     "96269"
-   ]
+   ],
+   "naics": []
   },
   {
    "key": "training_education",
@@ -293,7 +355,8 @@
     "924",
     "785",
     "715"
-   ]
+   ],
+   "naics": []
   },
   {
    "key": "marketing_printing",
@@ -303,7 +366,8 @@
    "nigp": [
     "915",
     "966"
-   ]
+   ],
+   "naics": []
   },
   {
    "key": "software_it",
@@ -313,7 +377,8 @@
    "nigp": [
     "208",
     "920"
-   ]
+   ],
+   "naics": []
   },
   {
    "key": "computers_telecom",
@@ -330,7 +395,8 @@
     "725",
     "880",
     "939"
-   ]
+   ],
+   "naics": []
   },
   {
    "key": "medical_lab",
@@ -347,7 +413,8 @@
     "465",
     "466",
     "710"
-   ]
+   ],
+   "naics": []
   },
   {
    "key": "human_services",
@@ -356,7 +423,8 @@
    "keywords": "counsel|case management|social serv|substance|rehabilitat|housing (assist|serv)|homeless|child care|youth|senior|meals on wheels|workforce",
    "nigp": [
     "952"
-   ]
+   ],
+   "naics": []
   },
   {
    "key": "security_guard",
@@ -367,6 +435,9 @@
     "99046",
     "99052",
     "99067"
+   ],
+   "naics": [
+    "561612"
    ]
   },
   {
@@ -382,7 +453,8 @@
     "393",
     "395",
     "165"
-   ]
+   ],
+   "naics": []
   },
   {
    "key": "furniture_office",
@@ -395,7 +467,8 @@
     "615",
     "620",
     "645"
-   ]
+   ],
+   "naics": []
   },
   {
    "key": "tools_equipment",
@@ -410,7 +483,8 @@
     "560",
     "650",
     "765"
-   ]
+   ],
+   "naics": []
   },
   {
    "key": "chemicals_materials",
@@ -425,34 +499,40 @@
     "540",
     "740",
     "745"
-   ]
+   ],
+   "naics": []
   },
   {
    "key": "uniforms_textiles",
    "label": "Uniforms, apparel & textiles",
    "group": "Supplies & goods",
-   "keywords": "uniform|apparel|clothing|boots|footwear|linen|laundry|textile|protective (clothing|equipment)|\\bppe\\b",
+   "keywords": "uniform|apparel|clothing|boots|footwear|linen|laundry|textile|protective (clothing|equipment)|\\bppe\\b|gloves|pants?\\b|holsters?",
    "nigp": [
     "200",
     "800",
     "850",
     "860"
-   ]
+   ],
+   "naics": []
   },
   {
    "key": "rentals_travel",
    "label": "Rentals, real estate, events & travel",
    "group": "Supplies & goods",
-   "keywords": "rental|lease of|leasing|office space|real estate|event|venue|hotel|lodging|travel|charter",
+   "keywords": "rental|lease of|leasing|office space|real estate|event|venue|hotel|lodging|travel|charter|moving services",
    "nigp": [
     "971",
     "975",
     "993",
     "977"
-   ]
+   ],
+   "naics": []
   }
  ],
  "category_aliases": {
+  "tree_vegetation": [
+   "grounds"
+  ],
   "construction_paving": [
    "construction_building",
    "roads_bridges",

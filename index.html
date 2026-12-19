@@ -115,9 +115,11 @@
     <div>
       <h2>Search all of it on the website</h2>
       <p class="lead">Every service comes with a login. You don't have to wait for Monday: sign in any time and search everything yourself.</p>
+      <form class="bidsearch" data-bidsearch role="search"><label for="hs-q">Try it: search open Texas bids for your scope</label>
+        <input id="hs-q" type="search" placeholder="e.g. carpet, striping, backflow" autocomplete="off"><div class="bidsearch-out" aria-live="polite"></div></form>
       <ul class="ticks">
         <li>Every open Texas bid on a live map. Click a city or county to see its bids.</li>
-        <li>Narrow by trade, area, agency and deadline, or show only what's new.</li>
+        <li>Search for your scope by keyword, then narrow by trade, area, city or county, agency and deadline. Hide places you won't work.</li>
         <li>Surplus auctions closing soon, with the current bid on each.</li>
         <li>Contracts coming up for rebid, who holds them and what they're worth.</li>
         <li>Turas HVAC bids nationwide, with one switch.</li>
@@ -276,7 +278,7 @@
         <a href="mailto:digest@turasadventure.com">digest@turasadventure.com</a>
       </div>
     </div>
-    <p class="foot-trades">Texas bids by trade: <a href="/texas/mowing-landscaping/">Mowing</a> · <a href="/texas/tree-trimming/">Tree trimming</a> · <a href="/texas/litter-hauling/">Litter and hauling</a> · <a href="/texas/janitorial/">Janitorial</a> · <a href="/texas/construction/">Construction</a> · <a href="/texas/hvac-plumbing-electrical/">HVAC, plumbing, electrical</a> · <a href="/texas/supplies-equipment/">Supplies</a> · <a href="/texas/it-professional-services/">IT and professional services</a></p>
+    <p class="foot-trades">Texas bids by trade: <a href="/texas/mowing-landscaping/">Mowing, landscaping and trees</a> · <a href="/texas/construction/">Construction and remodel</a> · <a href="/texas/concrete-paving-masonry/">Concrete, paving and masonry</a> · <a href="/texas/hvac-plumbing-electrical/">HVAC, plumbing, electrical</a> · <a href="/texas/janitorial/">Janitorial</a> · <a href="/texas/litter-hauling/">Litter and hauling</a> · <a href="/texas/supplies-equipment/">Supplies</a> · <a href="/texas/it-professional-services/">IT and professional services</a></p>
     <p class="foot-ask">Please provide feedback and new ideas at <a href="mailto:turassupport@turasadventure.com">turassupport@turasadventure.com</a></p>
     <div class="foot-legal">
       <div>Turas Adventure · Texas</div>
@@ -473,5 +475,6 @@ document.querySelectorAll("[data-pick]").forEach((a) => a.addEventListener("clic
   if (document.readyState === "complete") go(); else addEventListener("load", go);
 })();
 </script>
+<script src="/assets/bidsearch.js" defer></script>
 </body>
 </html>

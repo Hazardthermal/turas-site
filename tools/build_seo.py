@@ -48,17 +48,20 @@ CT = ZoneInfo("America/Chicago")
 MIN_PLACE = 2          # bids needed before a place, agency or combo gets its own page
 CLOSED_KEEP_DAYS = 45
 
-TRADE_SLUG = {"grounds": "mowing-landscaping", "tree_vegetation": "tree-trimming", "litter_debris": "litter-hauling",
-              "janitorial": "janitorial", "construction_paving": "construction", "mep": "hvac-plumbing-electrical",
-              "supplies_equipment": "supplies-equipment", "it_professional": "it-professional-services"}
-TRADE_NOUN = {"grounds": "mowing and landscaping", "tree_vegetation": "tree trimming and vegetation",
-              "litter_debris": "litter, debris and hauling", "janitorial": "janitorial and cleaning",
-              "construction_paving": "construction and paving", "mep": "HVAC, plumbing and electrical",
+TRADE_SLUG = {"grounds": "mowing-landscaping", "construction_remodel": "construction",
+              "concrete_paving": "concrete-paving-masonry", "mep": "hvac-plumbing-electrical", "janitorial": "janitorial",
+              "litter_debris": "litter-hauling", "supplies_equipment": "supplies-equipment",
+              "it_professional": "it-professional-services"}
+TRADE_NOUN = {"grounds": "mowing, landscaping and tree", "construction_remodel": "construction and remodel",
+              "concrete_paving": "concrete, paving and masonry", "mep": "HVAC, plumbing and electrical",
+              "janitorial": "janitorial and cleaning", "litter_debris": "litter, hauling and recycling",
               "supplies_equipment": "supplies and equipment", "it_professional": "IT and professional services"}
+# Old public trade pages that were merged away (2026-12-19). Their addresses forward to the new page.
+OLD_TRADE_SLUG = {"tree-trimming": "mowing-landscaping"}
 REGION_SLUG = {"dfw": "dallas-fort-worth", "houston": "houston", "central": "austin-central-texas",
                "san_antonio": "san-antonio", "south": "south-texas-rgv", "east": "east-texas",
                "west": "west-texas-panhandle"}
-RESERVED = set(TRADE_SLUG.values()) | {"region", "agency", "bid"}
+RESERVED = set(TRADE_SLUG.values()) | set(OLD_TRADE_SLUG) | {"region", "agency", "bid"}
 
 
 # ---- data ----------------------------------------------------------------------------------
@@ -112,7 +115,7 @@ def page_regions(tokens: list[str]) -> set[str]:
 
 
 def enrich(b: dict) -> dict:
-    trades = [t for t in (b.get("trades") or []) if t in m.TRADES] or m.bid_trades(b)
+    trades = m.bid_trades(b)
     label, regions = m.bid_location(b)
     if b.get("location_label"):
         label = b["location_label"]
@@ -146,9 +149,13 @@ HEAD = """<meta name="theme-color" content="#0b2239"><link rel="icon" href="/ass
 <link rel="preload" href="/assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css">"""
 TOP = f"""<header class="nav"><div class="wrap nav-in">{LOGO}<nav class="nav-links" aria-label="Main">{NAV_LINKS}</nav><a class="btn btn-sm" href="/#join">First month free</a>
 <details class="nav-menu"><summary aria-label="Menu"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></summary><div>{NAV_LINKS}</div></details></div></header>"""
+SEARCH_BOX = """<form class="bidsearch" data-bidsearch role="search"><label for="bs-q">Search open bids for your scope</label>
+<input id="bs-q" type="search" placeholder="e.g. carpet, striping, backflow" autocomplete="off"><div class="bidsearch-out" aria-live="polite"></div></form>
+<script src="/assets/bidsearch.js" defer></script>"""
 FOOT_TRADES = " · ".join(f'<a href="/texas/{s}/">{n}</a>' for s, n in [
-    ("mowing-landscaping", "Mowing"), ("tree-trimming", "Tree trimming"), ("litter-hauling", "Litter and hauling"),
-    ("janitorial", "Janitorial"), ("construction", "Construction"), ("hvac-plumbing-electrical", "HVAC, plumbing, electrical"),
+    ("mowing-landscaping", "Mowing, landscaping and trees"), ("construction", "Construction and remodel"),
+    ("concrete-paving-masonry", "Concrete, paving and masonry"), ("hvac-plumbing-electrical", "HVAC, plumbing, electrical"),
+    ("janitorial", "Janitorial"), ("litter-hauling", "Litter and hauling"),
     ("supplies-equipment", "Supplies"), ("it-professional-services", "IT and professional services")])
 FOOT = f"""<footer class="foot"><div class="wrap"><div class="foot-top">{LOGO}<div class="foot-links"><a href="/">Home</a><a href="/texas/">All Texas bids</a><a href="/bid-help/">Bid help</a><a href="/app/">Subscriber login</a><a href="mailto:digest@turasadventure.com">digest@turasadventure.com</a></div></div>
 <p class="foot-trades">Texas bids by trade: {FOOT_TRADES}</p>
@@ -305,6 +312,10 @@ def build(bids: list[dict], out: pathlib.Path, now: datetime) -> dict:
     root = out / "texas"
     manifest_path = root / "_bids.json"
     old_manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
+    # Pages of merged-away trades (e.g. /texas/austin/tree-trimming/) get a forwarding page, so old links keep working.
+    old_paths = {f"/texas/{o}/" for o in OLD_TRADE_SLUG}
+    if root.exists():
+        old_paths |= {"/" + str(d.relative_to(out)) + "/" for o in OLD_TRADE_SLUG for d in root.rglob(o) if d.is_dir()}
     if root.exists():
         shutil.rmtree(root)
     root.mkdir(parents=True)
@@ -353,10 +364,15 @@ def build(bids: list[dict], out: pathlib.Path, now: datetime) -> dict:
     (root / "_hero.json").write_text(json.dumps({"updated": now.astimezone(CT).strftime("%Y-%m-%d"), "total": len(bids), "places": hero},
                                                 separators=(",", ":")))
 
+    # public keyword search (assets/bidsearch.js): titles, agencies and due dates only, like the bid pages
+    (root / "_search.json").write_text(json.dumps(
+        {"n": len(bids), "b": [[b["id"], b["_title"], b["_agency"], b["_due"].strftime("%Y-%m-%d")] for b in bids]},
+        separators=(",", ":"), ensure_ascii=False))
+
     # hub
     body = f"""<h1>Open Texas government bids</h1>
-<p class="lead">{len(bids)} open bids from Texas state agencies, cities and counties, updated {today}. Pick your trade or your area, or browse everything closing soonest.</p>
-<div class="layout"><main>
+<p class="lead">{len(bids)} open bids from Texas state agencies, cities and counties, updated {today}. Search for your scope, pick your trade or your area, or browse everything closing soonest.</p>
+<div class="layout"><main>{SEARCH_BOX}
 <h2>By trade</h2>{link_list([(m.TRADES[t][0], f"/texas/{TRADE_SLUG[t]}/", len(by_trade[t])) for t in m.TRADES])}
 <h2>By area</h2>{link_list([(m.REGIONS[r][0], f"/texas/region/{REGION_SLUG[r]}/", len(by_region[r])) for r in m.REGIONS])}
 <h2>By city and county</h2>{link_list(sorted(((place_names[s], f"/texas/{s}/", len(v)) for s, v in places.items()), key=lambda x: -x[2]))}
@@ -496,6 +512,8 @@ def build(bids: list[dict], out: pathlib.Path, now: datetime) -> dict:
         if now - datetime.fromisoformat(closed) > timedelta(days=CLOSED_KEEP_DAYS):
             continue
         trade = info.get("trade")
+        if trade not in TRADE_SLUG:      # pages written before the trades were reshaped (2026-12-19)
+            trade = {"tree_vegetation": "grounds", "construction_paving": "construction_remodel"}.get(trade)
         more = (f'<a href="/texas/{TRADE_SLUG[trade]}/">open {E(TRADE_NOUN[trade])} bids</a>' if trade in TRADE_SLUG
                 else '<a href="/texas/">all open Texas bids</a>')
         p = f"/texas/bid/{bid_id}/"
@@ -505,6 +523,18 @@ def build(bids: list[dict], out: pathlib.Path, now: datetime) -> dict:
                       [("Home", "/"), ("Texas bids", "/texas/"), ("Closed bid", p)], body, noindex=True))
         manifest[bid_id] = {**info, "closed": closed}
     manifest_path.write_text(json.dumps(manifest, indent=0, sort_keys=True))
+
+    written = {pth for pth, _, _ in pages}
+    for old in sorted(old_paths):
+        parent, _, slug = old.rstrip("/").rpartition("/")
+        new = f"{parent}/{OLD_TRADE_SLUG[slug]}/"
+        to = new if new in written else (parent + "/" if parent + "/" in written else "/texas/")
+        f = out / old.lstrip("/") / "index.html"
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Moved | Turas</title>
+<meta name="robots" content="noindex,follow"><link rel="canonical" href="{BASE}{to}"><meta http-equiv="refresh" content="0; url={to}">
+</head><body><p>This page has moved to <a href="{to}">{BASE}{to}</a>.</p></body></html>
+''')
 
     # sitemap and robots
     # The home page changes every day (open-bid count); the hand-written pages carry their own date.
