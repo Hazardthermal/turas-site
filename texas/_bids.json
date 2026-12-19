@@ -27,19 +27,19 @@
 "agency": "Williamson County",
 "closed": null,
 "title": "26IFB92 O'Connor Pedestrian Hybrid Beacon",
-"trade": null
+"trade": "supplies_equipment"
 },
 "104": {
 "agency": "Williamson County",
 "closed": null,
 "title": "26IFB94 Metal Beam Guard Fence",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "105": {
 "agency": "Williamson County",
 "closed": null,
 "title": "26RFP93 CMAR - Road & Bridge Training Building",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "106": {
 "agency": "City of San Antonio - BES",
@@ -51,13 +51,13 @@
 "agency": "City of San Antonio - Capital Delivery Department",
 "closed": null,
 "title": "23-03933 Frio City Road Outfall Phase 1 (Pendleton Ave. from S. Brazos to San Pedro Creek) 2022 Bond",
-"trade": null
+"trade": "litter_debris"
 },
 "108": {
 "agency": "City of San Antonio - Neighborhood and Housing Services",
 "closed": null,
 "title": "RFQ 2027-010; 6100020014 Expanding the Courtesy Contractor List for Home Rehab Services",
-"trade": null
+"trade": "construction_remodel"
 },
 "109": {
 "agency": "City of San Antonio - Finance",
@@ -69,19 +69,19 @@
 "agency": "City of Dallas",
 "closed": null,
 "title": "Purchase of DRIVES: HARD/FIXED DISK - *223018",
-"trade": "supplies_equipment"
+"trade": null
 },
 "110": {
 "agency": "City of San Antonio - Convention Sports and Entertainment Facilities",
 "closed": null,
 "title": "6100019896 Event Attendant Services & Supplemental Event Security for Alamodome",
-"trade": null
+"trade": "supplies_equipment"
 },
 "112": {
 "agency": "City of San Antonio - PWD",
 "closed": null,
 "title": "23-04203-10 2027 Task Order Contract for Street Rehabilitation Package 10 Flatwork",
-"trade": null
+"trade": "concrete_paving"
 },
 "113": {
 "agency": "City of San Antonio - ITSD",
@@ -141,7 +141,7 @@
 "agency": "City of San Antonio - Capital Delivery Department",
 "closed": null,
 "title": "23-03866 Braun Road Sidewalks (Finesilver to Alisa Brooke) Phase 2 and 3",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "127": {
 "agency": "City of San Antonio - Capital Delivery Department",
@@ -159,19 +159,19 @@
 "agency": "City of Austin",
 "closed": null,
 "title": "IFB 6200 RBB1016 - Traffic Signal Cables",
-"trade": null
+"trade": "supplies_equipment"
 },
 "13": {
 "agency": "City of Dallas",
 "closed": null,
 "title": "Purchase of DRIVES, HARD/FIXED DISK - *223313",
-"trade": "supplies_equipment"
+"trade": null
 },
 "130": {
 "agency": "City of Austin",
 "closed": null,
 "title": "RFP 5300 KSE3001 - Austin Development Services Department Closed LLM Solution",
-"trade": null
+"trade": "it_professional"
 },
 "131": {
 "agency": "City of Austin",
@@ -201,13 +201,13 @@
 "agency": "City of Austin",
 "closed": null,
 "title": "IFB 6100 CLMC1173 - Boggy Creek  MLK TOD Strmwater Conveyance Improvements Ph-3",
-"trade": null
+"trade": "construction_remodel"
 },
 "136": {
 "agency": "City of Austin",
 "closed": null,
 "title": "IFB 6100 CLMC1181 - Johnson Creek and Sharon Lane Water and Wastewater Pipeline",
-"trade": null
+"trade": "construction_remodel"
 },
 "137": {
 "agency": "City of Austin",
@@ -219,7 +219,7 @@
 "agency": "City of Austin",
 "closed": null,
 "title": "IFB 8600 MAS1015 - Golf green topdressing silica sand",
-"trade": null
+"trade": "supplies_equipment"
 },
 "139": {
 "agency": "City of Austin",
@@ -243,19 +243,19 @@
 "agency": "City of Austin",
 "closed": null,
 "title": "RFP 8600 MZJ3010 - Austin Tennis Center Management Services",
-"trade": null
+"trade": "it_professional"
 },
 "142": {
 "agency": "City of Austin",
 "closed": null,
 "title": "RFP 8700 ALD3050 - Total Management of Dispatch, Towing, and Impound Svcs.",
-"trade": null
+"trade": "supplies_equipment"
 },
 "143": {
 "agency": "City of Austin",
 "closed": null,
 "title": "IFB 6200 DCG1046 - Asphalt Cleaner and Concrete Remover Materials",
-"trade": "construction_paving"
+"trade": "supplies_equipment"
 },
 "144": {
 "agency": "City of Austin",
@@ -273,7 +273,7 @@
 "agency": "City of Austin",
 "closed": null,
 "title": "IFB 6100 CLMC1159 - West 17th Street Water & Wastewater Pipeline Renewal",
-"trade": null
+"trade": "construction_remodel"
 },
 "147": {
 "agency": "City of Austin",
@@ -285,7 +285,7 @@
 "agency": "City of Austin",
 "closed": null,
 "title": "IFB 6100 CLMC1105 - Distribution Getaway Duct Bank Bore at East Village subst",
-"trade": null
+"trade": "mep"
 },
 "149": {
 "agency": "Texas Juvenile Justice Dept.",
@@ -303,7 +303,7 @@
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "New Fuel Station Kingsville Maintenance Facility, Corpus Christi District",
-"trade": null
+"trade": "construction_remodel"
 },
 "151": {
 "agency": "Comptroller Of Public Accounts",
@@ -321,7 +321,7 @@
 "agency": "Schertz-Cibolo-Universal City ISD",
 "closed": null,
 "title": "Real Estate Broker",
-"trade": null
+"trade": "supplies_equipment"
 },
 "154": {
 "agency": "KIPP Texas, Inc.",
@@ -333,25 +333,25 @@
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Digital Aerial Imagery and LiDAR Services",
-"trade": null
+"trade": "it_professional"
 },
 "156": {
 "agency": "Austin Community College",
 "closed": null,
 "title": "Rio Grande Parking Garage Repairs #910-27-289-00-S-JD-CSP",
-"trade": null
+"trade": "construction_remodel"
 },
 "157": {
 "agency": "Texas Space Commission",
 "closed": null,
 "title": "Longitudinal Workforce Pipeline Studies and Predictive Analytics for the Texas Space Stem Alliance (tssa)",
-"trade": null
+"trade": "it_professional"
 },
 "158": {
 "agency": "Texas A&M University System",
 "closed": null,
 "title": "SSC - Moody & Kilgore Buildings Demos Lubbock TX Agrilife - Plainview, TX",
-"trade": null
+"trade": "litter_debris"
 },
 "159": {
 "agency": "Health & Human Services Commission",
@@ -363,7 +363,7 @@
 "agency": "City of Dallas",
 "closed": null,
 "title": "Rapid Force Level III Holsters",
-"trade": null
+"trade": "supplies_equipment"
 },
 "160": {
 "agency": "Health & Human Services Commission",
@@ -393,19 +393,19 @@
 "agency": "City of Waco",
 "closed": null,
 "title": "Texas Central Parkway Drainage Improvements (75DR2504)",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "164": {
 "agency": "Parks & Wildlife Department",
 "closed": null,
 "title": "Pressure Treated Lumber",
-"trade": null
+"trade": "supplies_equipment"
 },
 "165": {
 "agency": "Health & Human Services Commission",
 "closed": null,
 "title": "Painting and Flooring Services at Lubbock State Supported Living Center (LBSSLC)",
-"trade": null
+"trade": "construction_remodel"
 },
 "1654": {
 "agency": "FA3016 502 Cons Cl",
@@ -417,7 +417,7 @@
 "agency": "City of San Antonio",
 "closed": null,
 "title": "Annual Contract for Work Gloves for the San Antonio Fire Department (safd)",
-"trade": null
+"trade": "supplies_equipment"
 },
 "167": {
 "agency": "Railroad Commission of Texas",
@@ -429,7 +429,7 @@
 "agency": "City of San Antonio",
 "closed": null,
 "title": "Formal Annual Contract for Fire Hoses for San Antonio Fire Department and Aviation Firefighting Services",
-"trade": null
+"trade": "mep"
 },
 "1688": {
 "agency": "FA8903 772 Ess Pk",
@@ -447,61 +447,61 @@
 "agency": "City of Dallas",
 "closed": null,
 "title": "1.0 Mg Elevated Storage Tank Logistic Drive and Blanco Drive",
-"trade": null
+"trade": "construction_remodel"
 },
 "170": {
 "agency": "Parks & Wildlife Department",
 "closed": null,
 "title": "Stone Crusher Attachment",
-"trade": null
+"trade": "supplies_equipment"
 },
 "171": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Local Let Maintenance Contract, Trinity Co., Hot Mix",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "172": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Local Let Maintenance Contract, Polk Co., Hot Mix",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "173": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Local Let Maintenance Contract, Trinity Co., Hot Mix",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "174": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Local Let Maintenance Contract, San Augustine Co., Hot Mix",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "175": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Local Let Maintenance Contract, Houston Co., Hot Mix",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "176": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "CEI, Atlanta District, SL390 (IH 369 New Location)",
-"trade": null
+"trade": "it_professional"
 },
 "177": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "CEI, Bryan District, IH 45 Segment 2B",
-"trade": null
+"trade": "it_professional"
 },
 "178": {
 "agency": "City of Waco",
 "closed": null,
 "title": "HMAC Materials for Public Works",
-"trade": "construction_paving"
+"trade": "supplies_equipment"
 },
 "179": {
 "agency": "Texas Juvenile Justice Dept.",
@@ -513,7 +513,7 @@
 "agency": "City of Dallas",
 "closed": null,
 "title": "Real Estate Master Plan",
-"trade": null
+"trade": "supplies_equipment"
 },
 "180": {
 "agency": "Health & Human Services Commission",
@@ -525,13 +525,13 @@
 "agency": "City of Waco",
 "closed": null,
 "title": "Flexible Base Materials for Public Works",
-"trade": null
+"trade": "supplies_equipment"
 },
 "1816": {
 "agency": "Network Contract Office 17",
 "closed": null,
 "title": "NTX Bonham Door Repair/Replacement",
-"trade": null
+"trade": "construction_remodel"
 },
 "182": {
 "agency": "Texas Department of Transportation",
@@ -549,7 +549,7 @@
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Local Let Maintenance Contract, Jefferson Co., Illumination Maintenance",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "185": {
 "agency": "Texas Department of Transportation",
@@ -567,13 +567,13 @@
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Local Let Maintenance Contract, Washington Co., Tree Removal",
-"trade": "tree_vegetation"
+"trade": "grounds"
 },
 "188": {
 "agency": "City Of Forney",
 "closed": null,
 "title": "City of Forney Lovers Lane Reconstruction Project : RFP 2026-CIP 261",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "189": {
 "agency": "HOUSTON CITY COLLEGE",
@@ -591,7 +591,7 @@
 "agency": "Collin County Community College District",
 "closed": null,
 "title": "Medical and Chemo/Pathological Waste Removal and Disposal",
-"trade": null
+"trade": "supplies_equipment"
 },
 "191": {
 "agency": "Texas A&M AgriLife Research",
@@ -603,13 +603,13 @@
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Drive Like a Texan Online Merchandise Services",
-"trade": null
+"trade": "it_professional"
 },
 "193": {
 "agency": "University Of Houston",
 "closed": null,
 "title": "24/7/365 Wrap-Around Mental Health & Wellbeing Services",
-"trade": null
+"trade": "supplies_equipment"
 },
 "194": {
 "agency": "City of Bee Cave (village)",
@@ -627,13 +627,13 @@
 "agency": "University Of Houston",
 "closed": null,
 "title": "Electronic Medical Record",
-"trade": null
+"trade": "supplies_equipment"
 },
 "197": {
 "agency": "Coastal Bend Bays & Estuaries",
 "closed": null,
 "title": "Ayres Point Oyster Reef Restoration",
-"trade": null
+"trade": "construction_remodel"
 },
 "198": {
 "agency": "University Of Texas System",
@@ -669,7 +669,7 @@
 "agency": "Texas A & M University",
 "closed": null,
 "title": "Drift Eliminator Replacement",
-"trade": "supplies_equipment"
+"trade": "mep"
 },
 "202": {
 "agency": "Dept Of State Health Services",
@@ -688,7 +688,7 @@
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "PQI 380+ Pavement Quality Indicator",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "205": {
 "agency": "Texas Department of Transportation",
@@ -707,19 +707,19 @@
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Hot Mix Asphalt, and Asphalt Binder Certification And Training",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "208": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Bagged Ice for TxDOT Yoakum District Locations",
-"trade": null
+"trade": "supplies_equipment"
 },
 "209": {
 "agency": "Texas Military Department",
 "closed": null,
 "title": "Camp Mabry Bldg. 83 Roof Replacement",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "21": {
 "agency": "City of Dallas",
@@ -737,25 +737,25 @@
 "agency": "City of Dallas",
 "closed": null,
 "title": "Marcus Park Recreation Center Facility Improvements",
-"trade": null
+"trade": "construction_remodel"
 },
 "220": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Training Room Renovation, Wichita Falls District",
-"trade": "construction_paving"
+"trade": "it_professional"
 },
 "221": {
 "agency": "Univ. Of Houston - Downtown",
 "closed": null,
 "title": "RFP784-27-2786 - Study Abroad Program in Japan",
-"trade": null
+"trade": "it_professional"
 },
 "222": {
 "agency": "Austin Community College",
 "closed": null,
 "title": "Highland Campus (HLC) Building 4000 Digital Learning Renovations",
-"trade": "construction_paving"
+"trade": "it_professional"
 },
 "223": {
 "agency": "Texas Department of Transportation",
@@ -767,19 +767,19 @@
 "agency": "Health & Human Services Commission",
 "closed": null,
 "title": "Sidewalk Paving / Concrete Services at Lufkin State Supported Living Center (LFSSLC)",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "225": {
 "agency": "Health & Human Services Commission",
 "closed": null,
 "title": "FY27 Dental Anesthesia Services",
-"trade": null
+"trade": "supplies_equipment"
 },
 "226": {
 "agency": "Health & Human Services Commission",
 "closed": null,
 "title": "Linen Laundry Services for El Paso State Supported Living Center",
-"trade": null
+"trade": "supplies_equipment"
 },
 "227": {
 "agency": "Texas State Library",
@@ -797,19 +797,19 @@
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Local Let Maintenance Contract, Cooke Co., Bridge Preventative Maintenance",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "23": {
 "agency": "City of Dallas",
 "closed": null,
 "title": "Aluminum Open-Top Ejector Trailers",
-"trade": null
+"trade": "supplies_equipment"
 },
 "230": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Engineering Other, PFD, Statewide",
-"trade": null
+"trade": "it_professional"
 },
 "231": {
 "agency": "City of Waco",
@@ -821,19 +821,19 @@
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "CEI-HOU District- NHHIP Seg 3C-3",
-"trade": null
+"trade": "it_professional"
 },
 "233": {
 "agency": "City of Liberty Hill",
 "closed": null,
 "title": "Raw Wastewater Transportation and Lift Station Cleaning",
-"trade": "supplies_equipment"
+"trade": "construction_remodel"
 },
 "234": {
 "agency": "City of Liberty Hill",
 "closed": null,
 "title": "Sludge Processing",
-"trade": null
+"trade": "mep"
 },
 "235": {
 "agency": "City of Liberty Hill",
@@ -845,31 +845,31 @@
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Materials Engineering, Materials and Tests Division, Statewide",
-"trade": null
+"trade": "supplies_equipment"
 },
 "237": {
 "agency": "Univ. Of Texas At San Antonio",
 "closed": null,
 "title": "Athletic Charter Bus Services",
-"trade": null
+"trade": "supplies_equipment"
 },
 "238": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Fencing and Security Upgrades, Multiple Locations, Brownwood District",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "239": {
 "agency": "Travis County Healthcare District",
 "closed": null,
 "title": "Government, Risk and Compliance Platform",
-"trade": null
+"trade": "it_professional"
 },
 "24": {
 "agency": "City of Dallas",
 "closed": null,
 "title": "Investment Advisor",
-"trade": null
+"trade": "it_professional"
 },
 "240": {
 "agency": "Travis County Healthcare District",
@@ -881,7 +881,7 @@
 "agency": "Department Of Public Safety",
 "closed": null,
 "title": "DNA/RNA Extraction Instrument",
-"trade": null
+"trade": "supplies_equipment"
 },
 "242": {
 "agency": "Alamo Workforce Development Inc",
@@ -905,7 +905,7 @@
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "CEI-Houston District- NHHIP Seg 3A",
-"trade": null
+"trade": "it_professional"
 },
 "246": {
 "agency": "Tx Dept Crim. Justice/inst Div",
@@ -917,19 +917,19 @@
 "agency": "Texas A&M University-Kingsville",
 "closed": null,
 "title": "TAMUK Online Academic Program Marketing, Recruitment, and Enrollment Growth Services-RFP- 3169",
-"trade": null
+"trade": "it_professional"
 },
 "248": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Rental of Asphalt Kettles for TxDOT Amarillo District",
-"trade": "construction_paving"
+"trade": "supplies_equipment"
 },
 "249": {
 "agency": "Texas Military Department",
 "closed": null,
 "title": "Rosenberg Readiness Center Major Maintenance STAR",
-"trade": "mep"
+"trade": "construction_remodel"
 },
 "25": {
 "agency": "City of Dallas",
@@ -941,13 +941,13 @@
 "agency": "Texas Facilities Commission",
 "closed": null,
 "title": "RFP for TSLAC Moving Services",
-"trade": null
+"trade": "supplies_equipment"
 },
 "251": {
 "agency": "Tx Dept Crim. Justice/inst Div",
 "closed": null,
 "title": "Relocation of Pulse Fence",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "252": {
 "agency": "Tx Dept Crim. Justice/inst Div",
@@ -965,19 +965,19 @@
 "agency": "Tx Dept Crim. Justice/inst Div",
 "closed": null,
 "title": "TDCJ Jordan Unit Heat Exchanger",
-"trade": null
+"trade": "supplies_equipment"
 },
 "255": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "DebtBook's-Debt Management",
-"trade": null
+"trade": "it_professional"
 },
 "256": {
 "agency": "Tx Dept Crim. Justice/inst Div",
 "closed": null,
 "title": "Jersey Knit IW263301A",
-"trade": null
+"trade": "supplies_equipment"
 },
 "257": {
 "agency": "Tx Dept Crim. Justice/inst Div",
@@ -989,13 +989,13 @@
 "agency": "Univ. Of Houston - Downtown",
 "closed": null,
 "title": "RFP 784-27-2790 \u2013 Study Abroad Program in Vienna, Budapest, and Prague",
-"trade": null
+"trade": "it_professional"
 },
 "259": {
 "agency": "Parks & Wildlife Department",
 "closed": null,
 "title": "42-foot custom Metalcraft Marine Aluminum Mono-hull Interceptor Patrol Boat, Four (4) Outboard Motors, One (1) Boat Trailer, and Accessories",
-"trade": null
+"trade": "supplies_equipment"
 },
 "26": {
 "agency": "City of Dallas",
@@ -1007,7 +1007,7 @@
 "agency": "City of San Antonio",
 "closed": null,
 "title": "Classen Rd (Classen Spur to Corian Springs Dr) (2022 Bond)",
-"trade": null
+"trade": "construction_remodel"
 },
 "261": {
 "agency": "Alamo Workforce Development Inc",
@@ -1025,43 +1025,43 @@
 "agency": "Alamo Workforce Development Inc",
 "closed": null,
 "title": "Professional Employer Organization (PEO) Services",
-"trade": null
+"trade": "it_professional"
 },
 "264": {
 "agency": "City of San Antonio",
 "closed": null,
 "title": "Braun Road Sidewalks (Finesilver to Alisa Brooke) Phase 2 and 3",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "265": {
 "agency": "Texas A & M University",
 "closed": null,
 "title": "Enrollment Management Marketing & Recruitment Services",
-"trade": null
+"trade": "it_professional"
 },
 "266": {
 "agency": "City of Waco",
 "closed": null,
 "title": "RFB 2026-072 Texas Central Parkway Concrete Intersections",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "267": {
 "agency": "Tx Dept Crim. Justice/inst Div",
 "closed": null,
 "title": "TDCJ Huntsville Unit 110 Ton Hydraulic Press Brake",
-"trade": null
+"trade": "supplies_equipment"
 },
 "268": {
 "agency": "Texas Southern University",
 "closed": null,
 "title": "ITB for Battery Electric Passenger Tram",
-"trade": null
+"trade": "supplies_equipment"
 },
 "269": {
 "agency": "Texas A & M University",
 "closed": null,
 "title": "ILSB Room 1166 MEP Assessment",
-"trade": null
+"trade": "it_professional"
 },
 "27": {
 "agency": "City of Dallas",
@@ -1079,7 +1079,7 @@
 "agency": "Dept Of State Health Services",
 "closed": null,
 "title": "HHS0018097 HIV/STD Syphilis Point of Care Test Ki",
-"trade": null
+"trade": "supplies_equipment"
 },
 "272": {
 "agency": "Texas Workforce Commission",
@@ -1091,37 +1091,37 @@
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "TxDOT Aviation Division- Notice to Bidders",
-"trade": null
+"trade": "construction_remodel"
 },
 "274": {
 "agency": "Health & Human Services Commission",
 "closed": null,
 "title": "Cubicle Installation at Health and Human Services at La Grange",
-"trade": null
+"trade": "supplies_equipment"
 },
 "275": {
 "agency": "Health & Human Services Commission",
 "closed": null,
 "title": "Electric Gate Repairs Including Safety Sensor Replacement, Parking Lots One (1) through Seven (7) for the Corpus Christi State Supported Living Center (CCSSLC)",
-"trade": null
+"trade": "construction_remodel"
 },
 "276": {
 "agency": "Dept Of State Health Services",
 "closed": null,
 "title": "DSHS Seeks IPC Training Courses",
-"trade": null
+"trade": "it_professional"
 },
 "277": {
 "agency": "Health & Human Services Commission",
 "closed": null,
 "title": "Twogether in Texas Website Maintenance and Support",
-"trade": null
+"trade": "it_professional"
 },
 "278": {
 "agency": "Fort Bend ISD",
 "closed": null,
 "title": "District Dark Fiber",
-"trade": null
+"trade": "it_professional"
 },
 "279": {
 "agency": "Comptroller Of Public Accounts",
@@ -1133,31 +1133,31 @@
 "agency": "City of Dallas",
 "closed": null,
 "title": "KBHCCD Master Plan Component 5 Architecture/Engineering Design Services - Renovation of Pioneer Plaza, Park, and Cemetery",
-"trade": "construction_paving"
+"trade": "it_professional"
 },
 "280": {
 "agency": "Tx Comm On Environ Quality",
 "closed": null,
 "title": "Shuttle Bus Services",
-"trade": null
+"trade": "supplies_equipment"
 },
 "281": {
 "agency": "Employees Retirement System",
 "closed": null,
 "title": "Energage \u201cInsights\u201d subscription",
-"trade": null
+"trade": "it_professional"
 },
 "282": {
 "agency": "Angelo State University",
 "closed": null,
 "title": "Angelo State University - Request for Bid - Facilities Maintenance Vehicle",
-"trade": "supplies_equipment"
+"trade": "construction_remodel"
 },
 "283": {
 "agency": "Spring ISD",
 "closed": null,
 "title": "CMAR - Westfield and Dekaney High Schools Natatorium Renovations",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "284": {
 "agency": "Spring ISD",
@@ -1169,19 +1169,19 @@
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Local Let Maintenance Contract, Randall Co., Snow and Ice Control",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "286": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Local Let Maintenance Contract, Potter Co., Bridge Preventative Maintenance",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "287": {
 "agency": "University Of Texas At Austin",
 "closed": null,
 "title": "Event Labor Support",
-"trade": null
+"trade": "supplies_equipment"
 },
 "288": {
 "agency": "Texas Department Of Motor Vehicles",
@@ -1199,7 +1199,7 @@
 "agency": "City of Dallas",
 "closed": null,
 "title": "Request for Qualifications for Pre-Qualified List for Program Management Services for Office of Bond and Construction Management",
-"trade": "construction_paving"
+"trade": "it_professional"
 },
 "290": {
 "agency": "City of San Antonio",
@@ -1217,7 +1217,7 @@
 "agency": "Univ. Of Houston - Downtown",
 "closed": null,
 "title": "RFP 784-27-2798- Hazardous Waste Removal and Consultation",
-"trade": "it_professional"
+"trade": "litter_debris"
 },
 "293": {
 "agency": "Tx Dept Crim. Justice/inst Div",
@@ -1235,7 +1235,7 @@
 "agency": "Teague ISD",
 "closed": null,
 "title": "RFQ Design-build Firm",
-"trade": "it_professional"
+"trade": "construction_remodel"
 },
 "296": {
 "agency": "Tx Dept Crim. Justice/inst Div",
@@ -1247,13 +1247,13 @@
 "agency": "Tx Dept Crim. Justice/inst Div",
 "closed": null,
 "title": "TDCJ Dalby Unit - Rental of a 35-yard compactor",
-"trade": "litter_debris"
+"trade": "supplies_equipment"
 },
 "298": {
 "agency": "Texas A&M AgriLife Research",
 "closed": null,
 "title": "FT-NIR Spectrometer for Phenotyping and Compositional Analysis",
-"trade": null
+"trade": "supplies_equipment"
 },
 "299": {
 "agency": "Angelo State University",
@@ -1271,49 +1271,49 @@
 "agency": "City of Dallas",
 "closed": null,
 "title": "Lower East Bank Wastewater Interceptor Project",
-"trade": null
+"trade": "construction_remodel"
 },
 "300": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Local Let Maintenance Contract, Brewster Co., Winter Weather Material",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "301": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Local Let Maintenance Contract, Midland Co., Hot Mix",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "302": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Local Let Maintenance Contract, Midland Co., Aggregate",
-"trade": "construction_paving"
+"trade": "supplies_equipment"
 },
 "303": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Local Let Maintenance Contract, Ector Co., Sand",
-"trade": "construction_paving"
+"trade": "supplies_equipment"
 },
 "304": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Local Let Maintenance Contract, Pecos Co., Aggregate",
-"trade": "construction_paving"
+"trade": "supplies_equipment"
 },
 "3049": {
 "agency": "Network Contract Office 17",
 "closed": null,
 "title": "Enterprise Mindset Coaching and Training - Brand Name or Equal",
-"trade": null
+"trade": "it_professional"
 },
 "305": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Local Let Maintenance Contract, Pecos Co., Emulsion",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "3059": {
 "agency": "Ocp Service and Supply Div",
@@ -1325,13 +1325,13 @@
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Local Let Maintenance Contract, El Paso Co., Flexible Pavement Structure Repair",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "307": {
 "agency": "Univ. Of Texas At San Antonio",
 "closed": null,
 "title": "North Thermal Energy Plant (NTEP) Deferred Maintenance Upgrades PP-22634404",
-"trade": null
+"trade": "it_professional"
 },
 "308": {
 "agency": "Texas A & M University",
@@ -1343,13 +1343,13 @@
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Local Let Maintenance Contract, Moore Co., Metal Beam Guard Fence Repair",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "310": {
 "agency": "City of Waco",
 "closed": null,
 "title": "Roadway Anti-Icing and Deicing (Pretreatment) Services",
-"trade": "supplies_equipment"
+"trade": "concrete_paving"
 },
 "311": {
 "agency": "Health & Human Services Commission",
@@ -1373,19 +1373,19 @@
 "agency": "FA3016 502 Cons Cl",
 "closed": null,
 "title": "AFPC Security System",
-"trade": "supplies_equipment"
+"trade": "mep"
 },
 "314": {
 "agency": "Texas A & M University",
 "closed": null,
 "title": "Marketing and Communications Services - Equine Sports Medicine and Rehabilitation",
-"trade": null
+"trade": "it_professional"
 },
 "315": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Local Let Maintenance Contract, El Paso Co., Miscellaneous Concrete Repair",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "316": {
 "agency": "Parks & Wildlife Department",
@@ -1409,25 +1409,25 @@
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Local Let Maintenance Contract, Jasper Co., Full Depth Concrete Repair",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "320": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Harris Co., Transportation Non-roadway",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "321": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Local Let Maintenance Contract, Chambers Co., Full Depth Concrete Repair",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "322": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Geotechnical, Houston District, Statewide",
-"trade": null
+"trade": "it_professional"
 },
 "323": {
 "agency": "Health & Human Services Commission",
@@ -1439,7 +1439,7 @@
 "agency": "Health & Human Services Commission",
 "closed": null,
 "title": "Informal Dispute Resolution - Outsourcing",
-"trade": null
+"trade": "it_professional"
 },
 "325": {
 "agency": "Health & Human Services Commission",
@@ -1457,25 +1457,25 @@
 "agency": "Williamson County",
 "closed": null,
 "title": "26RFP93 CMAR - Road & Bridge Training Building",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "328": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Local Let Maintenance Contract, Victoria Co., Spot Base Repair",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "329": {
 "agency": "Texas A & M University",
 "closed": null,
 "title": "Gardens M & F Residence Hall Refresh Rooms SM2027",
-"trade": null
+"trade": "construction_remodel"
 },
 "330": {
 "agency": "City of San Antonio",
 "closed": null,
 "title": "2027 Task Order Contract for Street Rehabilitation Package 10 Flatwork",
-"trade": "grounds"
+"trade": "concrete_paving"
 },
 "331": {
 "agency": "UT MD Anderson Cancer Center",
@@ -1493,7 +1493,7 @@
 "agency": "University Of Texas At Austin",
 "closed": null,
 "title": "Texas SMART Track",
-"trade": null
+"trade": "construction_remodel"
 },
 "3322": {
 "agency": "W6QK Acc Rrad",
@@ -1517,7 +1517,7 @@
 "agency": "Tx Dept Crim. Justice/inst Div",
 "closed": null,
 "title": "IW274999",
-"trade": null
+"trade": "supplies_equipment"
 },
 "335": {
 "agency": "Katy ISD",
@@ -1529,11 +1529,11 @@
 "agency": "City of San Marcos",
 "closed": null,
 "title": "2027-022 Street Overlay IDIQ IFB",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "337": {
 "agency": "Tx Dept Crim. Justice/inst Div",
-"closed": null,
+"closed": "2026-12-19T21:33:34.934321+00:00",
 "title": "Chemicals",
 "trade": "supplies_equipment"
 },
@@ -1553,7 +1553,7 @@
 "agency": "Harlingen CISD",
 "closed": null,
 "title": "Third Party Administrator IRC Section 125 and Optional Insurance Program #TPAC0127",
-"trade": null
+"trade": "it_professional"
 },
 "341": {
 "agency": "Harlingen CISD",
@@ -1571,25 +1571,25 @@
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Dallas Co., Bridge Maintenance",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "344": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Scurry Co., Widen Road - Add Shoulders",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "345": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Tarrant Co., Reconstruct Existing Roadway",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "346": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Cameron Co., Rehabilitate Existing Roadway",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "3460": {
 "agency": "Network Contract Office 16",
@@ -1601,79 +1601,79 @@
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Brazoria Co., Bridge Maintenance",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "348": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Galveston Co., Surfacing/roadway Restoration",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "349": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Smith Co., Hazard Elimination & Safety",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "350": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Bexar Co., Highway Improvement",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "351": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Hockley Co., Intersection Improvement",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "352": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, El Paso Co., Hazard Elimination & Safety",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "353": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Taylor Co., Preventive Maintenance",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "354": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Comal Co., Resurface Roadway",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "355": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Angelina Co., Resurface Roadway",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "356": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Gonzales Co., Surfacing/roadway Restoration",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "357": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Lamar Co., Preventive Maintenance",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "358": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Brown Co., Resurface Roadway",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "359": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Travis Co., Preventive Maintenance",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "36": {
 "agency": "City of Fort Worth",
@@ -1685,31 +1685,31 @@
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Rusk Co., Hazard Elimination & Safety",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "361": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Smith Co., Bridge Maintenance",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "362": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Brazoria Co., Bridge Maintenance",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "363": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Harris Co., Bridge Maintenance",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "364": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Travis Co., Bridge Maintenance",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "3644": {
 "agency": "Network Contract Office 16",
@@ -1721,31 +1721,31 @@
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Panola Co., Resurface Roadway",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "366": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Travis Co., Bridge Maintenance",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "3661": {
 "agency": "Pbs R00 Center for Broker Services",
 "closed": null,
 "title": "US Government is seeking office space in Irving, TX",
-"trade": null
+"trade": "supplies_equipment"
 },
 "367": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Wise Co., Hazard Elimination & Safety",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "368": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Grayson Co., Bridge Maintenance",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "369": {
 "agency": "Lower Colorado River Authority (LCRA)",
@@ -1757,13 +1757,13 @@
 "agency": "City of Fort Worth",
 "closed": null,
 "title": "RFP Radio Detection Sewer Equipment and Repair Services",
-"trade": "supplies_equipment"
+"trade": "it_professional"
 },
 "370": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Jack Co., Interchange Improvement (new or Update)",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "3700": {
 "agency": "Fci Seagoville",
@@ -1775,25 +1775,25 @@
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Fort Bend Co., Surfacing/roadway Restoration",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "372": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Webb Co., Bridge Replacement",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "373": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Williamson Co., Widen Road - Add Lanes and Shoulders",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "374": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Howard Co., Bridge Maintenance",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "375": {
 "agency": "Department of Public Safety",
@@ -1805,7 +1805,7 @@
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Van Zandt Co., Construct Frontage Roads",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "3765": {
 "agency": "Network Contract Office 17",
@@ -1817,25 +1817,25 @@
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Bastrop Co., Highway Improvement",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "3775": {
 "agency": "Indian Health Service",
 "closed": null,
 "title": "IHS Three-Day Leadership and Strategic Planning Retreat",
-"trade": null
+"trade": "it_professional"
 },
 "378": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Ector Co., Bridge Maintenance",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "379": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Brazoria Co., Bridge Maintenance",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "3795": {
 "agency": "Network Contract Office 17",
@@ -1847,61 +1847,61 @@
 "agency": "City of Fort Worth",
 "closed": null,
 "title": "PW - CPN 105105 - Water and Sanitary Sewer Rehabilitation Contract 2023, WSM-J",
-"trade": null
+"trade": "construction_remodel"
 },
 "380": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Wharton Co., Construct Pedestrian Infrastructure",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "381": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Harris Co., Surfacing/roadway Restoration",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "382": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Harris Co., Hazard Elimination & Safety",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "383": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Brazos Co., Bridge Maintenance",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "384": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Mcculloch Co., Rehabilitate Existing Roadway",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "385": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Cameron Co., Widen Road - Add Lanes",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "386": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Comal Co., Hazard Elimination & Safety",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "387": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Llano Co., Bridge Maintenance",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "388": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Morris Co., Rehabilitate Existing Roadway",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "3882": {
 "agency": "Network Contract Office 17",
@@ -1913,25 +1913,25 @@
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Webb Co., State Park Improvements",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "39": {
 "agency": "City of Fort Worth",
 "closed": null,
 "title": "PW - 105559-1 - WSM:W - Water and Sanitary Sewer Replacement Contract 2023, Part-1",
-"trade": null
+"trade": "construction_remodel"
 },
 "390": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Webb Co., Hazard Elimination & Safety",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "391": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Childress Co., Hazard Elimination & Safety",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "3918": {
 "agency": "Fcc Beaumont",
@@ -1943,31 +1943,31 @@
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Denton Co., Install Traffic Signal",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "3920": {
 "agency": "Network Contract Office 16",
 "closed": null,
 "title": "J041--RFQ-SDVOSB-Metasys Building Automation System Johnson  Controls Services",
-"trade": null
+"trade": "mep"
 },
 "393": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Harris Co., Install/upgrade Roadway Lighting",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "394": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Ector Co., Bridge Maintenance",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "395": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Tarrant Co., Traffic Signal Improvements",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "396": {
 "agency": "University Of Houston",
@@ -1991,13 +1991,13 @@
 "agency": "Schertz-Cibolo-Universal City ISD",
 "closed": null,
 "title": "Stop Loss Insurance",
-"trade": null
+"trade": "it_professional"
 },
 "399": {
 "agency": "Health & Human Services Commission",
 "closed": null,
 "title": "Hot Food Serving Counter Table Duke Manufacturing Model No. TEHF-74SS",
-"trade": null
+"trade": "supplies_equipment"
 },
 "4": {
 "agency": "City of Dallas",
@@ -2009,13 +2009,13 @@
 "agency": "City of Fort Worth",
 "closed": null,
 "title": "PW - 104837 -Water and Sanitary Sewer Replacement Contract 2022 WSM-W",
-"trade": null
+"trade": "construction_remodel"
 },
 "400": {
 "agency": "Texas A&M Forest Service",
 "closed": null,
 "title": "Construction of Clarksville Office",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "401": {
 "agency": "Comptroller Of Public Accounts",
@@ -2027,7 +2027,7 @@
 "agency": "City of Waco",
 "closed": null,
 "title": "RFB 2026-075, Ernesto Fraga St. Resonstruction",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "4027": {
 "agency": "Pbs Office of Leasing",
@@ -2057,7 +2057,7 @@
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Modular Building Rental",
-"trade": null
+"trade": "supplies_equipment"
 },
 "406": {
 "agency": "Texas Department of Transportation",
@@ -2075,7 +2075,7 @@
 "agency": "University Of Houston",
 "closed": null,
 "title": "RFPCSP-730-UofH-3164 University of Houston 586 Isabel C. Cameron Roof Replacement FY27",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "409": {
 "agency": "Texas Department of Transportation",
@@ -2087,7 +2087,7 @@
 "agency": "City of Fort Worth",
 "closed": null,
 "title": "PW - 105718 - Northern Cross Pump Station and Ground Storage Tank",
-"trade": null
+"trade": "supplies_equipment"
 },
 "410": {
 "agency": "Texas Department of Transportation",
@@ -2105,13 +2105,13 @@
 "agency": "Texas Historical Commission",
 "closed": null,
 "title": "IFB 808-27-270486 Proprietary Distribution of Texas Inspiration Guide",
-"trade": null
+"trade": "it_professional"
 },
 "413": {
 "agency": "University Of Texas At Austin",
 "closed": null,
 "title": "Tape Library Chassis",
-"trade": null
+"trade": "it_professional"
 },
 "414": {
 "agency": "City of San Antonio",
@@ -2123,13 +2123,13 @@
 "agency": "Usda Ars Afm Apd",
 "closed": null,
 "title": "Replacement Cattle Dip Vat Drip Pad (Edinburg, TX)",
-"trade": null
+"trade": "construction_remodel"
 },
 "415": {
 "agency": "City of San Antonio",
 "closed": null,
 "title": "Purchase and Installation of Carpet at the Frank Wing Building",
-"trade": "janitorial"
+"trade": "construction_remodel"
 },
 "416": {
 "agency": "City of San Antonio",
@@ -2159,7 +2159,7 @@
 "agency": "City of Fort Worth",
 "closed": null,
 "title": "PW - 107436 - Bonds Ranch Gravity & Force Sewer Mains LSB to LSA",
-"trade": null
+"trade": "construction_remodel"
 },
 "420": {
 "agency": "Katy ISD",
@@ -2183,7 +2183,7 @@
 "agency": "City of San Antonio",
 "closed": null,
 "title": "Annual Contract for Postcards, Brochures, Booklets & Taxstamp",
-"trade": null
+"trade": "it_professional"
 },
 "424": {
 "agency": "Health & Human Services Commission",
@@ -2195,19 +2195,19 @@
 "agency": "University North Tx/system Adm",
 "closed": null,
 "title": "RFP769-27-974AW - Real Estate Advisory Services",
-"trade": null
+"trade": "supplies_equipment"
 },
 "426": {
 "agency": "Health & Human Services Commission",
 "closed": null,
 "title": "Therapeutic Drug Monitoring for Texas Center for Infectious Disease Patients",
-"trade": null
+"trade": "supplies_equipment"
 },
 "427": {
 "agency": "Texas Department Of Motor Vehicles",
 "closed": null,
 "title": "Retail Electricity Provider for TxDMV Dallas South and Houston South Regional Service Centers",
-"trade": null
+"trade": "it_professional"
 },
 "4274": {
 "agency": "Network Contract Office 17",
@@ -2219,7 +2219,7 @@
 "agency": "Texas Medical Board",
 "closed": null,
 "title": "Drug Testing and Case Management Services",
-"trade": null
+"trade": "it_professional"
 },
 "429": {
 "agency": "Gen. Land Off. & Vet. Land Bd.",
@@ -2231,13 +2231,13 @@
 "agency": "City of Fort Worth",
 "closed": null,
 "title": "Gateway Park Phase 1",
-"trade": null
+"trade": "construction_remodel"
 },
 "430": {
 "agency": "Gen. Land Off. & Vet. Land Bd.",
 "closed": null,
 "title": "Short-Term Pre-Positioned Residential Construction Repair related to Disaster Relief and Response",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "431": {
 "agency": "Gen. Land Off. & Vet. Land Bd.",
@@ -2249,19 +2249,19 @@
 "agency": "Texas Tech University",
 "closed": null,
 "title": "RFP #2027-1209 Franchise Option",
-"trade": null
+"trade": "supplies_equipment"
 },
 "433": {
 "agency": "Texas Military Department",
 "closed": null,
 "title": "Camp Mabry Bldg. 8 JFHQ Major Maintenance STAR",
-"trade": "mep"
+"trade": "construction_remodel"
 },
 "4334": {
 "agency": "FA8903 772 Ess Pk",
 "closed": null,
 "title": "Afcec Fuels Matoc",
-"trade": null
+"trade": "construction_remodel"
 },
 "434": {
 "agency": "Texas Tech University",
@@ -2273,61 +2273,61 @@
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Overhead Door and Electronic Gate Maintenance and Repairs Services",
-"trade": null
+"trade": "construction_remodel"
 },
 "436": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Procurement Engineering, Alternative Delivery Division, Statewide",
-"trade": null
+"trade": "it_professional"
 },
 "437": {
 "agency": "Williamson County",
 "closed": null,
 "title": "26IFB92 O'Connor Pedestrian Hybrid Beacon",
-"trade": "construction_paving"
+"trade": "supplies_equipment"
 },
 "438": {
 "agency": "Tx Dept Crim. Justice/inst Div",
 "closed": null,
 "title": "IW274575 - blanket Material",
-"trade": null
+"trade": "supplies_equipment"
 },
 "439": {
 "agency": "Tx Dept Crim. Justice/inst Div",
 "closed": null,
 "title": "IW274621 - Clear Vinyl",
-"trade": null
+"trade": "supplies_equipment"
 },
 "440": {
 "agency": "City of Waco",
 "closed": null,
 "title": "Metal Beam Guard Fence Replacement Project",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "441": {
 "agency": "Williamson County",
 "closed": null,
 "title": "26IFB94 Metal Beam Guard Fence",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "442": {
 "agency": "MHMR of Tarrant County",
 "closed": null,
 "title": "Pharmacy Services",
-"trade": null
+"trade": "supplies_equipment"
 },
 "443": {
 "agency": "Dept Of State Health Services",
 "closed": null,
 "title": "Lentocilin\u00ae (benzathine benzylpenicillin tetrahydrate)",
-"trade": null
+"trade": "supplies_equipment"
 },
 "444": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Grant and Contract Management Solution",
-"trade": null
+"trade": "it_professional"
 },
 "445": {
 "agency": "Tx Dept Crim. Justice/inst Div",
@@ -2345,25 +2345,25 @@
 "agency": "Gen. Land Off. & Vet. Land Bd.",
 "closed": null,
 "title": "Short-Term Pre-Positioned Financial Services related to Disaster Response and Recovery",
-"trade": null
+"trade": "it_professional"
 },
 "449": {
 "agency": "Texas Workforce Commission",
 "closed": null,
 "title": "Intermediary Services for TWC Social Impact Partnerships to Pay for Results Act (SIPPRA) Grant Initiative",
-"trade": null
+"trade": "it_professional"
 },
 "450": {
 "agency": "Texas Military Department",
 "closed": null,
 "title": "Lubbock Readiness Center Major Maintenance STAR",
-"trade": "mep"
+"trade": "construction_remodel"
 },
 "4505": {
 "agency": "Network Contract Office 17",
 "closed": null,
 "title": "CTX ALS, BLS, CCT Ambulance Transportation Services",
-"trade": null
+"trade": "supplies_equipment"
 },
 "451": {
 "agency": "Katy ISD",
@@ -2381,7 +2381,7 @@
 "agency": "City of Huntsville",
 "closed": null,
 "title": "RFP NO. 27-10 Airport Hangar 3 Lease",
-"trade": null
+"trade": "supplies_equipment"
 },
 "4538": {
 "agency": "Dla Energy",
@@ -2393,7 +2393,7 @@
 "agency": "City of Huntsville",
 "closed": null,
 "title": "Bid NO. 27-11 Martin Luther King Drive Street Improvements",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "455": {
 "agency": "Tx Dept Crim. Justice/inst Div",
@@ -2405,49 +2405,49 @@
 "agency": "Dept Of State Health Services",
 "closed": null,
 "title": "Training for Texas Cancer Registry Staff and Texas Cancer Reporters",
-"trade": null
+"trade": "it_professional"
 },
 "457": {
 "agency": "University Of Texas At Austin",
 "closed": null,
 "title": "Digital Cinema Projctor System & Installation",
-"trade": null
+"trade": "it_professional"
 },
 "458": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Four Post Lift for Corsicana",
-"trade": null
+"trade": "supplies_equipment"
 },
 "459": {
 "agency": "Parks & Wildlife Department",
 "closed": null,
 "title": "Workshop Roof at Goliad State Park",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "460": {
 "agency": "Birdville ISD",
 "closed": null,
 "title": "E-Rate C1 Leased Lit & Lease Dark Services",
-"trade": null
+"trade": "concrete_paving"
 },
 "461": {
 "agency": "Texas State University",
 "closed": null,
 "title": "ALERRT Center FF&E RFP",
-"trade": null
+"trade": "supplies_equipment"
 },
 "462": {
 "agency": "Birdville ISD",
 "closed": null,
 "title": "E-Rate C2 Network Equipment",
-"trade": "supplies_equipment"
+"trade": "it_professional"
 },
 "463": {
 "agency": "Texas Facilities Commission",
 "closed": null,
 "title": "Permian Basin Beacon Roadways and Infrastructure Project",
-"trade": null
+"trade": "supplies_equipment"
 },
 "464": {
 "agency": "University North Tx/system Adm",
@@ -2459,13 +2459,13 @@
 "agency": "City of Waco",
 "closed": null,
 "title": "Concrete Materials for Public Works",
-"trade": "construction_paving"
+"trade": "supplies_equipment"
 },
 "466": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Maintenance Contract, Jefferson Co., Limestone Rock Asphalt",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "467": {
 "agency": "Texas Department of Transportation",
@@ -2477,91 +2477,91 @@
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Maintenance Contract, Nolan Co., Winter Weather Material",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "469": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Maintenance Contract, Jefferson Co., Full Depth Concrete Repair",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "470": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Maintenance Contract, Bosque Co., Hot Mix",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "471": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Maintenance Contract, Guadalupe Co., Hydraulic Cement Concrete",
-"trade": "construction_paving"
+"trade": "supplies_equipment"
 },
 "472": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Ground Power Unit for Cessna Citation Latitude",
-"trade": null
+"trade": "supplies_equipment"
 },
 "473": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Maintenance Contract, Titus Co., De-icing Salt",
-"trade": "construction_paving"
+"trade": "supplies_equipment"
 },
 "474": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Maintenance Contract, Hill Co., Emulsion",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "475": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Maintenance Contract, Bowie Co., Limestone Rock Asphalt",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "476": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Maintenance Contract, Travis Co., Traffic Signal Maintenance",
-"trade": "construction_paving"
+"trade": "supplies_equipment"
 },
 "477": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Maintenance Contract, Hutchinson Co., Winter Material-cat 8A-R Road & Cat 8A-B Brine",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "478": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Maintenance Contract, Wilson Co., Limestone Rock Asphalt",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "479": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Maintenance Contract, Hidalgo Co., Pavement Markings",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "48": {
 "agency": "City of Arlington - Code Compliance",
 "closed": null,
 "title": "Short Term Rental and Single-Family Rental Software",
-"trade": "it_professional"
+"trade": "supplies_equipment"
 },
 "480": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Maintenance Contract, Wise Co., Metal Beam Guard Fence Repair",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "481": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Maintenance Contract, Mclennan Co., Hot Mix",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "482": {
 "agency": "Texas Department of Transportation",
@@ -2573,19 +2573,19 @@
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Maintenance Contract, Hall Co., Bridge Preventative Maintenance",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "484": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Maintenance Contract, Blanco Co., Asphalt",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "485": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Maintenance Contract, Atascosa Co., Limestone Rock Asphalt",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "4858": {
 "agency": "Office of the Chief Procurement Officer",
@@ -2597,19 +2597,19 @@
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Maintenance Contract, Kaufman Co., Vegetation Management",
-"trade": "tree_vegetation"
+"trade": "grounds"
 },
 "487": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Maintenance Contract, Uvalde Co., Limestone Rock Asphalt",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "488": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Maintenance Contract, Burnet Co., Metal Beam Guard Fence Repair",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "489": {
 "agency": "Texas Department of Transportation",
@@ -2621,91 +2621,91 @@
 "agency": "City of Arlington - Public Works - Operations",
 "closed": null,
 "title": "Annual Requirements Contract for Directional Boring Services",
-"trade": null
+"trade": "construction_remodel"
 },
 "490": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Maintenance Contract, Falls Co., Hot Mix",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "491": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Maintenance Contract, Medina Co., Limestone Rock Asphalt",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "492": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Maintenance Contract, Bell Co., Hot Mix",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "493": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Maintenance Contract, Gray Co., Limestone Rock Asphalt",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "4938": {
 "agency": "Network Contract Office 17",
 "closed": null,
 "title": "WTX Elevator Inspections and Load Testing Services - Amended",
-"trade": "mep"
+"trade": "construction_remodel"
 },
 "494": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Maintenance Contract, Washington Co., Mill and Inlay",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "495": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Maintenance Contract, Mclennan Co., Culvert Repair",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "496": {
 "agency": "University Of Texas At Austin",
 "closed": null,
 "title": "CAM CP2002502 27CMR001 CNS Repositioning Spring 2027",
-"trade": "mep"
+"trade": "construction_remodel"
 },
 "497": {
 "agency": "Health & Human Services Commission",
 "closed": null,
 "title": "Doors and Installation for San Angelo SSLC",
-"trade": null
+"trade": "construction_remodel"
 },
 "498": {
 "agency": "Health & Human Services Commission",
 "closed": null,
 "title": "WIC Infant Formula Rebate",
-"trade": null
+"trade": "supplies_equipment"
 },
 "499": {
 "agency": "Department of Public Safety",
 "closed": null,
 "title": "Computer-Aided Dispatch Records Management System",
-"trade": "supplies_equipment"
+"trade": "it_professional"
 },
 "5": {
 "agency": "City of Dallas",
 "closed": null,
 "title": "After-Hours Emergency Veterinary Medical Services",
-"trade": null
+"trade": "supplies_equipment"
 },
 "50": {
 "agency": "City of Arlington - Asset Management - Construction",
 "closed": null,
 "title": "Annual Requirements Contract for Project Management, Design Review,  and Construction Oversight Services",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "500": {
 "agency": "Texas Facilities Commission",
 "closed": null,
 "title": "CMR for DSHS Public Health Laboratory 2",
-"trade": null
+"trade": "supplies_equipment"
 },
 "501": {
 "agency": "Texas Tech University",
@@ -2717,25 +2717,25 @@
 "agency": "City of Waco",
 "closed": null,
 "title": "RFB 2026-062 District 3 Operational Street Maintenance & Pavement Rehabilitation",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "503": {
 "agency": "Katy ISD",
 "closed": null,
 "title": "Fine Arts Clinicians, Technicians, and Accompanist",
-"trade": null
+"trade": "supplies_equipment"
 },
 "504": {
 "agency": "Health & Human Services Commission",
 "closed": null,
 "title": "As-Needed Concrete, Door, Window, and Flooring Repair and Replacement Services - MSSLC",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "505": {
 "agency": "Gen. Land Off. & Vet. Land Bd.",
 "closed": null,
 "title": "Short-Term Pre-Positioned Manufactured Housing Unit (MHU) Services and Maintenance Related to Disaster Relief and Response",
-"trade": null
+"trade": "supplies_equipment"
 },
 "506": {
 "agency": "Tx Dept Crim. Justice/inst Div",
@@ -2765,7 +2765,7 @@
 "agency": "W076 Endist Galveston",
 "closed": null,
 "title": "Request for Lease Office Space Port Arthur, TX",
-"trade": null
+"trade": "supplies_equipment"
 },
 "509": {
 "agency": "Texas A & M University",
@@ -2789,7 +2789,7 @@
 "agency": "Teacher Retirement System",
 "closed": null,
 "title": "TRS000715 - Door Maintenance Services",
-"trade": null
+"trade": "construction_remodel"
 },
 "5116": {
 "agency": "Detention Compliance and Removals",
@@ -2801,31 +2801,31 @@
 "agency": "University Of Houston",
 "closed": null,
 "title": "RFP-730-UofH-3168 Kitchen Exhaust Hood Cleaning FY27",
-"trade": "janitorial"
+"trade": "supplies_equipment"
 },
 "513": {
 "agency": "Burke Center",
 "closed": null,
 "title": "Small Town Doctor Recruitment",
-"trade": null
+"trade": "it_professional"
 },
 "5135": {
 "agency": "Network Contract Office 17",
 "closed": null,
 "title": "J046--New: STX Water Towers",
-"trade": null
+"trade": "construction_remodel"
 },
 "514": {
 "agency": "Tx Dept Crim. Justice/inst Div",
 "closed": null,
 "title": "Estelle Infirmary Modular Building",
-"trade": null
+"trade": "construction_remodel"
 },
 "515": {
 "agency": "Texas Tech University / System",
 "closed": null,
 "title": "27-05 TTU New Student Housing - CMAR RFP One-Step",
-"trade": null
+"trade": "construction_remodel"
 },
 "516": {
 "agency": "Tx Dept Crim. Justice/inst Div",
@@ -2843,13 +2843,13 @@
 "agency": "University Of Texas System",
 "closed": null,
 "title": "Digital Wellness Platform",
-"trade": null
+"trade": "it_professional"
 },
 "519": {
 "agency": "Gen. Land Off. & Vet. Land Bd.",
 "closed": null,
 "title": "Short-Term Pre-Positioned Program Implementation and General Program Services",
-"trade": null
+"trade": "it_professional"
 },
 "52": {
 "agency": "City of Arlington - Parks & Recreation - Operations",
@@ -2861,7 +2861,7 @@
 "agency": "Texas A&M AgriLife Research",
 "closed": null,
 "title": "Construction of AgriTech Innovation Farm Hub in McGregor, TX",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "521": {
 "agency": "City of San Antonio",
@@ -2873,61 +2873,61 @@
 "agency": "Texas State Library",
 "closed": null,
 "title": "TSLAC- Entrepreneurship Training for Texas Library Staff",
-"trade": null
+"trade": "it_professional"
 },
 "523": {
 "agency": "Department of Public Safety",
 "closed": null,
 "title": "Gas Chromatograph Preventative Maintenance Contract",
-"trade": null
+"trade": "supplies_equipment"
 },
 "524": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "TxDOT Aviation Division- Notice to Bidders",
-"trade": null
+"trade": "construction_remodel"
 },
 "525": {
 "agency": "Texas A&M University-Central Texas",
 "closed": null,
 "title": "Dining Services",
-"trade": null
+"trade": "supplies_equipment"
 },
 "526": {
 "agency": "Texas A & M University",
 "closed": null,
 "title": "GSC Rm 2837 Office Construction",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "527": {
 "agency": "University Of Houston",
 "closed": null,
 "title": "RFPCSP-730-UofH-3158 Agrawal Laboratory Build Out FY27",
-"trade": "construction_paving"
+"trade": "supplies_equipment"
 },
 "528": {
 "agency": "City of Waco",
 "closed": null,
 "title": "Eichelberger Bridge Debris Removal",
-"trade": "litter_debris"
+"trade": "concrete_paving"
 },
 "529": {
 "agency": "ESC Region 7",
 "closed": null,
 "title": "Invitation for Catalog Discount Bid: Building Maintenance & Safety Supplies MAIN2729",
-"trade": "supplies_equipment"
+"trade": "construction_remodel"
 },
 "53": {
 "agency": "City of Arlington - Information Technology",
 "closed": null,
 "title": "Annual Requirements for Audiovisual Systems Integration, Maintenance, and Support Services",
-"trade": null
+"trade": "it_professional"
 },
 "530": {
 "agency": "ESC Region 7",
 "closed": null,
 "title": "Invitation for Catalog Discount Bid: Catering CATE2729",
-"trade": null
+"trade": "supplies_equipment"
 },
 "531": {
 "agency": "Harlingen CISD",
@@ -2939,7 +2939,7 @@
 "agency": "Harlingen CISD",
 "closed": null,
 "title": "Computers #CMPR0124",
-"trade": "supplies_equipment"
+"trade": "it_professional"
 },
 "533": {
 "agency": "Harlingen CISD",
@@ -2981,7 +2981,7 @@
 "agency": "Texas State University",
 "closed": null,
 "title": "Social Media Customer Service and After-Hours Coverage",
-"trade": null
+"trade": "it_professional"
 },
 "54": {
 "agency": "City of Arlington - Water Utilities - Operations",
@@ -2993,7 +2993,7 @@
 "agency": "Harris County Dept of Education",
 "closed": null,
 "title": "27/011MF (Network, Telecommunication, & Wireless Equipment Solutions)",
-"trade": "supplies_equipment"
+"trade": "it_professional"
 },
 "541": {
 "agency": "Univ. Of Texas At San Antonio",
@@ -3005,25 +3005,25 @@
 "agency": "HOUSTON CITY COLLEGE",
 "closed": null,
 "title": "Hazardous and Universal Waste Collection and Disposal Services",
-"trade": null
+"trade": "litter_debris"
 },
 "543": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Bridge Analysis and Load Rating Software",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "544": {
 "agency": "Employees Retirement System",
 "closed": null,
 "title": "Thrive Reset",
-"trade": null
+"trade": "it_professional"
 },
 "545": {
 "agency": "Texas State University",
 "closed": null,
 "title": "Sign Language Interpreting Services for the Deaf and Hard-of-Hearing",
-"trade": null
+"trade": "it_professional"
 },
 "546": {
 "agency": "Child Care Group",
@@ -3041,13 +3041,13 @@
 "agency": "Health & Human Services Commission",
 "closed": null,
 "title": "Automated External Defibrillator (AED) devices preventive maintenance",
-"trade": null
+"trade": "supplies_equipment"
 },
 "549": {
 "agency": "Sam Houston State University",
 "closed": null,
 "title": "IDIQ Testing & Balancing",
-"trade": null
+"trade": "mep"
 },
 "55": {
 "agency": "City of Lubbock",
@@ -3065,25 +3065,25 @@
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Contractor option for Item 6, Material and Test Division, Statewide",
-"trade": null
+"trade": "it_professional"
 },
 "552": {
 "agency": "Texas Tech University",
 "closed": null,
 "title": "RFP 2027-1206 Towing Services",
-"trade": null
+"trade": "supplies_equipment"
 },
 "553": {
 "agency": "Hays County",
 "closed": null,
 "title": "IFB 2027-B06 Metal Beam Guard Fence (MBFG) Materials",
-"trade": "construction_paving"
+"trade": "supplies_equipment"
 },
 "554": {
 "agency": "ESC Region 8",
 "closed": null,
 "title": "Grounds and Construction Equipment, Parts, Attachments, and Related Services",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "555": {
 "agency": "ESC Region 8",
@@ -3095,31 +3095,31 @@
 "agency": "Hays County",
 "closed": null,
 "title": "IFB 2027-B04 Training Ammunition",
-"trade": null
+"trade": "it_professional"
 },
 "557": {
 "agency": "Tx Dept Crim. Justice/inst Div",
 "closed": null,
 "title": "Convection Ovens",
-"trade": null
+"trade": "supplies_equipment"
 },
 "558": {
 "agency": "Health & Human Services Commission",
 "closed": null,
 "title": "Eligibility Support Services",
-"trade": null
+"trade": "it_professional"
 },
 "559": {
 "agency": "Tx Dept Crim. Justice/inst Div",
 "closed": null,
 "title": "Convection Ovens",
-"trade": null
+"trade": "supplies_equipment"
 },
 "56": {
 "agency": "City of Amarillo",
 "closed": null,
 "title": "Airport Rozol Pesticide Application",
-"trade": null
+"trade": "supplies_equipment"
 },
 "560": {
 "agency": "Texas Department of Transportation",
@@ -3131,7 +3131,7 @@
 "agency": "Tx Dept Crim. Justice/inst Div",
 "closed": null,
 "title": "Convection Ovens",
-"trade": null
+"trade": "supplies_equipment"
 },
 "562": {
 "agency": "Texas Department of Transportation",
@@ -3143,31 +3143,31 @@
 "agency": "City of Liberty Hill",
 "closed": null,
 "title": "Construction Materials Testing (CMT) and Inspection Services",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "564": {
 "agency": "BakerRipley",
 "closed": null,
 "title": "Lease for Community Services",
-"trade": null
+"trade": "supplies_equipment"
 },
 "565": {
 "agency": "Texas Military Department",
 "closed": null,
 "title": "Greenville RC MM STAR",
-"trade": "mep"
+"trade": "construction_remodel"
 },
 "566": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Local Let Maintenance Contract, Zavala Co., Pavement Markings",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "567": {
 "agency": "Texas Animal Health Commision",
 "closed": null,
 "title": "Laboratory Testing Services for Field Personnel",
-"trade": null
+"trade": "litter_debris"
 },
 "568": {
 "agency": "Brazos River Authority",
@@ -3179,37 +3179,37 @@
 "agency": "Defense Health Agency",
 "closed": null,
 "title": "Multi Carrier Active Distributed Antenna System Modernization Legacy Decommissioning and Carrier Fiber Integration",
-"trade": "supplies_equipment"
+"trade": "it_professional"
 },
 "569": {
 "agency": "Brazoria County",
 "closed": null,
 "title": "Vegetative Control Services",
-"trade": "tree_vegetation"
+"trade": "supplies_equipment"
 },
 "57": {
 "agency": "City of Amarillo",
 "closed": null,
 "title": "Event Venue Management Software",
-"trade": "it_professional"
+"trade": "supplies_equipment"
 },
 "570": {
 "agency": "Texas A & M University",
 "closed": null,
 "title": "Proctoring Solutions",
-"trade": null
+"trade": "it_professional"
 },
 "571": {
 "agency": "Pasadena ISD",
 "closed": null,
 "title": "27P-016LP Internet Port Service (eRate)",
-"trade": null
+"trade": "it_professional"
 },
 "572": {
 "agency": "Pasadena ISD",
 "closed": null,
 "title": "27P-017LP Internet Edge Routers (C1) (eRate)",
-"trade": null
+"trade": "it_professional"
 },
 "573": {
 "agency": "Employees Retirement System",
@@ -3221,19 +3221,19 @@
 "agency": "Univ Of Houston At Clear Lake",
 "closed": null,
 "title": "Campus Dining Services",
-"trade": null
+"trade": "supplies_equipment"
 },
 "575": {
 "agency": "Texas Veterans Commission",
 "closed": null,
 "title": "Rental Conference Facility for 2027 Claims Conference",
-"trade": null
+"trade": "supplies_equipment"
 },
 "576": {
 "agency": "City of San Antonio",
 "closed": null,
 "title": "Event Attendant Services & Supplemental Event Security for Alamodome",
-"trade": null
+"trade": "supplies_equipment"
 },
 "577": {
 "agency": "Katy ISD",
@@ -3251,25 +3251,25 @@
 "agency": "Tx Dept Crim. Justice/inst Div",
 "closed": null,
 "title": "Convection Ovens",
-"trade": null
+"trade": "supplies_equipment"
 },
 "58": {
 "agency": "City of Amarillo",
 "closed": null,
 "title": "Exit Plaza and Overflow Parking - Civil Work/Construction",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "580": {
 "agency": "Texas Division of Emergency Management",
 "closed": null,
 "title": "TDEM Catering RFP-1550",
-"trade": null
+"trade": "supplies_equipment"
 },
 "581": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Secure Document Shredding and Hardware Destruction",
-"trade": null
+"trade": "litter_debris"
 },
 "582": {
 "agency": "Harris County Dept of Education",
@@ -3281,19 +3281,19 @@
 "agency": "City of San Antonio",
 "closed": null,
 "title": "Frio City Road Outfall Phase 1 (Pendleton Ave. from S. Brazos to San Pedro Creek) (2022 Bond)",
-"trade": null
+"trade": "litter_debris"
 },
 "584": {
 "agency": "Texas Military Department",
 "closed": null,
 "title": "Kilgore Readiness Center Major Maintenance STAR",
-"trade": "mep"
+"trade": "construction_remodel"
 },
 "585": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "TxDOT Aviation Division- Notice to Bidders",
-"trade": null
+"trade": "construction_remodel"
 },
 "586": {
 "agency": "Williamson County",
@@ -3305,31 +3305,31 @@
 "agency": "Houston-Galveston Area Council",
 "closed": null,
 "title": "Navigation Boulevard Corridor Study",
-"trade": null
+"trade": "it_professional"
 },
 "588": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "TxDOT Aviation Division- Notice to Bidders",
-"trade": null
+"trade": "construction_remodel"
 },
 "589": {
 "agency": "University Of Texas At Austin",
 "closed": null,
 "title": "On-Call Environmental Consulting Services",
-"trade": "it_professional"
+"trade": "litter_debris"
 },
 "59": {
 "agency": "City of Amarillo",
 "closed": null,
 "title": "ARFF Simulator - Civil Work",
-"trade": null
+"trade": "construction_remodel"
 },
 "591": {
 "agency": "Parks & Wildlife Department",
 "closed": null,
 "title": "Dam Removal at Albert & Bessie Kronkosky State Natural Area, Bandera and Kendall County, Texas",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "592": {
 "agency": "Texas Department of Transportation",
@@ -3353,13 +3353,13 @@
 "agency": "Pasadena ISD",
 "closed": null,
 "title": "26B-013LP Sale of Land (206 N. Perez)",
-"trade": null
+"trade": "supplies_equipment"
 },
 "596": {
 "agency": "Lone Star College System",
 "closed": null,
 "title": "CSP-26-08-06 Kingwood Campus Flood Mitigation Project",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "597": {
 "agency": "Fort Bend ISD",
@@ -3377,7 +3377,7 @@
 "agency": "The Harris Center for Mental Health",
 "closed": null,
 "title": "ERP and Technology Modernization Initiative",
-"trade": null
+"trade": "it_professional"
 },
 "6": {
 "agency": "City of Dallas",
@@ -3389,7 +3389,7 @@
 "agency": "City of Amarillo",
 "closed": null,
 "title": "Construction Manager at Risk for the Construction of Two Water Wastewater Plants and Upgrades to Existing Facilities",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "600": {
 "agency": "Texas Department of Transportation",
@@ -3401,31 +3401,31 @@
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "State Let Construction Contract, Travis Co., Highway/railroad Improvement",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "601": {
 "agency": "Texas Military Department",
 "closed": null,
 "title": "Dallas California Crossing Rc Mm Star",
-"trade": "mep"
+"trade": "construction_remodel"
 },
 "602": {
 "agency": "Comptroller Of Public Accounts",
 "closed": null,
 "title": "Tracked Telescoping Boom Excavator",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "603": {
 "agency": "Dept. Of Information Resources",
 "closed": null,
 "title": "Texas Private Cloud (TPC) Services",
-"trade": null
+"trade": "it_professional"
 },
 "604": {
 "agency": "Concho Valley Council Of Governments",
 "closed": null,
 "title": "Safe Streets For All Comprehensive Safety Action Plan",
-"trade": null
+"trade": "it_professional"
 },
 "605": {
 "agency": "Texas State Technical College",
@@ -3443,19 +3443,19 @@
 "agency": "Employees Retirement System",
 "closed": null,
 "title": "Request for Qualifications for Outside Counsel Services",
-"trade": null
+"trade": "it_professional"
 },
 "608": {
 "agency": "Pasadena ISD",
 "closed": null,
 "title": "27R-010LM Promotional Items, Screen Printing, Embroidery and Related Services",
-"trade": "supplies_equipment"
+"trade": "it_professional"
 },
 "609": {
 "agency": "Pasadena ISD",
 "closed": null,
 "title": "27R-011LM  Outside Printing Services and Signage",
-"trade": "supplies_equipment"
+"trade": "it_professional"
 },
 "61": {
 "agency": "Harris County",
@@ -3473,31 +3473,31 @@
 "agency": "BakerRipley",
 "closed": null,
 "title": "Multifunction Devices and Lease Services",
-"trade": null
+"trade": "it_professional"
 },
 "613": {
 "agency": "Texas Workforce Commission",
 "closed": null,
 "title": "3202600208 Open Enrollment (OE) for Assistive Technology (AT) Services for Customers with Visual Impairments",
-"trade": null
+"trade": "it_professional"
 },
 "614": {
 "agency": "Texas Workforce Commission",
 "closed": null,
 "title": "3202600157 Open Enrollment (OE) for Independent Living Services for Older Individuals who are Blind (ILS-OIB)",
-"trade": "supplies_equipment"
+"trade": "it_professional"
 },
 "615": {
 "agency": "Texas Workforce Commission",
 "closed": null,
 "title": "3202600156 Open Enrollment (OE) for Diabetes Self-Management Education Services",
-"trade": null
+"trade": "it_professional"
 },
 "616": {
 "agency": "Texas Workforce Commission",
 "closed": null,
 "title": "3202600155 Open Enrollment (OE) for Orientation and Mobility (O&M)",
-"trade": "supplies_equipment"
+"trade": "it_professional"
 },
 "62": {
 "agency": "Harris County",
@@ -3509,37 +3509,37 @@
 "agency": "Texas Workforce Commission",
 "closed": null,
 "title": "Open Enrollment (OE) For Project SEARCH",
-"trade": null
+"trade": "it_professional"
 },
 "626": {
 "agency": "Texas Workforce Commission",
 "closed": null,
 "title": "3202600194 Open Enrollment (OE) for Employment Services",
-"trade": null
+"trade": "it_professional"
 },
 "629": {
 "agency": "Denton County Mhmr Center",
 "closed": null,
 "title": "Intellectual & Developmental Disabilities Open Enrollment",
-"trade": null
+"trade": "supplies_equipment"
 },
 "63": {
 "agency": "Harris County",
 "closed": null,
 "title": "CSP - Annex 46 (1019 Congress) Courtroom Buildouts for Harris County Office of the County Engineer (Estimated Budget: $13,000,861)",
-"trade": null
+"trade": "it_professional"
 },
 "639": {
 "agency": "Hill Country MHDD Centers",
 "closed": null,
 "title": "RFA-2025-000019 IDD LCS, PASRR, Crisis Provider Services",
-"trade": null
+"trade": "supplies_equipment"
 },
 "64": {
 "agency": "Harris County",
 "closed": null,
 "title": "Construction Manager at Risk for the Construction for the Vallbona Health Center Replacement for the Harris County Hospital District dba Harris Health System",
-"trade": "supplies_equipment"
+"trade": "construction_remodel"
 },
 "640": {
 "agency": "Garland ISD",
@@ -3551,7 +3551,7 @@
 "agency": "Denton County Mhmr Center",
 "closed": null,
 "title": "RFA 320 Open Enrollment Hospitals - Psychiatric Inpatient Services / Crisis Stabilization Services",
-"trade": null
+"trade": "supplies_equipment"
 },
 "65": {
 "agency": "Harris County",
@@ -3575,13 +3575,13 @@
 "agency": "City of Dallas",
 "closed": null,
 "title": "On-Call Brush, Bulky Item Supplemental Collection, Disaster Debris Collection and Disposal Services",
-"trade": "tree_vegetation"
+"trade": "grounds"
 },
 "6542": {
 "agency": "City of Dallas",
 "closed": null,
 "title": "Licensed Food Establishment Inspection Services",
-"trade": null
+"trade": "supplies_equipment"
 },
 "6543": {
 "agency": "City of Dallas",
@@ -3593,25 +3593,25 @@
 "agency": "City of Dallas",
 "closed": null,
 "title": "Wastewater Flow Monitoring & Data Analysis Services",
-"trade": null
+"trade": "construction_remodel"
 },
 "66": {
 "agency": "Harris County",
 "closed": null,
 "title": "RFSQ Professional Architectural and/or Engineering Services to Provide Staff Augmentation Services for the Development and Implementation of Roads, Bridges, Drainage, Transportation, Parks, and Trails Projects for the Office of the County Engineer",
-"trade": "construction_paving"
+"trade": "it_professional"
 },
 "6620": {
 "agency": "City of McKinney",
 "closed": null,
 "title": "Erosion Control and Miscellaneous Drainage Repair",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "6621": {
 "agency": "City of McKinney",
 "closed": null,
 "title": "Golf Cart Rentals",
-"trade": null
+"trade": "supplies_equipment"
 },
 "6622": {
 "agency": "City of McKinney",
@@ -3623,7 +3623,7 @@
 "agency": "City of Dallas",
 "closed": null,
 "title": "Anhydrous Ammonia Maintenance and Inspection Services, Bulk Liquid Oxygen Maintenance",
-"trade": null
+"trade": "it_professional"
 },
 "6655": {
 "agency": "City of Austin",
@@ -3641,7 +3641,7 @@
 "agency": "City of Dallas",
 "closed": null,
 "title": "Purchase of PALS Ion Chromatography",
-"trade": "supplies_equipment"
+"trade": null
 },
 "67": {
 "agency": "Harris County",
@@ -3653,73 +3653,73 @@
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Catering Services for Austin District",
-"trade": null
+"trade": "supplies_equipment"
 },
 "6703": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Local Let Maintenance Contract, Dallas Co., Row Traffic Materials",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "6704": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Local Let Maintenance Contract, Dallas Co., Bridge Beam Repair",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "6705": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Local Let Maintenance Contract, Ellis Co., Crash Cushion Attenuator Repair",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "6706": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Local Let Maintenance Contract, Dallas Co., Bridge Beam Repair",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "6707": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Local Let Maintenance Contract, Kaufman Co., Reflectorized Pavement Markings & Markers",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "6708": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Local Let Maintenance Contract, Dallas Co., Row Traffic Materials",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "6709": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Local Let Maintenance Contract, Dallas Co., Row Traffic Materials",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "6710": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Local Let Maintenance Contract, Kaufman Co., Reflectorized Pavement Markings & Markers",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "6711": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Local Let Maintenance Contract, Navarro Co., Cable Barrier Repair",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "6712": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Local Let Maintenance Contract, Kaufman Co., Vegetation Management",
-"trade": "tree_vegetation"
+"trade": "grounds"
 },
 "6715": {
 "agency": "City of Lubbock",
 "closed": null,
 "title": "Roof Replacement for Fleet Maintenance Building",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "6718": {
 "agency": "Texas Department of Transportation",
@@ -3731,7 +3731,7 @@
 "agency": "Tx Dept Crim. Justice/inst Div",
 "closed": null,
 "title": "Jersey Knit",
-"trade": null
+"trade": "supplies_equipment"
 },
 "6725": {
 "agency": "Texas Department of Transportation",
@@ -3743,31 +3743,31 @@
 "agency": "Tx Dept Crim. Justice/inst Div",
 "closed": null,
 "title": "Cargo Gooseneck Trailer",
-"trade": null
+"trade": "supplies_equipment"
 },
 "6731": {
 "agency": "Texas Dept. Of Agriculture",
 "closed": null,
 "title": "Houston Livestock Show Rodeo GO TEXAN Popup Store",
-"trade": null
+"trade": "it_professional"
 },
 "6739": {
 "agency": "East Texas A&M",
 "closed": null,
 "title": "Mobile Kitchen - Food Trailer",
-"trade": null
+"trade": "supplies_equipment"
 },
 "6740": {
 "agency": "City of San Antonio",
 "closed": null,
 "title": "6100020030 Constituent and Legislative Management Solution",
-"trade": null
+"trade": "it_professional"
 },
 "68": {
 "agency": "Harris County",
 "closed": null,
 "title": "ITB - Wastewater Lab Reagents and Related Items for the Harris County Department of Public Health Services",
-"trade": null
+"trade": "construction_remodel"
 },
 "69": {
 "agency": "Harris County",
@@ -3797,19 +3797,19 @@
 "agency": "City of Dallas",
 "closed": null,
 "title": "Purchase of Bahama Beach Waterpark Swim Tubes - *223258",
-"trade": "supplies_equipment"
+"trade": null
 },
 "7195": {
 "agency": "City of Dallas",
 "closed": null,
 "title": "Purchase of Portable Lifeguard Chairs - *223265",
-"trade": "supplies_equipment"
+"trade": null
 },
 "7198": {
 "agency": "City of Dallas",
 "closed": null,
 "title": "Purchase of Case Management Solution",
-"trade": "supplies_equipment"
+"trade": null
 },
 "7199": {
 "agency": "City of Dallas",
@@ -3821,19 +3821,19 @@
 "agency": "Harris County",
 "closed": null,
 "title": "RFP - Storage Area Network (SAN), Network Attached Storage (NAS) and Object Storage Solution(s), Appliances and Related Items for the Harris County Toll Road Authority",
-"trade": "supplies_equipment"
+"trade": "it_professional"
 },
 "7268": {
 "agency": "Harris County",
 "closed": null,
 "title": "CSP - Burnett Bayland Park Phase 2 - 2024",
-"trade": null
+"trade": "construction_remodel"
 },
 "7272": {
 "agency": "Harris County",
 "closed": null,
 "title": "ITB - Manhole Frames, Grates, Rings, and Covers for Harris County Flood Control District",
-"trade": null
+"trade": "construction_remodel"
 },
 "7277": {
 "agency": "Harris County",
@@ -3863,19 +3863,19 @@
 "agency": "Harris County",
 "closed": null,
 "title": "ITB - Construction of the Huffman Cleveland Stormwater Detention Basin for Harris County Flood Control District",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "7286": {
 "agency": "Harris County",
 "closed": null,
 "title": "ITB - Drainage Improvement Phase 2 for Morningside Place for Harris County Flood Control District",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "7288": {
 "agency": "Fort Bend County - Parks - BONDS",
 "closed": null,
 "title": "Construction of Fort Bend Event Center",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "73": {
 "agency": "Harris County",
@@ -3887,7 +3887,7 @@
 "agency": "City of Round Rock - Utilities - Wastewater",
 "closed": null,
 "title": "Contractor Open House: Brushy Creek Regional Wastewater System East Plant 40MGD Expansion & Rehab",
-"trade": null
+"trade": "construction_remodel"
 },
 "7326": {
 "agency": "City of San Antonio - Parks",
@@ -3899,25 +3899,25 @@
 "agency": "Wharton County Junior College",
 "closed": null,
 "title": "WCJC-New Student Orientation Platform.",
-"trade": null
+"trade": "it_professional"
 },
 "7355": {
 "agency": "Parks & Wildlife Department",
 "closed": null,
 "title": "Historic Building Renovations at Caddo Lake State Park",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "7357": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Local Let Maintenance Contract, El Paso Co., Flexible Base",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "7358": {
 "agency": "Office Of The Attorney General",
 "closed": null,
 "title": "302-27-257666 FY27 Claims Management Platform CVSD-RFI",
-"trade": null
+"trade": "it_professional"
 },
 "7359": {
 "agency": "Texas A&M University System",
@@ -3935,49 +3935,49 @@
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Local Let Maintenance Contract, Bastrop Co., Limestone Rock Asphalt",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "7363": {
 "agency": "University Of Texas At Austin",
 "closed": null,
 "title": "Job Order Contracting Services (JOC) \u2013 IDIQ for Intercollegiate Athletics Facilities",
-"trade": null
+"trade": "construction_remodel"
 },
 "7365": {
 "agency": "University Of Texas System",
 "closed": null,
 "title": "University of Texas at Tyler HPR-BEP Renovation",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "7368": {
 "agency": "Texas A & M University",
 "closed": null,
 "title": "Athletics Training Facility CSP - Texas A&M Victoria",
-"trade": null
+"trade": "construction_remodel"
 },
 "7369": {
 "agency": "Health & Human Services Commission",
 "closed": null,
 "title": "Formal_Dental Services_El Paso SSLC",
-"trade": null
+"trade": "supplies_equipment"
 },
 "7372": {
 "agency": "Texas State University",
 "closed": null,
 "title": "ALERRT- Forklifts",
-"trade": null
+"trade": "supplies_equipment"
 },
 "7374": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Local Let Maintenance Contract, Karnes Co., Hot-mix Cold-laid",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "7375": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Local Let Maintenance Contract, San Patricio Co., Flexible Base",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "7376": {
 "agency": "Texas Department of Transportation",
@@ -3989,13 +3989,13 @@
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Local Let Maintenance Contract, Karnes Co., Flexible Base",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "7378": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Local Let Maintenance Contract, Childress Co., Tree Removal",
-"trade": "tree_vegetation"
+"trade": "grounds"
 },
 "7379": {
 "agency": "Texas A&M University System",
@@ -4007,19 +4007,19 @@
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Local Let Maintenance Contract, Cherokee Co., Culvert Repair",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "7385": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "New Waxahachie Area Engineer and Maintenance (AEM) Facility, Dallas District",
-"trade": null
+"trade": "it_professional"
 },
 "7386": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Local Let Maintenance Contract, Smith Co., Traffic Signal Maintenance",
-"trade": "construction_paving"
+"trade": "supplies_equipment"
 },
 "7390": {
 "agency": "Spring ISD",
@@ -4031,13 +4031,13 @@
 "agency": "Harris County",
 "closed": null,
 "title": "RFP - Housing Stabilization and Eviction Study for Harris County Housing and Community Development Department",
-"trade": null
+"trade": "it_professional"
 },
 "75": {
 "agency": "Harris County",
 "closed": null,
 "title": "RFP- Wrong-Way Detection Systems, Maintenance, Repair and Testing Services for the Harris County Toll Road Authority",
-"trade": null
+"trade": "supplies_equipment"
 },
 "76": {
 "agency": "Harris County",
@@ -4061,7 +4061,7 @@
 "agency": "City of Midland",
 "closed": null,
 "title": "27002335 FY 2027 Crack Fill Project",
-"trade": null
+"trade": "concrete_paving"
 },
 "764": {
 "agency": "City of Midland",
@@ -4073,7 +4073,7 @@
 "agency": "City of Frisco",
 "closed": null,
 "title": "Classification and Compensation Study - Non Step Plan Positions",
-"trade": null
+"trade": "it_professional"
 },
 "766": {
 "agency": "City of Frisco",
@@ -4091,7 +4091,7 @@
 "agency": "Harris County",
 "closed": null,
 "title": "ITB - Construction of the West Little York Stormwater Detention Basins for the Harris County Flood Control District (TWDB)",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "771": {
 "agency": "City of McKinney",
@@ -4103,19 +4103,19 @@
 "agency": "City of McKinney",
 "closed": null,
 "title": "CMAR - North McKinney Aquatics, Fitness and Recreation Center",
-"trade": null
+"trade": "construction_remodel"
 },
 "773": {
 "agency": "City of McKinney",
 "closed": null,
 "title": "Mechanical Engineering and HVAC Support Services",
-"trade": "mep"
+"trade": "it_professional"
 },
 "774": {
 "agency": "City of Brownsville",
 "closed": null,
 "title": "Term Contract for Street Milling and Overlay",
-"trade": null
+"trade": "concrete_paving"
 },
 "775": {
 "agency": "City of Brownsville",
@@ -4127,13 +4127,13 @@
 "agency": "City of Brownsville",
 "closed": null,
 "title": "Bus Shelter Project Phase II",
-"trade": null
+"trade": "supplies_equipment"
 },
 "777": {
 "agency": "City of Brownsville",
 "closed": null,
 "title": "Bus Shelter Project Phase III",
-"trade": null
+"trade": "supplies_equipment"
 },
 "778": {
 "agency": "City of Brownsville",
@@ -4145,13 +4145,13 @@
 "agency": "City of Brownsville",
 "closed": null,
 "title": "As-Needed Asbestos Consulting, Monitoring, and Abatement Services",
-"trade": "it_professional"
+"trade": "litter_debris"
 },
 "78": {
 "agency": "Harris County",
 "closed": null,
 "title": "ITB - Aerial Spraying Mosquito Control Services and Related Items for Harris County",
-"trade": null
+"trade": "janitorial"
 },
 "7836": {
 "agency": "Teacher Retirement System",
@@ -4163,7 +4163,7 @@
 "agency": "Harris County",
 "closed": null,
 "title": "RFP - Next-Generation Intranet Business Application for Harris County Constable Precinct 4",
-"trade": null
+"trade": "it_professional"
 },
 "7982": {
 "agency": "Office of the Chief Procurement Officer",
@@ -4175,7 +4175,7 @@
 "agency": "W40M Usa Hca",
 "closed": null,
 "title": "NCLEX Predictor and Remediation Examination",
-"trade": null
+"trade": "litter_debris"
 },
 "8": {
 "agency": "City of Dallas",
@@ -4187,13 +4187,13 @@
 "agency": "Harris County",
 "closed": null,
 "title": "RFP - Food Distribution Services for Harris County",
-"trade": null
+"trade": "supplies_equipment"
 },
 "81": {
 "agency": "Harris County",
 "closed": null,
 "title": "RSO - Sidewalk Repair at Location 13 of Wade Camp for Harris County Precinct 2",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "8195": {
 "agency": "FA9000 Af Naf Po",
@@ -4211,7 +4211,7 @@
 "agency": "Harris County",
 "closed": null,
 "title": "ITB - Asphalt Roadway Maintenance at Channelview for Harris County Precinct 3",
-"trade": "construction_paving"
+"trade": "concrete_paving"
 },
 "83": {
 "agency": "Harris County",
@@ -4223,19 +4223,19 @@
 "agency": "Network Contract Office 17",
 "closed": null,
 "title": "Mobile MRI Trailer and 2 MRI Technologists",
-"trade": null
+"trade": "supplies_equipment"
 },
 "8336": {
 "agency": "FA8053 773 Ess Pkj Mscc",
 "closed": null,
 "title": "Service to Replace a Commercial Roll-up Door",
-"trade": null
+"trade": "construction_remodel"
 },
 "84": {
 "agency": "Harris County",
 "closed": null,
 "title": "ITB - Construction of Hike and Bike Trail for Brays Bayou Trail at Scott Street for Harris County Precinct 1",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "85": {
 "agency": "Harris County",
@@ -4247,7 +4247,7 @@
 "agency": "Network Contract Office 17",
 "closed": null,
 "title": "Bldg. 2 and Bldg. 9 Roof Repairs",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "8598": {
 "agency": "Network Contract Office 17",
@@ -4277,7 +4277,7 @@
 "agency": "Harris County",
 "closed": null,
 "title": "RFP - Enterprise Resource Planning (ERP) Solution, Implementation and Support Services for Harris County",
-"trade": null
+"trade": "it_professional"
 },
 "88": {
 "agency": "Harris County",
@@ -4289,7 +4289,7 @@
 "agency": "Harris County",
 "closed": null,
 "title": "RFP - Job Order Contracting for Small and Large General Construction and Renovation Related Projects",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 },
 "9": {
 "agency": "City of Dallas",
@@ -4301,7 +4301,7 @@
 "agency": "Harris County",
 "closed": null,
 "title": "RFP - Hospital Gift Shop Retailer/concessionaire for Harris Health",
-"trade": null
+"trade": "supplies_equipment"
 },
 "9088": {
 "agency": "FA3016 502 Cons Cl",
@@ -4313,7 +4313,7 @@
 "agency": "Network Contract Office 17",
 "closed": null,
 "title": "Enterprise Mindset Coaching and Training - Brand Name or Equal",
-"trade": null
+"trade": "it_professional"
 },
 "91": {
 "agency": "Harris County",
@@ -4325,13 +4325,13 @@
 "agency": "Network Contract Office 17",
 "closed": null,
 "title": "Ga68 DOTATATE (NETSPOT) Radiopharmaceutical",
-"trade": null
+"trade": "it_professional"
 },
 "92": {
 "agency": "Harris County",
 "closed": null,
 "title": "RFP 26/0130  - Clinical Reference Testing Services",
-"trade": null
+"trade": "supplies_equipment"
 },
 "93": {
 "agency": "Harris County",
@@ -4343,7 +4343,7 @@
 "agency": "Harris County",
 "closed": null,
 "title": "RFSQ - Independent Technical Review Services for the Section 203 Feasibility Study and Integrated Environmental Impact Statement for the Harris County Flood Control District",
-"trade": null
+"trade": "it_professional"
 },
 "95": {
 "agency": "Harris County",
@@ -4355,7 +4355,7 @@
 "agency": "Harris County",
 "closed": null,
 "title": "CSP - West T.C. Jester Detention Basin for the Harris County Flood Control District CDBG-MIT/GLO (Estimated Budget $11,142,762)",
-"trade": null
+"trade": "construction_remodel"
 },
 "97": {
 "agency": "Harris County",
@@ -4379,6 +4379,6 @@
 "agency": "Harris County",
 "closed": null,
 "title": "RFQ - Construction Auditing, Prevailing Wage Compliance, and Program Oversight Services for Harris Health",
-"trade": "construction_paving"
+"trade": "construction_remodel"
 }
 }
