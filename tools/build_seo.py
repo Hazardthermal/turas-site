@@ -202,6 +202,8 @@ def page(path: str, title: str, desc: str, crumbs: list[tuple[str, str]], body: 
 {layout}{rest}
 </div></div>
 {FOOT}
+<script>window.goatcounter={{path:function(){{return location.pathname}}}}</script>
+<script data-goatcounter="https://turas.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>
 """
 
