@@ -346,3 +346,9 @@ dl.facts dt:last-of-type,dl.facts dd:last-of-type { border-bottom:0; }
 .bidsearch-n { margin:12px 0 4px; font-size:14px; color:var(--muted); }
 .bidsearch .bids { margin-top:6px; }
 .bidsearch-more { display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; justify-content:space-between; margin-top:12px; font-size:14px; color:var(--muted); }
+
+/* "Who it's for" (home page) */
+#who .svc p { margin:0; color:var(--muted); }
+.radio { margin-top:24px; background:#fff; border:1px solid var(--line); border-left:5px solid var(--gold); border-radius:16px; padding:26px 28px; box-shadow:var(--shadow-1); }
+.radio h3 { margin:0 0 8px; font-size:21px; }
+.radio p { margin:0 0 18px; max-width:760px; }
