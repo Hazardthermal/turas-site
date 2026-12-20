@@ -17,6 +17,24 @@
 "title": "Agenda Management Software",
 "trade": "it_professional"
 },
+"10093": {
+"agency": "Fort Bend ISD",
+"closed": null,
+"title": "27-028LB Instructional Resources",
+"trade": "supplies_equipment"
+},
+"10094": {
+"agency": "Fort Bend ISD",
+"closed": null,
+"title": "Water Treatment Services",
+"trade": "construction_remodel"
+},
+"10120": {
+"agency": "Fort Bend ISD",
+"closed": null,
+"title": "Nursing Service",
+"trade": "supplies_equipment"
+},
 "102": {
 "agency": "Williamson County",
 "closed": null,
@@ -46,6 +64,12 @@
 "closed": null,
 "title": "6100020022 Ac (supplemental) HVAC Pm & Repair Cityw",
 "trade": "mep"
+},
+"10616": {
+"agency": "Pbs Office of Leasing",
+"closed": null,
+"title": "Lease of Office Space within San Antonio, TX. Request for Lease Proposals (RLP) #26NAT02",
+"trade": "supplies_equipment"
 },
 "107": {
 "agency": "City of San Antonio - Capital Delivery Department",
