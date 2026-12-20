@@ -1,6 +1,6 @@
 # Turas
 
-> Turas (Turas Adventure) lists open Texas government bids, RFPs and RFQs from the state bid board (ESBD), TxDOT, universities and the larger city and county portals, and emails subscribers the new ones for their trade and area every Monday. 680 bids were open on December 19, 2026. The pages are rebuilt every morning.
+> Turas (Turas Adventure) lists open Texas government bids, RFPs and RFQs from the state bid board (ESBD), TxDOT, universities and the larger city and county portals, and emails subscribers the new ones for their trade and area every Monday. 680 bids were open on December 20, 2026. The pages are rebuilt every morning.
 
 Turas is a small Texas business. It is not a government agency and does not accept bids. The agency's own posting is always the authority, so check the official solicitation before bidding.
 
