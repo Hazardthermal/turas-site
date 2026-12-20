@@ -239,6 +239,7 @@ def side(trade: str | None = None) -> str:
     noun = TRADE_NOUN[trade] if trade else "your trade"
     return f"""<aside>
 <div class="box box-cta"><h3>Get these every Monday</h3><p>One email a week with the new Texas bids for {E(noun)}, from the state bid board and the big city and county portals. First month free, then $29 a month. Cancel any time.</p><a class="btn" href="/#join">Start your free month</a></div>
+<div class="box"><h3>Cheaper than a radio ad</h3><p>A week of radio spots can cost more than a year of Turas, and most of those calls are homeowners who are maybe thinking about it. Every buyer here already has the budget and a deadline.</p></div>
 <div class="box"><h3>Need help bidding?</h3><p>Found a bid but don't have time for the paperwork? We'll put the response together for you to review and sign.</p><a class="arrow" href="/bid-help/">See how it works</a></div>
 </aside>"""
 
