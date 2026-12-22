@@ -7,7 +7,7 @@
 },
 "10": {
 "agency": "City of Dallas",
-"closed": "2026-12-21T21:19:55.524709+00:00",
+"closed": null,
 "title": "Purchase of ENGINES AND PARTS, HELICOPTER - *222952",
 "trade": "supplies_equipment"
 },
@@ -91,7 +91,7 @@
 },
 "11": {
 "agency": "City of Dallas",
-"closed": "2026-12-21T21:19:55.524709+00:00",
+"closed": null,
 "title": "Purchase of DRIVES: HARD/FIXED DISK - *223018",
 "trade": null
 },
@@ -133,7 +133,7 @@
 },
 "12": {
 "agency": "City of Dallas",
-"closed": "2026-12-21T21:19:55.524709+00:00",
+"closed": null,
 "title": "Purchase of - Signs, Sign Materials, Sign Making Equipment, and Related Supplies - *223167",
 "trade": "supplies_equipment"
 },
@@ -155,6 +155,210 @@
 "title": "23-03949 Wilcox Avenue Area Drainage (2022 Bond)",
 "trade": "construction_paving"
 },
+"12140": {
+"agency": "City of Dallas",
+"closed": null,
+"title": "Purchase of - Water Supply, Groundwater, Sewage Treatment, and Related EQU*222566",
+"trade": "litter_debris"
+},
+"12142": {
+"agency": "City of Dallas",
+"closed": null,
+"title": "Purchase of Purchase of Smoke Detectors *222989",
+"trade": null
+},
+"12144": {
+"agency": "City of Dallas",
+"closed": null,
+"title": "Water Dispensers and Related Services - *222577",
+"trade": null
+},
+"12145": {
+"agency": "City of Dallas",
+"closed": null,
+"title": "Purchase of Forensic Flare alternative light sources (ALS) and Forensic Flare 4-Light ALS kit *222927",
+"trade": null
+},
+"12146": {
+"agency": "City of Dallas",
+"closed": null,
+"title": "Purchase of - POLICE EQUIPMENT AND SUPPLIES -",
+"trade": "supplies_equipment"
+},
+"12148": {
+"agency": "City of Dallas",
+"closed": null,
+"title": "Purchase of Tuttnaur Autoclave *223159",
+"trade": null
+},
+"12268": {
+"agency": "City of San Antonio - PWD",
+"closed": null,
+"title": "23-04232-08 2027 Task Order Contract for Pavement Preservation Package 8 - Flatwork",
+"trade": "concrete_paving"
+},
+"12269": {
+"agency": "City of San Antonio - Capital Delivery Department",
+"closed": null,
+"title": "23-03947 Valley Hi Area Drainage - Medina Base Phase (2022 Bond)",
+"trade": "concrete_paving"
+},
+"12270": {
+"agency": "City of San Antonio - Aviation",
+"closed": null,
+"title": "6100019608 Common Use Passenger Processing System for SAT",
+"trade": "supplies_equipment"
+},
+"12289": {
+"agency": "City of Austin",
+"closed": null,
+"title": "IFB 1100 CPG1007 - Substation Signs",
+"trade": "mep"
+},
+"12299": {
+"agency": "Texas A&M AgriLife Research",
+"closed": null,
+"title": "Animal Reproductive Biotechnology Center (ARBC) South Pasture Improvements",
+"trade": "construction_remodel"
+},
+"12305": {
+"agency": "University Of Texas At Austin",
+"closed": null,
+"title": "Continuing Education Professional Development Programs and Services: Tech Program",
+"trade": "it_professional"
+},
+"12307": {
+"agency": "City of San Antonio",
+"closed": null,
+"title": "2027 Task Order Contract for Pavement Preservation Package 8 - Flatwork",
+"trade": "concrete_paving"
+},
+"12310": {
+"agency": "Texas Workforce Commission",
+"closed": null,
+"title": "Child Care Workforce Strategic Plan",
+"trade": "it_professional"
+},
+"12323": {
+"agency": "City of San Antonio",
+"closed": null,
+"title": "Valley Hi Area Drainage \u2013 Medina Base Phase 1 (Medina Base Road to New Valley Hi Drive) 2022 Bond",
+"trade": "concrete_paving"
+},
+"12333": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, Marion Co., Mowing Highway Right of Way",
+"trade": "grounds"
+},
+"12334": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, Morris Co., Mowing Highway Right of Way",
+"trade": "grounds"
+},
+"12335": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, Bowie Co., Mowing Highway Right of Way",
+"trade": "grounds"
+},
+"12336": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, Titus Co., Mowing Highway Right of Way",
+"trade": "grounds"
+},
+"12337": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, Panola Co., Mowing Highway Right of Way",
+"trade": "grounds"
+},
+"12338": {
+"agency": "Tx Dept Of Housing / Community Affairs",
+"closed": null,
+"title": "Comprehensive Energy Assistance Program (CEAP) Implementation Request for Information",
+"trade": "it_professional"
+},
+"12339": {
+"agency": "San Jacinto College District",
+"closed": null,
+"title": "CSP #27-06 Baseball & Softball Fields Artificial Turf Conversion",
+"trade": "grounds"
+},
+"12340": {
+"agency": "City of San Antonio",
+"closed": null,
+"title": "Common Use Passenger Processing System for San Antonio International Airport",
+"trade": "supplies_equipment"
+},
+"12344": {
+"agency": "Texas Facilities Commission",
+"closed": null,
+"title": "RFP for Emergency and Hazardous Material Equipment Inspection Services",
+"trade": "litter_debris"
+},
+"12347": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, San Augustine Co., Metal Beam Guard Fence Repair",
+"trade": "construction_remodel"
+},
+"12348": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, Angelina Co., Tree Trimming and Brush Removal",
+"trade": "grounds"
+},
+"12357": {
+"agency": "City of Lubbock",
+"closed": null,
+"title": "Solid Waste Transfer Station",
+"trade": "litter_debris"
+},
+"12362": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, Kimble Co., Asphalt Pavement Repair",
+"trade": "concrete_paving"
+},
+"12363": {
+"agency": "City of Lubbock",
+"closed": null,
+"title": "Digital Orthophotography Project 2027",
+"trade": "construction_remodel"
+},
+"12364": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, Kimble Co., Sweeping and Debris Removal",
+"trade": "litter_debris"
+},
+"12365": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, Runnels Co., Aggregate",
+"trade": "supplies_equipment"
+},
+"12366": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, Brown Co., Paint and Beads",
+"trade": "concrete_paving"
+},
+"12367": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, Tom Green Co., Tree Trimming and Brush Removal",
+"trade": "grounds"
+},
+"12368": {
+"agency": "City of San Antonio",
+"closed": null,
+"title": "Development, Management & Operations of a Cricket Ground at Stinson Park",
+"trade": "it_professional"
+},
 "124": {
 "agency": "City of San Antonio - Finance",
 "closed": "2026-12-18T17:55:01.516875+00:00",
@@ -163,15 +367,21 @@
 },
 "126": {
 "agency": "City of San Antonio - Capital Delivery Department",
-"closed": null,
+"closed": "2026-12-22T15:13:40.686871+00:00",
 "title": "23-03866 Braun Road Sidewalks (Finesilver to Alisa Brooke) Phase 2 and 3",
 "trade": "concrete_paving"
 },
 "127": {
 "agency": "City of San Antonio - Capital Delivery Department",
-"closed": null,
+"closed": "2026-12-22T15:13:40.686871+00:00",
 "title": "23-03871 Classen Rd (Classen Spur to Corian Springs Dr) (2022 Bond)",
 "trade": null
+},
+"12787": {
+"agency": "Dept Of State Health Services",
+"closed": null,
+"title": "Refrigerators and Freezers Annual Preventative Maintenance-DSHS Lab",
+"trade": "mep"
 },
 "128": {
 "agency": "City of Austin",
@@ -221,6 +431,12 @@
 "title": "IFB 5000 MLJ1051 - Citywide Plumbing Services",
 "trade": "mep"
 },
+"13454": {
+"agency": "W6QM Micc-ft Knox",
+"closed": null,
+"title": "Notice of Intent to Sole Source - B.A.S.S. Events, LLC - Bassmaster Open 2027 Events Entry Fees",
+"trade": "supplies_equipment"
+},
 "135": {
 "agency": "City of Austin",
 "closed": null,
@@ -245,6 +461,24 @@
 "title": "IFB 8600 MAS1015 - Golf green topdressing silica sand",
 "trade": "supplies_equipment"
 },
+"13827": {
+"agency": "Network Contract Office 17",
+"closed": null,
+"title": "Vcb Linen Laundering Service",
+"trade": "supplies_equipment"
+},
+"13839": {
+"agency": "Dla Land Warren",
+"closed": null,
+"title": "Motor Hydraulic",
+"trade": null
+},
+"13843": {
+"agency": "Pantexas Deterrence, Llc - Doe Contractor",
+"closed": null,
+"title": "Material Staging Capability (MSC) A&E Services  \tExpression of Interest - Qualifications-Based Selection (QBS)",
+"trade": null
+},
 "139": {
 "agency": "City of Austin",
 "closed": null,
@@ -268,6 +502,12 @@
 "closed": null,
 "title": "RFP 8600 MZJ3010 - Austin Tennis Center Management Services",
 "trade": "it_professional"
+},
+"14118": {
+"agency": "Network Contract Office 16",
+"closed": null,
+"title": "Beaumont Janitorial",
+"trade": "janitorial"
 },
 "142": {
 "agency": "City of Austin",
@@ -1095,7 +1335,7 @@
 },
 "270": {
 "agency": "Texas A&M AgriLife Research",
-"closed": null,
+"closed": "2026-12-22T15:13:40.686871+00:00",
 "title": "HPLC System",
 "trade": "supplies_equipment"
 },
@@ -1341,7 +1581,7 @@
 },
 "3059": {
 "agency": "Ocp Service and Supply Div",
-"closed": null,
+"closed": "2026-12-22T15:13:40.686871+00:00",
 "title": "Repair Cotton Stripper on John Deere 7460",
 "trade": null
 },
@@ -3807,7 +4047,7 @@
 },
 "70": {
 "agency": "Harris County",
-"closed": "2026-12-21T21:19:55.524709+00:00",
+"closed": null,
 "title": "ITB - Spreader Replacement for De-Icing/Anti-Icing Material and Related Items for the Harris County Toll Road Authority",
 "trade": "supplies_equipment"
 },
@@ -4059,7 +4299,7 @@
 },
 "75": {
 "agency": "Harris County",
-"closed": "2026-12-21T21:19:55.524709+00:00",
+"closed": null,
 "title": "RFP- Wrong-Way Detection Systems, Maintenance, Repair and Testing Services for the Harris County Toll Road Authority",
 "trade": "supplies_equipment"
 },
