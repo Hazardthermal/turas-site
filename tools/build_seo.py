@@ -144,7 +144,7 @@ E = html.escape
 # Styles live in /assets/site.css (shared with the home page). The top bar and footer below match index.html.
 LOGO = ('<a class="logo" href="/" aria-label="Turas home"><svg width="30" height="20" viewBox="0 0 30 20" aria-hidden="true">'
         '<path d="M3 17 15 5l12 12" fill="none" stroke="#F2A900" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>TURAS</a>')
-NAV_LINKS = '<a href="/texas/">Texas bids</a><a href="/bid-help/">Bid help</a><a href="/app/">Subscriber login</a>'
+NAV_LINKS = '<a href="/texas/">Texas bids</a><a href="/bid-help/">Bid help</a><a href="/post-a-job/">Post a job</a><a href="/app/">Subscriber login</a>'
 HEAD = """<meta name="theme-color" content="#0b2239"><link rel="icon" href="/assets/favicon.png"><link rel="apple-touch-icon" href="/assets/icon-192.png">
 <link rel="preload" href="/assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css">"""
 TOP = f"""<header class="nav"><div class="wrap nav-in">{LOGO}<nav class="nav-links" aria-label="Main">{NAV_LINKS}</nav><a class="btn btn-sm" href="/#join">First month free</a>
@@ -157,7 +157,7 @@ FOOT_TRADES = " · ".join(f'<a href="/texas/{s}/">{n}</a>' for s, n in [
     ("concrete-paving-masonry", "Concrete, paving and masonry"), ("hvac-plumbing-electrical", "HVAC, plumbing, electrical"),
     ("janitorial", "Janitorial"), ("litter-hauling", "Litter and hauling"),
     ("supplies-equipment", "Supplies"), ("it-professional-services", "IT and professional services")])
-FOOT = f"""<footer class="foot"><div class="wrap"><div class="foot-top">{LOGO}<div class="foot-links"><a href="/">Home</a><a href="/texas/">All Texas bids</a><a href="/bid-help/">Bid help</a><a href="/app/">Subscriber login</a><a href="mailto:digest@turasadventure.com">digest@turasadventure.com</a></div></div>
+FOOT = f"""<footer class="foot"><div class="wrap"><div class="foot-top">{LOGO}<div class="foot-links"><a href="/">Home</a><a href="/texas/">All Texas bids</a><a href="/bid-help/">Bid help</a><a href="/post-a-job/">Post a job</a><a href="/app/">Subscriber login</a><a href="mailto:digest@turasadventure.com">digest@turasadventure.com</a></div></div>
 <p class="foot-trades">Texas bids by trade: {FOOT_TRADES}</p>
 <p class="foot-ask">Please provide feedback and new ideas at <a href="mailto:turassupport@turasadventure.com">turassupport@turasadventure.com</a></p>
 <div class="foot-legal"><div>Turas, Austin, Texas. Bid details come from the agencies' own public postings and can change. Always check the official solicitation before you bid.</div></div></div></footer>"""
@@ -288,6 +288,7 @@ Feedback and questions: turassupport@turasadventure.com
 - [Home]({BASE}/): what Turas does, prices and signup
 - [All open Texas bids]({BASE}/texas/): by trade, area, city, county and agency
 - [Bid help]({BASE}/bid-help/): done-for-you bid responses, HUB plans and capability statements
+- [Post a job]({BASE}/post-a-job/): free for anyone in Texas who needs work done; contractors signed up with Turas see it
 - [Sample Monday digest]({BASE}/sample.html): what the weekly email looks like
 - [Sample Early Warning report]({BASE}/early-warning-sample.html): contracts coming up for rebid
 
@@ -541,7 +542,7 @@ def build(bids: list[dict], out: pathlib.Path, now: datetime) -> dict:
 
     # sitemap and robots
     # The home page changes every day (open-bid count); the hand-written pages carry their own date.
-    static = [("/", 10, lastmod), ("/bid-help/", 8, STATIC_MOD), ("/sample.html", 5, STATIC_MOD),
+    static = [("/", 10, lastmod), ("/bid-help/", 8, STATIC_MOD), ("/post-a-job/", 8, "2026-12-22"), ("/sample.html", 5, STATIC_MOD),
               ("/early-warning-sample.html", 4, STATIC_MOD)]
     urls = "\n".join(f"<url><loc>{BASE}{p}</loc><lastmod>{mod}</lastmod><priority>{pri / 10:.1f}</priority></url>"
                      for p, pri, mod in static + sorted(pages, key=lambda x: (-x[1], x[0])))

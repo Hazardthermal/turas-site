@@ -12,7 +12,7 @@ html { -webkit-text-size-adjust:100%; }
 body { margin:0; font-family:var(--font); color:var(--ink);
   background:var(--bg); line-height:1.45; font-size:16px; -webkit-font-smoothing:antialiased; }
 h1, h2, h3 { letter-spacing:-.015em; }
-button, input, select { font-family:inherit; }
+button, input, select, textarea { font-family:inherit; }
 a { color:var(--navy); }
 [hidden] { display:none !important; }
 .muted { color:var(--muted); }
@@ -33,14 +33,14 @@ a { color:var(--navy); }
 .login h1 { margin:0 0 6px; font-size:24px; font-weight:800; }
 label { display:block; font-weight:600; margin:14px 0 6px; font-size:14px; }
 /* Text boxes and drop-downs share one height. Safari draws its own (smaller) drop-downs and search boxes unless told not to. */
-input[type=text], input[type=email], input[type=search], input:not([type]), select {
+input[type=text], input[type=email], input[type=search], input[type=tel], input[type=date], input:not([type]), select {
   width:100%; height:46px; padding:0 12px; border:1px solid #C9D1DC; border-radius:8px; font-size:16px; line-height:normal;
   background-color:#fff; color:var(--ink); -webkit-appearance:none; appearance:none; margin:0; }
 input[type=search]::-webkit-search-decoration { -webkit-appearance:none; }
 select { padding-right:36px; text-overflow:ellipsis; cursor:pointer;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5' fill='none' stroke='%235b6675' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat:no-repeat; background-position:right 13px center; background-size:12px 8px; }
-input:focus, select:focus { outline:0; border-color:var(--navy); box-shadow:0 0 0 3px rgba(31,78,121,.18); }
+input:focus, select:focus, textarea:focus { outline:0; border-color:var(--navy); box-shadow:0 0 0 3px rgba(31,78,121,.18); }
 .btn { display:inline-block; background:var(--gold); color:var(--ink); font-weight:700; padding:12px 18px; border-radius:10px;
   text-decoration:none; border:0; font-size:16px; cursor:pointer; margin-top:16px;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 1px 2px rgba(11,34,57,.2); transition:background .12s,box-shadow .12s; }
@@ -252,3 +252,23 @@ input[type=radio] { width:18px; height:18px; margin-top:3px; }
   .mapcard-top p { font-size:14px; }
   .map-hint { display:none; }
 }
+
+/* ---- Jobs people post (portal Jobs tab and /app/post/) ---- */
+textarea { width:100%; padding:11px 12px; border:1px solid #C9D1DC; border-radius:8px; font-size:16px; line-height:1.45; background:#fff; color:var(--ink);
+  resize:vertical; display:block; }
+.jobform { max-width:760px; }
+.jobform .next { margin-top:30px; padding-top:22px; border-top:1px solid var(--line); }
+.jobform .linkbtn { margin-left:14px; }
+.jobform input:disabled { background:#EEF2F7; color:var(--muted); }
+.jobform p.small { margin:6px 0 0; }
+.jobacts { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.jobtext { margin:8px 0 6px; white-space:pre-line; overflow-wrap:anywhere; max-width:68ch; }
+.jobfacts { margin:0 0 4px; font-size:14px; }
+.jobfacts b { font-weight:600; }
+.item > div { min-width:0; }
+.item h3 { overflow-wrap:anywhere; }
+.jobwho { font-size:14px; white-space:normal; max-width:230px; overflow-wrap:anywhere; }
+.jobwho b { display:block; }
+.filters.jobs { grid-template-columns:2fr 1.3fr 1.3fr; }
+@media (max-width:860px) { .filters.jobs { grid-template-columns:1fr 1fr; } }
+@media (max-width:560px) { .jobwho { max-width:none; } }
