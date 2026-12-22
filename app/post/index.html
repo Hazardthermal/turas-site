@@ -18,12 +18,21 @@
 <main id="login" class="login" hidden>
   <div class="login-card">
     <img src="../logo.png" alt="Turas" class="login-logo" width="72" height="72">
-    <h1>Post a job for free</h1>
-    <p class="muted">Enter your email and we'll send you a sign-in link. No password and no card. Use the same email next time to change your posts.</p>
+    <h1 id="login-h">Create a free account</h1>
+    <p class="muted" id="login-p"></p>
     <form id="login-form" autocomplete="on">
+      <div id="new-fields">
+        <label for="login-name">Your name</label>
+        <input id="login-name" type="text" name="name" maxlength="100" autocomplete="name">
+        <label for="login-company">Company or organization (optional)</label>
+        <input id="login-company" type="text" name="organization" maxlength="120" autocomplete="organization">
+        <label for="login-phone">Phone (optional)</label>
+        <input id="login-phone" type="tel" name="tel" maxlength="40" autocomplete="tel">
+      </div>
       <label for="login-email">Email</label>
       <input id="login-email" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="you@example.com">
-      <button class="btn" type="submit">Email me a sign-in link</button>
+      <button class="btn" type="submit" id="login-go">Create my account</button>
+      <p class="small" id="login-swap"></p>
     </form>
     <form id="code-form" hidden>
       <p class="ok-note" id="sent-note"></p>
@@ -43,6 +52,7 @@
     <nav class="tabs" aria-label="Sections">
       <a href="#jobs" data-tab="jobs">Your jobs</a>
       <a href="#new" data-tab="new">Post a job</a>
+      <a href="#account" data-tab="account">Account</a>
       <a href="/app/" id="to-portal" hidden>Bids</a>
     </nav>
     <button class="signout" id="signout" type="button">Sign out</button>

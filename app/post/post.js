@@ -16,8 +16,19 @@ function toast(msg) {
   clearTimeout(toast.t); toast.t = setTimeout(() => (t.hidden = true), 4000);
 }
 
-const S = { session: null, jobs: [], editing: null };
+const S = { session: null, jobs: [] };
 const email = () => S.session?.user?.email || "";
+// Contact details saved on the account (Supabase user metadata). They fill in each new job.
+const profile = () => {
+  const m = S.session?.user?.user_metadata || {}, last = S.jobs[0] || {};
+  return m.contact_name ? { contact_name: m.contact_name, contact_company: m.contact_company || "", contact_phone: m.contact_phone || "" }
+    : { contact_name: last.contact_name || "", contact_company: last.contact_company || "", contact_phone: last.contact_phone || "" };
+};
+async function saveProfile(p) {
+  const { data, error } = await sb.auth.updateUser({ data: p });
+  if (error) throw error;
+  if (S.session && data.user) S.session = { ...S.session, user: data.user };
+}
 
 // Trades and places come from the same list the portal and the Monday email use.
 let TAX = null;
@@ -39,24 +50,41 @@ const tradeOptions = (sel) => [...TAX.groups].map(([g, keys]) => `<optgroup labe
   `<option value="${esc(k)}"${k === sel ? " selected" : ""}>${esc(TAX.cats[k])}</option>`).join("")}</optgroup>`).join("")
   + `<option value="other"${sel === "other" ? " selected" : ""}>Something else</option>`;
 
-// ---------- sign in ----------
+// ---------- create an account or sign in ----------
+// Both send the same emailed link. Creating an account also takes the contact details that go on each job.
+let creating = true;
+function setMode(create) {
+  creating = create;
+  $("#new-fields").hidden = !create;
+  $("#login-h").textContent = create ? "Create a free account" : "Sign in to your jobs";
+  $("#login-p").textContent = create
+    ? "Post jobs and manage all of them in one place. No card and no password: we email you a link to sign in."
+    : "Enter the email on your account. We'll send you a sign-in link, no password needed.";
+  $("#login-go").textContent = create ? "Create my account" : "Email me a sign-in link";
+  $("#login-swap").innerHTML = create ? 'Already have an account? <button type="button" class="linkbtn">Sign in</button>'
+    : 'New here? <button type="button" class="linkbtn">Create a free account</button>';
+}
+$("#login-swap").addEventListener("click", (e) => { if (e.target.closest("button")) { $("#login-err").textContent = ""; setMode(!creating); } });
 function showLogin(err) {
   $("#boot").hidden = true; $("#app").hidden = true; $("#login").hidden = false;
-  $("#login-form").hidden = false; $("#code-form").hidden = true;
+  $("#login-form").hidden = false; $("#code-form").hidden = true; setMode(creating);
   $("#login-err").textContent = err || "";
 }
 $("#login-form").addEventListener("submit", async (e) => {
   e.preventDefault();
-  const btn = $("#login-form button"), addr = $("#login-email").value.trim().toLowerCase();
+  const btn = $("#login-go"), addr = $("#login-email").value.trim().toLowerCase();
+  const name = $("#login-name").value.trim();
+  if (creating && name.length < 2) { $("#login-err").textContent = "Add your name so contractors know who to ask for."; $("#login-name").focus(); return; }
   btn.disabled = true; $("#login-err").textContent = "";
-  const { error } = await sb.auth.signInWithOtp({ email: addr, options: { emailRedirectTo: location.origin + location.pathname, shouldCreateUser: true } });
+  const { error } = await sb.auth.signInWithOtp({ email: addr, options: { emailRedirectTo: location.origin + location.pathname, shouldCreateUser: true,
+    ...(creating ? { data: { contact_name: name, contact_company: $("#login-company").value.trim(), contact_phone: $("#login-phone").value.trim() } } : {}) } });
   btn.disabled = false;
   if (error) {
     $("#login-err").textContent = /rate|seconds/i.test(error.message)
       ? "Please wait a minute before asking for another link." : "We couldn't send the email. Check the address and try again.";
     return;
   }
-  $("#sent-note").textContent = `Check ${addr} for your sign-in link. It can take a minute; check spam too.`;
+  $("#sent-note").textContent = `${creating ? "Almost done. " : ""}Check ${addr} for your sign-in link. It can take a minute; check spam too.`;
   $("#login-form").hidden = true; $("#code-form").hidden = false; $("#login-code").focus();
 });
 $("#code-form").addEventListener("submit", async (e) => {
@@ -65,7 +93,7 @@ $("#code-form").addEventListener("submit", async (e) => {
   const { error } = await sb.auth.verifyOtp({ email: $("#login-email").value.trim().toLowerCase(), token: $("#login-code").value.trim(), type: "email" });
   if (error) $("#login-err").textContent = "That code didn't work. It may have expired; ask for a new link.";
 });
-$("#login-back").addEventListener("click", () => showLogin());
+$("#login-back").addEventListener("click", () => showLogin());   // keeps whatever was typed
 $("#signout").addEventListener("click", async () => { await sb.auth.signOut(); });
 
 // ---------- pages ----------
@@ -88,10 +116,13 @@ function route() {
   if (!S.session || !TAX) return;
   const [tab, id] = location.hash.replace(/^#/, "").split("/");
   window.scrollTo(0, 0);
-  const job = tab === "edit" && S.jobs.find((j) => String(j.id) === id && j.status !== "removed");
-  const page = job ? "edit" : tab === "new" || (!tab && !S.jobs.length) ? "new" : "jobs";     // first visit goes straight to the form
+  const job = (tab === "edit" || tab === "copy") && S.jobs.find((j) => String(j.id) === id && j.status !== "removed");
+  const start = !tab || tab === "create" || tab === "signin";
+  const page = job ? tab : tab === "account" ? "account" : tab === "new" || (start && !S.jobs.length) ? "new" : "jobs";     // first visit goes straight to the form
   document.querySelectorAll(".tabs [data-tab]").forEach((a) => a.classList.toggle("on", a.dataset.tab === page));
-  if (page === "jobs") viewJobs($("#view")); else viewForm($("#view"), job || null);
+  if (page === "jobs") viewJobs($("#view"));
+  else if (page === "account") viewAccount($("#view"));
+  else viewForm($("#view"), page === "edit" ? job : null, page === "copy" ? job : null);
 }
 window.addEventListener("hashchange", route);
 
@@ -102,11 +133,19 @@ function stateOf(j) {
   if (j.status === "closed") return ["Taken down", "off"];
   return isUp(j) ? ["Showing to contractors", "on"] : ["Ended", "off"];
 }
+let show = "all";                                     // which jobs the list shows
+const kindOf = (j) => (isUp(j) ? "up" : j.status === "filled" ? "filled" : "ended");
 function viewJobs(el) {
+  const n = { all: S.jobs.length, up: 0, filled: 0, ended: 0 };
+  S.jobs.forEach((j) => n[kindOf(j)]++);
+  if (!n[show]) show = "all";
+  const list = S.jobs.filter((j) => show === "all" || kindOf(j) === show);
   el.innerHTML = `
     <div class="head"><div><h1>Your jobs</h1><p class="muted small">Signed in as ${esc(email())}</p></div>
       <a class="btn small" href="#new">Post a job</a></div>
-    ${S.jobs.length ? `<div class="list">${S.jobs.map((j) => {
+    ${S.jobs.length > 1 ? `<div class="chiprow jobtabs">${[["all", "All"], ["up", "Showing"], ["filled", "Filled"], ["ended", "Ended"]].filter(([k]) => n[k]).map(([k, t]) =>
+      `<button type="button" class="tchip${show === k ? " on" : ""}" aria-pressed="${show === k}" data-show="${k}">${t} (${n[k]})</button>`).join("")}</div>` : ""}
+    ${S.jobs.length ? `<div class="list">${list.map((j) => {
       const [label, cls] = stateOf(j);
       return `<article class="item"><div>
         <h3>${esc(j.title)}</h3>
@@ -115,10 +154,12 @@ function viewJobs(el) {
         ${j.status === "removed" ? `<p class="small muted">Questions? Email <a href="mailto:turassupport@turasadventure.com">turassupport@turasadventure.com</a>.</p>` : `
         <div class="jobacts"><a class="btn small ghost" href="#edit/${j.id}">${isUp(j) ? "Edit" : "Edit and post again"}</a>
           ${isUp(j) ? `<button class="btn small ghost" type="button" data-end="filled" data-id="${j.id}">Mark as filled</button>
-          <button class="btn small ghost danger" type="button" data-end="closed" data-id="${j.id}">Take it down</button>` : ""}</div>`}
+          <button class="btn small ghost danger" type="button" data-end="closed" data-id="${j.id}">Take it down</button>` : ""}
+          <a class="btn small ghost" href="#copy/${j.id}">Post a similar job</a></div>`}
       </div><div class="side"><span class="status ${cls}">${label}</span></div></article>`;
     }).join("")}</div>`
     : `<div class="empty">You haven't posted anything yet.<br><a class="btn" href="#new">Post your first job</a></div>`}`;
+  el.querySelectorAll("[data-show]").forEach((b) => b.addEventListener("click", () => { show = b.dataset.show; viewJobs(el); }));
   el.querySelectorAll("[data-end]").forEach((b) => b.addEventListener("click", async () => {
     b.disabled = true;
     const { error } = await sb.rpc("job_end", { p_id: Number(b.dataset.id), p_status: b.dataset.end });
@@ -129,9 +170,9 @@ function viewJobs(el) {
   }));
 }
 
-function viewForm(el, job) {
-  const last = S.jobs[0] || {};                       // carry the contact details over from the latest post
-  const v = job || { trades: [], contact_name: last.contact_name, contact_company: last.contact_company, contact_phone: last.contact_phone };
+// job = the one being changed; from = one to copy into a new post
+function viewForm(el, job, from) {
+  const v = job || { trades: [], ...from, ...profile() };
   const closes = job && isUp(job) ? job.closes_on : dayCT(30);
   el.innerHTML = `
     <div class="head"><div><h1>${job ? "Edit your job" : "Post a job"}</h1>
@@ -198,11 +239,52 @@ function viewForm(el, job) {
     }
     await loadJobs().catch(() => {});
     toast(job ? "Saved. Contractors see the new version." : "Your job is up. Contractors can see it now.");
+    show = "all";
+    if (!S.session?.user?.user_metadata?.contact_name)      // signed in without the create-account step: keep these for next time
+      saveProfile({ contact_name: val("j-name"), contact_company: val("j-company"), contact_phone: val("j-phone") }).catch(() => {});
     if (location.hash === "#jobs") route(); else location.hash = "#jobs";
   });
 }
 
+// ---------- account ----------
+function viewAccount(el) {
+  const p = profile(), up = S.jobs.filter(isUp);
+  el.innerHTML = `
+    <div class="head"><div><h1>Your account</h1><p class="muted small">Signed in as ${esc(email())}. Posting jobs is free.</p></div></div>
+    <form class="section jobform" id="af" novalidate>
+      <h2>Contact details</h2>
+      <p class="small muted">These fill in each new job you post, so contractors know who to reach.</p>
+      <div class="row2">
+        <div><label for="a-name">Your name</label><input id="a-name" type="text" maxlength="100" autocomplete="name" value="${esc(p.contact_name)}"></div>
+        <div><label for="a-company">Company or organization (optional)</label><input id="a-company" type="text" maxlength="120" autocomplete="organization" value="${esc(p.contact_company)}"></div>
+        <div><label for="a-phone">Phone (optional)</label><input id="a-phone" type="tel" maxlength="40" autocomplete="tel" value="${esc(p.contact_phone)}"></div>
+      </div>
+      ${up.length ? `<div class="checks" style="grid-template-columns:1fr;margin-top:14px"><label><input type="checkbox" id="a-all" checked> Also change ${up.length === 1 ? "the job" : `the ${up.length} jobs`} I have showing now</label></div>` : ""}
+      <p class="err" id="a-err" role="alert"></p>
+      <button class="btn" type="submit">Save details</button>
+    </form>
+    <p class="small muted">To close your account, or move it to another email, write to <a href="mailto:turassupport@turasadventure.com">turassupport@turasadventure.com</a>.</p>`;
+  $("#af").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const d = { contact_name: $("#a-name").value.trim(), contact_company: $("#a-company").value.trim(), contact_phone: $("#a-phone").value.trim() };
+    if (d.contact_name.length < 2) { $("#a-err").textContent = "Add your name so contractors know who to ask for."; $("#a-name").focus(); return; }
+    $("#a-err").textContent = "";
+    const btn = $("#af button[type=submit]"), all = $("#a-all")?.checked; btn.disabled = true;
+    try {
+      await saveProfile(d);
+      if (all) for (const j of up) {
+        const { error } = await sb.rpc("job_save", { p_id: j.id, p: { ...j, ...d } });
+        if (error) throw error;
+      }
+      await loadJobs();
+      toast(all ? "Saved, and your open jobs are updated." : "Saved.");
+      route();
+    } catch (err) { console.error(err); btn.disabled = false; $("#a-err").textContent = "Couldn't save everything. Please try again."; }
+  });
+}
+
 // ---------- start ----------
+if (location.hash === "#signin") creating = false;
 const hashErr = new URLSearchParams(location.hash.slice(1)).get("error_description");
 sb.auth.onAuthStateChange((event, session) => {
   const had = !!S.session;
@@ -211,4 +293,5 @@ sb.auth.onAuthStateChange((event, session) => {
   if (!session && event === "SIGNED_OUT") { S.jobs = []; $("#view").innerHTML = ""; showLogin(); }
 });
 const { data: { session } } = await sb.auth.getSession();
+if (hashErr) creating = false;
 if (!session) showLogin(hashErr ? "That sign-in link has expired or was already used. Ask for a new one below." : "");
