@@ -261,6 +261,8 @@ textarea { width:100%; padding:11px 12px; border:1px solid #C9D1DC; border-radiu
 .jobform .linkbtn { margin-left:14px; }
 .jobform input:disabled { background:#EEF2F7; color:var(--muted); }
 .jobform p.small { margin:6px 0 0; }
+.jobtabs { margin:0 0 12px; }
+#login-swap { margin:12px 0 0; } #login-swap .linkbtn { padding:0; font-size:13px; }
 .jobacts { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
 .jobtext { margin:8px 0 6px; white-space:pre-line; overflow-wrap:anywhere; max-width:68ch; }
 .jobfacts { margin:0 0 4px; font-size:14px; }
