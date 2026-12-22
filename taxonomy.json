@@ -2322,507 +2322,608 @@
   {
    "key": "abilene",
    "label": "Abilene",
-   "region": "northwest"
+   "region": "northwest",
+   "county": "taylor"
   },
   {
    "key": "allen",
    "label": "Allen",
-   "region": "metroplex"
+   "region": "metroplex",
+   "county": "collin"
   },
   {
    "key": "alpine",
    "label": "Alpine",
-   "region": "upper_rio_grande"
+   "region": "upper_rio_grande",
+   "county": "brewster"
   },
   {
    "key": "amarillo",
    "label": "Amarillo",
-   "region": "high_plains"
+   "region": "high_plains",
+   "county": "potter"
   },
   {
    "key": "arlington",
    "label": "Arlington",
-   "region": "metroplex"
+   "region": "metroplex",
+   "county": "tarrant"
   },
   {
    "key": "austin",
    "label": "Austin",
-   "region": "capital"
+   "region": "capital",
+   "county": "travis"
   },
   {
    "key": "bastrop",
    "label": "Bastrop",
-   "region": "capital"
+   "region": "capital",
+   "county": "bastrop"
   },
   {
    "key": "baytown",
    "label": "Baytown",
-   "region": "gulf_coast"
+   "region": "gulf_coast",
+   "county": "harris"
   },
   {
    "key": "beaumont",
    "label": "Beaumont",
-   "region": "southeast"
+   "region": "southeast",
+   "county": "jefferson"
   },
   {
    "key": "belton",
    "label": "Belton",
-   "region": "central"
+   "region": "central",
+   "county": "bell"
   },
   {
    "key": "big_spring",
    "label": "Big Spring",
-   "region": "west"
+   "region": "west",
+   "county": "howard"
   },
   {
    "key": "boerne",
    "label": "Boerne",
-   "region": "alamo"
+   "region": "alamo",
+   "county": "kendall"
   },
   {
    "key": "brenham",
    "label": "Brenham",
-   "region": "central"
+   "region": "central",
+   "county": "washington"
   },
   {
    "key": "brownsville",
    "label": "Brownsville",
-   "region": "south"
+   "region": "south",
+   "county": "cameron"
   },
   {
    "key": "brownwood",
    "label": "Brownwood",
-   "region": "northwest"
+   "region": "northwest",
+   "county": "brown"
   },
   {
    "key": "bryan",
    "label": "Bryan",
-   "region": "central"
+   "region": "central",
+   "county": "brazos"
   },
   {
    "key": "buda",
    "label": "Buda",
-   "region": "capital"
+   "region": "capital",
+   "county": "hays"
   },
   {
    "key": "canyon",
    "label": "Canyon",
-   "region": "high_plains"
+   "region": "high_plains",
+   "county": "randall"
   },
   {
    "key": "carrollton",
    "label": "Carrollton",
-   "region": "metroplex"
+   "region": "metroplex",
+   "county": "dallas"
   },
   {
    "key": "cedar_park",
    "label": "Cedar Park",
-   "region": "capital"
+   "region": "capital",
+   "county": "williamson"
   },
   {
    "key": "college_station",
    "label": "College Station",
-   "region": "central"
+   "region": "central",
+   "county": "brazos"
   },
   {
    "key": "conroe",
    "label": "Conroe",
-   "region": "gulf_coast"
+   "region": "gulf_coast",
+   "county": "montgomery"
   },
   {
    "key": "copperas_cove",
    "label": "Copperas Cove",
-   "region": "central"
+   "region": "central",
+   "county": "coryell"
   },
   {
    "key": "corpus_christi",
    "label": "Corpus Christi",
-   "region": "south"
+   "region": "south",
+   "county": "nueces"
   },
   {
    "key": "dallas",
    "label": "Dallas",
-   "region": "metroplex"
+   "region": "metroplex",
+   "county": "dallas"
   },
   {
    "key": "del_rio",
    "label": "Del Rio",
-   "region": "south"
+   "region": "south",
+   "county": "val_verde"
   },
   {
    "key": "denison",
    "label": "Denison",
-   "region": "metroplex"
+   "region": "metroplex",
+   "county": "grayson"
   },
   {
    "key": "denton",
    "label": "Denton",
-   "region": "metroplex"
+   "region": "metroplex",
+   "county": "denton"
   },
   {
    "key": "eagle_pass",
    "label": "Eagle Pass",
-   "region": "south"
+   "region": "south",
+   "county": "maverick"
   },
   {
    "key": "edinburg",
    "label": "Edinburg",
-   "region": "south"
+   "region": "south",
+   "county": "hidalgo"
   },
   {
    "key": "el_paso",
    "label": "El Paso",
-   "region": "upper_rio_grande"
+   "region": "upper_rio_grande",
+   "county": "el_paso"
   },
   {
    "key": "fort_stockton",
    "label": "Fort Stockton",
-   "region": "west"
+   "region": "west",
+   "county": "pecos"
   },
   {
    "key": "fort_worth",
    "label": "Fort Worth",
-   "region": "metroplex"
+   "region": "metroplex",
+   "county": "tarrant"
   },
   {
    "key": "fredericksburg",
    "label": "Fredericksburg",
-   "region": "alamo"
+   "region": "alamo",
+   "county": "gillespie"
   },
   {
    "key": "frisco",
    "label": "Frisco",
-   "region": "metroplex"
+   "region": "metroplex",
+   "county": "collin"
   },
   {
    "key": "galveston",
    "label": "Galveston",
-   "region": "gulf_coast"
+   "region": "gulf_coast",
+   "county": "galveston"
   },
   {
    "key": "garland",
    "label": "Garland",
-   "region": "metroplex"
+   "region": "metroplex",
+   "county": "dallas"
   },
   {
    "key": "georgetown",
    "label": "Georgetown",
-   "region": "capital"
+   "region": "capital",
+   "county": "williamson"
   },
   {
    "key": "grand_prairie",
    "label": "Grand Prairie",
-   "region": "metroplex"
+   "region": "metroplex",
+   "county": "dallas"
   },
   {
    "key": "harlingen",
    "label": "Harlingen",
-   "region": "south"
+   "region": "south",
+   "county": "cameron"
   },
   {
    "key": "hereford",
    "label": "Hereford",
-   "region": "high_plains"
+   "region": "high_plains",
+   "county": "deaf_smith"
   },
   {
    "key": "houston",
    "label": "Houston",
-   "region": "gulf_coast"
+   "region": "gulf_coast",
+   "county": "harris"
   },
   {
    "key": "huntsville",
    "label": "Huntsville",
-   "region": "gulf_coast"
+   "region": "gulf_coast",
+   "county": "walker"
   },
   {
    "key": "irving",
    "label": "Irving",
-   "region": "metroplex"
+   "region": "metroplex",
+   "county": "dallas"
   },
   {
    "key": "jasper",
    "label": "Jasper",
-   "region": "southeast"
+   "region": "southeast",
+   "county": "jasper"
   },
   {
    "key": "katy",
    "label": "Katy",
-   "region": "gulf_coast"
+   "region": "gulf_coast",
+   "county": "harris"
   },
   {
    "key": "kerrville",
    "label": "Kerrville",
-   "region": "alamo"
+   "region": "alamo",
+   "county": "kerr"
   },
   {
    "key": "killeen",
    "label": "Killeen",
-   "region": "central"
+   "region": "central",
+   "county": "bell"
   },
   {
    "key": "kingsville",
    "label": "Kingsville",
-   "region": "south"
+   "region": "south",
+   "county": "kleberg"
   },
   {
    "key": "kyle",
    "label": "Kyle",
-   "region": "capital"
+   "region": "capital",
+   "county": "hays"
   },
   {
    "key": "laredo",
    "label": "Laredo",
-   "region": "south"
+   "region": "south",
+   "county": "webb"
   },
   {
    "key": "league_city",
    "label": "League City",
-   "region": "gulf_coast"
+   "region": "gulf_coast",
+   "county": "galveston"
   },
   {
    "key": "leander",
    "label": "Leander",
-   "region": "capital"
+   "region": "capital",
+   "county": "williamson"
   },
   {
    "key": "levelland",
    "label": "Levelland",
-   "region": "high_plains"
+   "region": "high_plains",
+   "county": "hockley"
   },
   {
    "key": "lewisville",
    "label": "Lewisville",
-   "region": "metroplex"
+   "region": "metroplex",
+   "county": "denton"
   },
   {
    "key": "longview",
    "label": "Longview",
-   "region": "upper_east"
+   "region": "upper_east",
+   "county": "gregg"
   },
   {
    "key": "lubbock",
    "label": "Lubbock",
-   "region": "high_plains"
+   "region": "high_plains",
+   "county": "lubbock"
   },
   {
    "key": "lufkin",
    "label": "Lufkin",
-   "region": "southeast"
+   "region": "southeast",
+   "county": "angelina"
   },
   {
    "key": "marshall",
    "label": "Marshall",
-   "region": "upper_east"
+   "region": "upper_east",
+   "county": "harrison"
   },
   {
    "key": "mcallen",
    "label": "McAllen",
-   "region": "south"
+   "region": "south",
+   "county": "hidalgo"
   },
   {
    "key": "mckinney",
    "label": "McKinney",
-   "region": "metroplex"
+   "region": "metroplex",
+   "county": "collin"
   },
   {
    "key": "mesquite",
    "label": "Mesquite",
-   "region": "metroplex"
+   "region": "metroplex",
+   "county": "dallas"
   },
   {
    "key": "midland",
    "label": "Midland",
-   "region": "west"
+   "region": "west",
+   "county": "midland"
   },
   {
    "key": "mission",
    "label": "Mission",
-   "region": "south"
+   "region": "south",
+   "county": "hidalgo"
   },
   {
    "key": "missouri_city",
    "label": "Missouri City",
-   "region": "gulf_coast"
+   "region": "gulf_coast",
+   "county": "fort_bend"
   },
   {
    "key": "mount_pleasant",
    "label": "Mount Pleasant",
-   "region": "upper_east"
+   "region": "upper_east",
+   "county": "titus"
   },
   {
    "key": "nacogdoches",
    "label": "Nacogdoches",
-   "region": "southeast"
+   "region": "southeast",
+   "county": "nacogdoches"
   },
   {
    "key": "new_braunfels",
    "label": "New Braunfels",
-   "region": "alamo"
+   "region": "alamo",
+   "county": "comal"
   },
   {
    "key": "odessa",
    "label": "Odessa",
-   "region": "west"
+   "region": "west",
+   "county": "ector"
   },
   {
    "key": "orange",
    "label": "Orange",
-   "region": "southeast"
+   "region": "southeast",
+   "county": "orange"
   },
   {
    "key": "palestine",
    "label": "Palestine",
-   "region": "upper_east"
+   "region": "upper_east",
+   "county": "anderson"
   },
   {
    "key": "pampa",
    "label": "Pampa",
-   "region": "high_plains"
+   "region": "high_plains",
+   "county": "gray"
   },
   {
    "key": "paris",
    "label": "Paris",
-   "region": "upper_east"
+   "region": "upper_east",
+   "county": "lamar"
   },
   {
    "key": "pasadena",
    "label": "Pasadena",
-   "region": "gulf_coast"
+   "region": "gulf_coast",
+   "county": "harris"
   },
   {
    "key": "pearland",
    "label": "Pearland",
-   "region": "gulf_coast"
+   "region": "gulf_coast",
+   "county": "brazoria"
   },
   {
    "key": "pecos",
    "label": "Pecos",
-   "region": "west"
+   "region": "west",
+   "county": "reeves"
   },
   {
    "key": "pflugerville",
    "label": "Pflugerville",
-   "region": "capital"
+   "region": "capital",
+   "county": "travis"
   },
   {
    "key": "pharr",
    "label": "Pharr",
-   "region": "south"
+   "region": "south",
+   "county": "hidalgo"
   },
   {
    "key": "plainview",
    "label": "Plainview",
-   "region": "high_plains"
+   "region": "high_plains",
+   "county": "hale"
   },
   {
    "key": "plano",
    "label": "Plano",
-   "region": "metroplex"
+   "region": "metroplex",
+   "county": "collin"
   },
   {
    "key": "port_arthur",
    "label": "Port Arthur",
-   "region": "southeast"
+   "region": "southeast",
+   "county": "jefferson"
   },
   {
    "key": "richardson",
    "label": "Richardson",
-   "region": "metroplex"
+   "region": "metroplex",
+   "county": "dallas"
   },
   {
    "key": "round_rock",
    "label": "Round Rock",
-   "region": "capital"
+   "region": "capital",
+   "county": "williamson"
   },
   {
    "key": "san_angelo",
    "label": "San Angelo",
-   "region": "west"
+   "region": "west",
+   "county": "tom_green"
   },
   {
    "key": "san_antonio",
    "label": "San Antonio",
-   "region": "alamo"
+   "region": "alamo",
+   "county": "bexar"
   },
   {
    "key": "san_marcos",
    "label": "San Marcos",
-   "region": "capital"
+   "region": "capital",
+   "county": "hays"
   },
   {
    "key": "schertz",
    "label": "Schertz",
-   "region": "alamo"
+   "region": "alamo",
+   "county": "guadalupe"
   },
   {
    "key": "seguin",
    "label": "Seguin",
-   "region": "alamo"
+   "region": "alamo",
+   "county": "guadalupe"
   },
   {
    "key": "sherman",
    "label": "Sherman",
-   "region": "metroplex"
+   "region": "metroplex",
+   "county": "grayson"
   },
   {
    "key": "socorro",
    "label": "Socorro",
-   "region": "upper_rio_grande"
+   "region": "upper_rio_grande",
+   "county": "el_paso"
   },
   {
    "key": "sugar_land",
    "label": "Sugar Land",
-   "region": "gulf_coast"
+   "region": "gulf_coast",
+   "county": "fort_bend"
   },
   {
    "key": "sulphur_springs",
    "label": "Sulphur Springs",
-   "region": "upper_east"
+   "region": "upper_east",
+   "county": "hopkins"
   },
   {
    "key": "sweetwater",
    "label": "Sweetwater",
-   "region": "northwest"
+   "region": "northwest",
+   "county": "nolan"
   },
   {
    "key": "temple",
    "label": "Temple",
-   "region": "central"
+   "region": "central",
+   "county": "bell"
   },
   {
    "key": "texarkana",
    "label": "Texarkana",
-   "region": "upper_east"
+   "region": "upper_east",
+   "county": "bowie"
   },
   {
    "key": "tyler",
    "label": "Tyler",
-   "region": "upper_east"
+   "region": "upper_east",
+   "county": "smith"
   },
   {
    "key": "vernon",
    "label": "Vernon",
-   "region": "northwest"
+   "region": "northwest",
+   "county": "wilbarger"
   },
   {
    "key": "victoria",
    "label": "Victoria",
-   "region": "alamo"
+   "region": "alamo",
+   "county": "victoria"
   },
   {
    "key": "waco",
    "label": "Waco",
-   "region": "central"
+   "region": "central",
+   "county": "mclennan"
   },
   {
    "key": "waxahachie",
    "label": "Waxahachie",
-   "region": "metroplex"
+   "region": "metroplex",
+   "county": "ellis"
   },
   {
    "key": "wichita_falls",
    "label": "Wichita Falls",
-   "region": "northwest"
+   "region": "northwest",
+   "county": "wichita"
   }
  ],
  "location_tokens": {

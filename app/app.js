@@ -222,7 +222,7 @@ $("#login-back").addEventListener("click", () => showLogin());
 $("#signout").addEventListener("click", async () => { await sb.auth.signOut(); location.hash = ""; });   // top right of every page
 
 // ---------- router ----------
-const VIEWS = { bids: viewBids, surplus: viewSurplus, early: viewEarly, account: viewAccount };
+const VIEWS = { bids: viewBids, jobs: viewJobs, surplus: viewSurplus, early: viewEarly, account: viewAccount };
 async function route() {
   if (!S.session) return;
   let tab = location.hash.replace(/^#/, "").split("?")[0];
@@ -245,9 +245,9 @@ async function enterApp() {
     setTimeout(async () => { await loadAccount().catch(() => {}); route(); }, 5000);
 }
 
-function locked(el, product, title) {
+function locked(el, product, title, blurb) {
   const p = PRODUCTS[product];
-  el.innerHTML = `<div class="locked"><h2>${esc(title)}</h2><p>${esc(p.blurb)}</p>
+  el.innerHTML = `<div class="locked"><h2>${esc(title)}</h2><p>${esc(blurb || p.blurb)}</p>
     ${billingOn()
       ? `<p>${esc(planNote(null, p))}.</p><button class="btn" id="buy">${S.billing.has_stripe ? "Add" : "Start free month of"} ${esc(p.name)}</button>`
       : S.pilotOpen
@@ -552,6 +552,77 @@ function wrongTradeMail(b) {
   return `mailto:turassupport@turasadventure.com?subject=${encodeURIComponent("Wrong trade on a bid")}&body=${encodeURIComponent(body)}`;
 }
 
+// ---------- Jobs posted on Turas ----------
+// People post these for free at /app/post/ (db/job_posts.sql). Any running service can see the open ones.
+async function viewJobs(el) {
+  if (!has(...Object.keys(PRODUCTS))) return locked(el, "tx_digest", "Jobs posted on Turas",
+    "People and businesses post work here that they need done, with who to contact. Every Turas service includes it. The Texas Bid Digest also gives you every open Texas bid for your trades.");
+  const p = prefs();
+  const myTrades = expandTrades(p.trades), loc = expandPlaces(p.regions);
+  const f = Object.assign({ q: "", trade: "", region: "" }, store.get("jobFilters", {}));
+  if (f.trade && !(f.trade === "mine" && myTrades.length) && f.trade !== "other" && !TAX.cats[f.trade]) f.trade = "";
+  if (f.region && !(f.region === "mine" && !loc.all) && !TAX.places[f.region]) f.region = "";
+  el.innerHTML = `
+    <div class="head"><div><h1>Jobs posted on Turas</h1><p class="muted small">Work posted here by the people who need it done. Contact them directly. Newest first.</p></div>
+      <a class="btn ghost small" href="post/">Post a job</a></div>
+    <form class="filters jobs" id="jf">
+      <div class="search"><label for="j-q">Search</label><input id="j-q" type="search" placeholder="e.g. fence, remodel, mowing" value="${esc(f.q)}"></div>
+      <div><label for="j-trade">Trade</label><select id="j-trade"><option value="">All trades</option>
+        ${myTrades.length ? `<option value="mine"${f.trade === "mine" ? " selected" : ""}>My trades</option>` : ""}${catOptions(f.trade)}<option value="other"${f.trade === "other" ? " selected" : ""}>Something else</option></select></div>
+      <div><label for="j-region">Area</label><select id="j-region"><option value="">All of Texas</option>
+        ${loc.all ? "" : `<option value="mine"${f.region === "mine" ? " selected" : ""}>My areas</option>`}
+        ${opts(Object.fromEntries(Object.entries(TAX.regions).map(([k, v]) => ["region:" + k, v])), f.region)}</select></div>
+    </form>
+    <div class="count"><span id="jcount"></span></div><div class="list" id="jlist"></div>
+    <div class="more"><button class="btn ghost" id="jmore" hidden>Show more</button></div>
+    <p class="small muted">We don't check who posts or what they say. Agree the price, scope and payment in writing before you start.</p>`;
+  let offset = 0, seq = 0;
+  async function load(reset) {
+    const my = ++seq;
+    const v = { q: $("#j-q").value, trade: $("#j-trade").value, region: $("#j-region").value };
+    store.set("jobFilters", v);
+    if (reset) { offset = 0; $("#jlist").innerHTML = '<div class="skeleton"></div><div class="skeleton"></div>'; }
+    let q = sb.from("job_posts").select("id,title,description,trades,location_label,budget,timing,closes_on,contact_name,contact_company,contact_email,contact_phone,created_at", { count: "exact" })
+      .order("created_at", { ascending: false }).order("id").range(offset, offset + PAGE - 1);
+    if (like(v.q)) q = q.or(`title.ilike.%${like(v.q)}%,description.ilike.%${like(v.q)}%`);
+    if (v.trade) q = q.overlaps("trades", v.trade === "mine" ? myTrades : [v.trade]);
+    if (v.region) q = q.overlaps("regions", v.region === "mine" ? loc.places : [v.region]);
+    const { data, count, error } = await q;
+    if (my !== seq || !$("#jlist")) return;
+    if (error) { console.error(error); $("#jlist").innerHTML = '<div class="empty">Couldn\'t load jobs. Refresh to try again.</div>'; return; }
+    const filtered = v.q || v.trade || v.region;
+    if (reset) $("#jlist").innerHTML = data.length ? "" : `<div class="empty">${filtered ? "No posted jobs match. Try all trades or all of Texas."
+      : "No jobs are posted right now. New ones show up here as soon as someone posts them."}</div>`;
+    $("#jcount").innerHTML = count ? `<b>${count.toLocaleString()}</b> open job${count === 1 ? "" : "s"}` : "";
+    $("#jlist").insertAdjacentHTML("beforeend", data.map(jobRow).join(""));
+    offset += data.length;
+    $("#jmore").hidden = offset >= (count ?? 0);
+  }
+  let timer;
+  $("#jf").addEventListener("input", (e) => { clearTimeout(timer); timer = setTimeout(() => load(true), e.target.tagName === "SELECT" ? 0 : 350); });
+  $("#jf").addEventListener("submit", (e) => { e.preventDefault(); load(true); });
+  $("#jmore").addEventListener("click", () => load(false));
+  load(true);
+}
+function jobRow(j) {
+  const isNew = Date.now() - new Date(j.created_at) < NEW_DAYS * DAY;
+  const dateOf = (d) => d.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: TZ });
+  const mail = `mailto:${encodeURIComponent(j.contact_email).replace(/%40/g, "@")}?subject=${encodeURIComponent("Your job on Turas: " + j.title)}`;
+  const report = `mailto:turassupport@turasadventure.com?subject=${encodeURIComponent("Problem with a posted job")}&body=${encodeURIComponent(`Job: ${j.title}\nJob number in Turas: ${j.id}\nWhat's wrong: \n`)}`;
+  const tel = (j.contact_phone || "").replace(/[^0-9+]/g, "");
+  return `<article class="item"><div>
+      <h3>${esc(j.title)}</h3>
+      <div class="meta"><span>${esc(j.location_label)}</span><span>Posted ${esc(dateOf(new Date(j.created_at)))}</span><span>Open until ${esc(dateOf(new Date(j.closes_on + "T18:00:00Z")))}</span></div>
+      <p class="jobtext">${esc(j.description)}</p>
+      ${j.budget ? `<p class="jobfacts"><b>Budget:</b> ${esc(j.budget)}</p>` : ""}${j.timing ? `<p class="jobfacts"><b>Needed:</b> ${esc(j.timing)}</p>` : ""}
+      <div>${isNew ? '<span class="pill new">New</span>' : ""}${(j.trades || []).map((t) => TAX.cats[t] ? `<span class="pill g${TAX.catGroup[t]}">${esc(TAX.cats[t])}</span>` : "").join("")}</div>
+    </div><div class="side"><div class="jobwho"><b>${esc(j.contact_name)}</b>${esc(j.contact_company || "")}</div>
+      ${j.contact_phone ? `<div class="small">${tel.length >= 7 ? `<a href="tel:${esc(tel)}">${esc(j.contact_phone)}</a>` : esc(j.contact_phone)}</div>` : ""}
+      <div class="small jobwho">${esc(j.contact_email)}</div>
+      <a class="btn small view" href="${esc(mail)}">Email them</a>
+      <a class="wrongtrade" href="${esc(report)}">Report this job</a></div></article>`;
+}
+
 // ---------- Surplus ----------
 async function viewSurplus(el) {
   if (!has("surplus_alerts")) return locked(el, "surplus_alerts", "Government surplus deals");
@@ -693,7 +764,8 @@ async function viewAccount(el) {
   const emailsOn = mailable.some((s) => !s.unsubscribed_at);
   el.innerHTML = `
     <div class="head"><div><h1>Your account</h1><p class="muted small">Signed in as ${esc(email())}</p></div></div>
-    ${S.subs.length ? "" : `<div class="section"><h2>Welcome to Turas</h2><p>This email isn't subscribed to anything yet. ${billingOn() ? "Pick a service below to start your free month." : S.pilotOpen ? "Pick a service below to start your free pilot." : ""}</p></div>`}
+    ${S.subs.length ? "" : `<div class="section"><h2>Welcome to Turas</h2><p>This email isn't subscribed to anything yet. ${billingOn() ? "Pick a service below to start your free month." : S.pilotOpen ? "Pick a service below to start your free pilot." : ""}</p>
+      <p class="small" style="margin-bottom:0">Need work done instead? <a href="post/">Post a job for free</a>, or change the ones you've posted.</p></div>`}
     <div class="cards">${shown.map((k) => {
       const s = subOf(k); const on = s && LIVE.includes(s.status); const P = PRODUCTS[k];
       const status = statusLabel(s);
