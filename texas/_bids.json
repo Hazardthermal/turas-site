@@ -61,7 +61,7 @@
 },
 "106": {
 "agency": "City of San Antonio - BES",
-"closed": null,
+"closed": "2026-12-23T19:21:48.010095+00:00",
 "title": "6100020022 Ac (supplemental) HVAC Pm & Repair Cityw",
 "trade": "mep"
 },
@@ -115,7 +115,7 @@
 },
 "1154": {
 "agency": "Gsa/fas/gss/qscb, Supply Chain Management Contracting Division",
-"closed": null,
+"closed": "2026-12-23T19:21:48.010095+00:00",
 "title": "RFQ for Ice Maker with Storage Bin",
 "trade": null
 },
@@ -397,7 +397,7 @@
 },
 "13": {
 "agency": "City of Dallas",
-"closed": null,
+"closed": "2026-12-23T19:21:48.010095+00:00",
 "title": "Purchase of DRIVES, HARD/FIXED DISK - *223313",
 "trade": null
 },
@@ -551,11 +551,125 @@
 "title": "IFB 6100 CLMC1105 - Distribution Getaway Duct Bank Bore at East Village subst",
 "trade": "mep"
 },
+"14859": {
+"agency": "Tx Dept Crim. Justice/inst Div",
+"closed": null,
+"title": "Telephone System Upgrade Project",
+"trade": "it_professional"
+},
+"14864": {
+"agency": "Texas A & M University",
+"closed": null,
+"title": "IEEPA Tariff Recovery",
+"trade": "it_professional"
+},
+"14872": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Networked School Zone Flasher System",
+"trade": "it_professional"
+},
+"14873": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, Callahan Co., Aggregate Ty 3 & Ty 5",
+"trade": "supplies_equipment"
+},
+"14874": {
+"agency": "Comptroller Of Public Accounts",
+"closed": null,
+"title": "Trailers",
+"trade": "supplies_equipment"
+},
+"14880": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Two Towable Graders for San Antonio",
+"trade": "concrete_paving"
+},
+"14881": {
+"agency": "Texas Military Department",
+"closed": null,
+"title": "Camp Mabry Portables Electric Service",
+"trade": "construction_remodel"
+},
+"14886": {
+"agency": "Texas Juvenile Justice Dept.",
+"closed": null,
+"title": "FreshService License",
+"trade": "it_professional"
+},
+"14889": {
+"agency": "Texas A&M University System",
+"closed": null,
+"title": "360 Review Services",
+"trade": "it_professional"
+},
+"14890": {
+"agency": "Parks & Wildlife Department",
+"closed": null,
+"title": "Stair Replacement, Old Tunnel SNA",
+"trade": "construction_remodel"
+},
+"14891": {
+"agency": "Parks & Wildlife Department",
+"closed": null,
+"title": "Concrete Artificial Reef Structures",
+"trade": "concrete_paving"
+},
 "149": {
 "agency": "Texas Juvenile Justice Dept.",
 "closed": "2026-12-19T17:21:44.551956+00:00",
 "title": "FY27_BWD_line_replacement_2",
 "trade": null
+},
+"14903": {
+"agency": "Texas Womans University",
+"closed": null,
+"title": "Strategic Planning Partnership Development",
+"trade": "it_professional"
+},
+"14904": {
+"agency": "Health & Human Services Commission",
+"closed": null,
+"title": "Blanket order for plastic materials",
+"trade": "supplies_equipment"
+},
+"14905": {
+"agency": "Parks & Wildlife Department",
+"closed": null,
+"title": "ADA Parking lot, sidewalk & Wildlife Viewing pad, Mission Tejas SP",
+"trade": "concrete_paving"
+},
+"14910": {
+"agency": "Texas Juvenile Justice Dept.",
+"closed": null,
+"title": "Notice of Intent to Make a Proprietary Sole Source Purchase",
+"trade": "it_professional"
+},
+"14911": {
+"agency": "Texas A&M University System",
+"closed": null,
+"title": "SSC - Jaguar Court Demo Victoria - Victoria, TX",
+"trade": "litter_debris"
+},
+"14912": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, Ector Co., Bridge Preventative Maintenance",
+"trade": "concrete_paving"
+},
+"14913": {
+"agency": "Texas Historical Commission",
+"closed": null,
+"title": "Well System Improvements at Goodnight Ranch State Historic Site",
+"trade": "supplies_equipment"
+},
+"14914": {
+"agency": "Tx Dept Crim. Justice/inst Div",
+"closed": null,
+"title": "Air Compressors",
+"trade": "supplies_equipment"
 },
 "15": {
 "agency": "City of Dallas",
@@ -593,6 +707,12 @@
 "title": "E-Rate Category 2 - Equipment and Installation",
 "trade": "supplies_equipment"
 },
+"15446": {
+"agency": "Network Contract Office 16",
+"closed": null,
+"title": "RFI Smith and Nephew Ortho Hip Trauma Set",
+"trade": null
+},
 "155": {
 "agency": "Texas Department of Transportation",
 "closed": null,
@@ -605,17 +725,41 @@
 "title": "Rio Grande Parking Garage Repairs #910-27-289-00-S-JD-CSP",
 "trade": "construction_remodel"
 },
+"15671": {
+"agency": "Region 6",
+"closed": null,
+"title": "FEMA Region VI: Articulate Storyline 360 Licenses",
+"trade": null
+},
 "157": {
 "agency": "Texas Space Commission",
 "closed": null,
 "title": "Longitudinal Workforce Pipeline Studies and Predictive Analytics for the Texas Space Stem Alliance (tssa)",
 "trade": "it_professional"
 },
+"15728": {
+"agency": "Dla Land Warren",
+"closed": null,
+"title": "Motor Hydraulic",
+"trade": null
+},
+"15799": {
+"agency": "W076 Endist Ft Worth",
+"closed": null,
+"title": "Fort Hood Replacement JOC",
+"trade": "construction_remodel"
+},
 "158": {
 "agency": "Texas A&M University System",
 "closed": null,
 "title": "SSC - Moody & Kilgore Buildings Demos Lubbock TX Agrilife - Plainview, TX",
 "trade": "litter_debris"
+},
+"15860": {
+"agency": "FA3016 502 Cons Cl",
+"closed": null,
+"title": "433rd AIRLIFT WING and Supporting Units Blanket Purchase Agreement \u2013 Lodging Services",
+"trade": "supplies_equipment"
 },
 "159": {
 "agency": "Health & Human Services Commission",
@@ -634,6 +778,12 @@
 "closed": "2026-12-18T17:55:01.516875+00:00",
 "title": "RFI for HHSC, Software Asset Management and Software Assessment Services",
 "trade": "it_professional"
+},
+"16036": {
+"agency": "6973GH Franchise Acquisition Svcs",
+"closed": null,
+"title": "Morales, TX (QNA) ARSR - Repair/Replace Building and Exterior Items to Correct Water Damage, Prevent Water Intrusion",
+"trade": "construction_remodel"
 },
 "161": {
 "agency": "Health & Human Services Commission",
@@ -659,11 +809,23 @@
 "title": "Texas Central Parkway Drainage Improvements (75DR2504)",
 "trade": "concrete_paving"
 },
+"16364": {
+"agency": "Pbs Office of Leasing",
+"closed": null,
+"title": "Lease of Office Space within San Antonio, TX. Request for Lease Proposals (RLP) #26NAT02 - Office Space",
+"trade": "supplies_equipment"
+},
 "164": {
 "agency": "Parks & Wildlife Department",
 "closed": null,
 "title": "Pressure Treated Lumber",
 "trade": "supplies_equipment"
+},
+"16411": {
+"agency": "Network Contract Office 17",
+"closed": null,
+"title": "WTX Elevator Inspections and Load Testing Services - Amended",
+"trade": "construction_remodel"
 },
 "165": {
 "agency": "Health & Human Services Commission",
@@ -677,11 +839,29 @@
 "title": "Translation Services BPA - IAAFA",
 "trade": null
 },
+"16567": {
+"agency": "W6QK Acc-ri",
+"closed": null,
+"title": "EAGLE - Fort Hood, TX - W519TC-27-R-A018",
+"trade": null
+},
+"16577": {
+"agency": "Defense Health Agency",
+"closed": null,
+"title": "Sources Sought Notice- WBAMC FY28 Chemistry test reagents",
+"trade": null
+},
 "166": {
 "agency": "City of San Antonio",
 "closed": null,
 "title": "Annual Contract for Work Gloves for the San Antonio Fire Department (safd)",
 "trade": "supplies_equipment"
+},
+"16609": {
+"agency": "Dla Aviation at Warner Robins, Ga",
+"closed": null,
+"title": "Request for Interested Manufacturers : C-5 Dual Power Winch",
+"trade": null
 },
 "167": {
 "agency": "Railroad Commission of Texas",
@@ -691,7 +871,7 @@
 },
 "168": {
 "agency": "City of San Antonio",
-"closed": null,
+"closed": "2026-12-23T19:21:48.010095+00:00",
 "title": "Formal Annual Contract for Fire Hoses for San Antonio Fire Department and Aviation Firefighting Services",
 "trade": "mep"
 },
@@ -760,6 +940,12 @@
 "closed": null,
 "title": "CEI, Bryan District, IH 45 Segment 2B",
 "trade": "it_professional"
+},
+"17765": {
+"agency": "Network Contract Office 16",
+"closed": null,
+"title": "J041--RFQ-SDVOSB-Metasys Building Automation System Johnson  Controls Services",
+"trade": "mep"
 },
 "178": {
 "agency": "City of Waco",
@@ -1029,19 +1215,19 @@
 },
 "224": {
 "agency": "Health & Human Services Commission",
-"closed": null,
+"closed": "2026-12-23T19:21:48.010095+00:00",
 "title": "Sidewalk Paving / Concrete Services at Lufkin State Supported Living Center (LFSSLC)",
 "trade": "concrete_paving"
 },
 "225": {
 "agency": "Health & Human Services Commission",
-"closed": null,
+"closed": "2026-12-23T19:21:48.010095+00:00",
 "title": "FY27 Dental Anesthesia Services",
 "trade": "supplies_equipment"
 },
 "226": {
 "agency": "Health & Human Services Commission",
-"closed": null,
+"closed": "2026-12-23T19:21:48.010095+00:00",
 "title": "Linen Laundry Services for El Paso State Supported Living Center",
 "trade": "supplies_equipment"
 },
@@ -1155,7 +1341,7 @@
 },
 "243": {
 "agency": "UT MD Anderson Cancer Center",
-"closed": null,
+"closed": "2026-12-23T19:21:48.010095+00:00",
 "title": "Building Readiness IDIQ (Deactivation, Activation, Transition, Move, and Medical Equipment Services)",
 "trade": "supplies_equipment"
 },
@@ -1209,31 +1395,31 @@
 },
 "251": {
 "agency": "Tx Dept Crim. Justice/inst Div",
-"closed": null,
+"closed": "2026-12-23T19:21:48.010095+00:00",
 "title": "Relocation of Pulse Fence",
 "trade": "construction_remodel"
 },
 "252": {
 "agency": "Tx Dept Crim. Justice/inst Div",
-"closed": null,
+"closed": "2026-12-23T19:21:48.010095+00:00",
 "title": "Spring Seeds",
 "trade": null
 },
 "253": {
 "agency": "Tx Dept Crim. Justice/inst Div",
-"closed": null,
+"closed": "2026-12-23T19:21:48.010095+00:00",
 "title": "TDCJ Chase Field Unit RBI Exhaust Pipes and Heat Fab Boiler Stacks",
 "trade": "mep"
 },
 "254": {
 "agency": "Tx Dept Crim. Justice/inst Div",
-"closed": null,
+"closed": "2026-12-23T19:21:48.010095+00:00",
 "title": "TDCJ Jordan Unit Heat Exchanger",
 "trade": "supplies_equipment"
 },
 "255": {
 "agency": "Texas Department of Transportation",
-"closed": null,
+"closed": "2026-12-23T19:21:48.010095+00:00",
 "title": "DebtBook's-Debt Management",
 "trade": "it_professional"
 },
@@ -1269,43 +1455,43 @@
 },
 "260": {
 "agency": "City of San Antonio",
-"closed": null,
+"closed": "2026-12-23T19:21:48.010095+00:00",
 "title": "Classen Rd (Classen Spur to Corian Springs Dr) (2022 Bond)",
 "trade": "construction_remodel"
 },
 "261": {
 "agency": "Alamo Workforce Development Inc",
-"closed": null,
+"closed": "2026-12-23T19:21:48.010095+00:00",
 "title": "Commercial Janitorial Services",
 "trade": "janitorial"
 },
 "262": {
 "agency": "Texas Department of Transportation",
-"closed": null,
+"closed": "2026-12-23T19:21:48.010095+00:00",
 "title": "TxDOT Aviation Division- Notice to Consultants",
 "trade": "it_professional"
 },
 "263": {
 "agency": "Alamo Workforce Development Inc",
-"closed": null,
+"closed": "2026-12-23T19:21:48.010095+00:00",
 "title": "Professional Employer Organization (PEO) Services",
 "trade": "it_professional"
 },
 "264": {
 "agency": "City of San Antonio",
-"closed": null,
+"closed": "2026-12-23T19:21:48.010095+00:00",
 "title": "Braun Road Sidewalks (Finesilver to Alisa Brooke) Phase 2 and 3",
 "trade": "concrete_paving"
 },
 "265": {
 "agency": "Texas A & M University",
-"closed": null,
+"closed": "2026-12-23T19:21:48.010095+00:00",
 "title": "Enrollment Management Marketing & Recruitment Services",
 "trade": "it_professional"
 },
 "266": {
 "agency": "City of Waco",
-"closed": null,
+"closed": "2026-12-23T19:21:48.010095+00:00",
 "title": "RFB 2026-072 Texas Central Parkway Concrete Intersections",
 "trade": "concrete_paving"
 },
@@ -2085,7 +2271,7 @@
 },
 "3775": {
 "agency": "Indian Health Service",
-"closed": null,
+"closed": "2026-12-23T19:21:48.010095+00:00",
 "title": "IHS Three-Day Leadership and Strategic Planning Retreat",
 "trade": "it_professional"
 },
@@ -3315,7 +3501,7 @@
 },
 "55": {
 "agency": "City of Lubbock",
-"closed": null,
+"closed": "2026-12-23T19:21:48.010095+00:00",
 "title": "Annual Generator Maintenance",
 "trade": "mep"
 },
@@ -4341,7 +4527,7 @@
 },
 "766": {
 "agency": "City of Frisco",
-"closed": null,
+"closed": "2026-12-23T19:21:48.010095+00:00",
 "title": "Cleaning, Inspection, and Repair of Fire Personal Protective Equipment",
 "trade": "supplies_equipment"
 },
