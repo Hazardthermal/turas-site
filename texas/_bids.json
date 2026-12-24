@@ -385,7 +385,7 @@
 },
 "128": {
 "agency": "City of Austin",
-"closed": null,
+"closed": "2026-12-24T19:17:30.995615+00:00",
 "title": "IFQ 1100 AGM1040 - 15KV Generator Breaker Units 1-4",
 "trade": "mep"
 },
@@ -959,6 +959,12 @@
 "title": "Employee Assistance Program for Texas Statewide Services",
 "trade": null
 },
+"17990": {
+"agency": "Williamson County",
+"closed": null,
+"title": "27RFSQ5 Veterinarian Professional Services",
+"trade": null
+},
 "18": {
 "agency": "City of Dallas",
 "closed": null,
@@ -970,6 +976,126 @@
 "closed": null,
 "title": "HHS0018067 TCID CRC System Parts and Replacement",
 "trade": "supplies_equipment"
+},
+"18019": {
+"agency": "City of San Antonio - Fire",
+"closed": null,
+"title": "6100019966 Fire Station #3 Mini Split",
+"trade": null
+},
+"18024": {
+"agency": "City of San Antonio - Downtown Operations",
+"closed": null,
+"title": "6100019973 Purchase of Riverwalk Barge",
+"trade": null
+},
+"18031": {
+"agency": "City of San Antonio - Convention Sports and Entertainment Facilities",
+"closed": null,
+"title": "6100019860 Event Merchandise Services at the Alamodome",
+"trade": "supplies_equipment"
+},
+"18034": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "KISTERS Flood Assessment System",
+"trade": "supplies_equipment"
+},
+"18035": {
+"agency": "Integral Care",
+"closed": null,
+"title": "Peer Support Services",
+"trade": "supplies_equipment"
+},
+"18036": {
+"agency": "Tx Dept Crim. Justice/inst Div",
+"closed": null,
+"title": "28 Ton Point Gap Frame Press to include install and training",
+"trade": "it_professional"
+},
+"18038": {
+"agency": "Health & Human Services Commission",
+"closed": null,
+"title": "UNARMED SECURITY OFFICER SERVICES at DFPS  Ridgepoint",
+"trade": null
+},
+"18051": {
+"agency": "Tx Dept Crim. Justice/inst Div",
+"closed": null,
+"title": "Cotton & Bailing Items",
+"trade": "supplies_equipment"
+},
+"18052": {
+"agency": "City of Lubbock",
+"closed": null,
+"title": "RFP 27-20028-YB Wastewater SCADA Services",
+"trade": "construction_remodel"
+},
+"18054": {
+"agency": "University Of Houston",
+"closed": null,
+"title": "RFPCSP-730-UofH-3173 University of Houston Retail, Auxiliary & Dining (RAD) Phase II - Buildout FY27",
+"trade": "construction_remodel"
+},
+"18055": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Digital ADA Roadmap Planning and Implementation Compliance Services",
+"trade": "it_professional"
+},
+"18056": {
+"agency": "City of Uvalde",
+"closed": null,
+"title": "RFQ Engineering & Project Management Services for the Uvalde Southwest Neighborhood Sidewalks Project CCJS# 0915-20-023",
+"trade": "it_professional"
+},
+"18057": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Roadway Asset Data Collection",
+"trade": "concrete_paving"
+},
+"18059": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, Val Verde Co., Culvert Replacement",
+"trade": "concrete_paving"
+},
+"18063": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Strip and Paint Cessna Citation Latitude",
+"trade": "it_professional"
+},
+"18064": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Hauling Services with Operator - WAC",
+"trade": "supplies_equipment"
+},
+"18065": {
+"agency": "Tx Dept Crim. Justice/inst Div",
+"closed": null,
+"title": "Paints",
+"trade": null
+},
+"18066": {
+"agency": "City of San Antonio",
+"closed": null,
+"title": "Event Merchandise Services at the Alamodome",
+"trade": "supplies_equipment"
+},
+"18067": {
+"agency": "Texas Workforce Commission",
+"closed": null,
+"title": "2027 and 2028 Foster Youth Conferences",
+"trade": "supplies_equipment"
+},
+"18068": {
+"agency": "Williamson County",
+"closed": null,
+"title": "27RFSQ5 Veterinarian Professional Services",
+"trade": "it_professional"
 },
 "181": {
 "agency": "City of Waco",
@@ -1007,11 +1133,29 @@
 "title": "Local Let Maintenance Contract, Milam Co., Mowing Highway Right of Way",
 "trade": "grounds"
 },
+"18534": {
+"agency": "City of San Antonio",
+"closed": null,
+"title": "Formal Request for Offer for Fire Station No. 3 Mini Split",
+"trade": "it_professional"
+},
 "186": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Local Let Maintenance Contract, Leon Co., Mowing Highway Right of Way",
 "trade": "grounds"
+},
+"18612": {
+"agency": "Network Contract Office 17",
+"closed": null,
+"title": "V225--El Paso, TX Air Ambulance Transportation Services",
+"trade": "supplies_equipment"
+},
+"18633": {
+"agency": "Network Contract Office 17",
+"closed": null,
+"title": "NTX Bonham Door Repair/Replacement",
+"trade": "construction_remodel"
 },
 "187": {
 "agency": "Texas Department of Transportation",
@@ -1024,6 +1168,12 @@
 "closed": null,
 "title": "City of Forney Lovers Lane Reconstruction Project : RFP 2026-CIP 261",
 "trade": "construction_remodel"
+},
+"18847": {
+"agency": "Office of the Chief Procurement Officer",
+"closed": null,
+"title": "Modernize Regenerative Thermal Oxidizer (RTO)",
+"trade": "mep"
 },
 "189": {
 "agency": "HOUSTON CITY COLLEGE",
@@ -1043,9 +1193,15 @@
 "title": "Medical and Chemo/Pathological Waste Removal and Disposal",
 "trade": "supplies_equipment"
 },
+"19039": {
+"agency": "0418 Aq Hq Contracting Sup",
+"closed": null,
+"title": "III Corps Command Maintenance Evaluation and Training",
+"trade": "it_professional"
+},
 "191": {
 "agency": "Texas A&M AgriLife Research",
-"closed": null,
+"closed": "2026-12-24T19:17:30.995615+00:00",
 "title": "Flow Cytometer System",
 "trade": "supplies_equipment"
 },
@@ -1136,7 +1292,7 @@
 },
 "204": {
 "agency": "Texas Department of Transportation",
-"closed": null,
+"closed": "2026-12-24T19:17:30.995615+00:00",
 "title": "PQI 380+ Pavement Quality Indicator",
 "trade": "concrete_paving"
 },
@@ -1149,13 +1305,13 @@
 },
 "206": {
 "agency": "Teacher Retirement System",
-"closed": null,
+"closed": "2026-12-24T19:17:30.995615+00:00",
 "title": "TRS000714_RFP_Landscape Services",
 "trade": "grounds"
 },
 "207": {
 "agency": "Texas Department of Transportation",
-"closed": null,
+"closed": "2026-12-24T19:17:30.995615+00:00",
 "title": "Hot Mix Asphalt, and Asphalt Binder Certification And Training",
 "trade": "concrete_paving"
 },
@@ -4089,7 +4245,7 @@
 },
 "669": {
 "agency": "City of Dallas",
-"closed": null,
+"closed": "2026-12-24T19:17:30.995615+00:00",
 "title": "Purchase of PALS Ion Chromatography",
 "trade": null
 },
@@ -4245,13 +4401,13 @@
 },
 "7194": {
 "agency": "City of Dallas",
-"closed": null,
+"closed": "2026-12-24T19:17:30.995615+00:00",
 "title": "Purchase of Bahama Beach Waterpark Swim Tubes - *223258",
 "trade": null
 },
 "7195": {
 "agency": "City of Dallas",
-"closed": null,
+"closed": "2026-12-24T19:17:30.995615+00:00",
 "title": "Purchase of Portable Lifeguard Chairs - *223265",
 "trade": null
 },
@@ -4773,7 +4929,7 @@
 },
 "9126": {
 "agency": "Network Contract Office 17",
-"closed": null,
+"closed": "2026-12-24T19:17:30.995615+00:00",
 "title": "Ga68 DOTATATE (NETSPOT) Radiopharmaceutical",
 "trade": "it_professional"
 },
