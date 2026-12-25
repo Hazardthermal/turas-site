@@ -7,7 +7,7 @@
 },
 "10": {
 "agency": "City of Dallas",
-"closed": null,
+"closed": "2026-12-25T19:04:43.199010+00:00",
 "title": "Purchase of ENGINES AND PARTS, HELICOPTER - *222952",
 "trade": "supplies_equipment"
 },
@@ -91,7 +91,7 @@
 },
 "11": {
 "agency": "City of Dallas",
-"closed": null,
+"closed": "2026-12-25T19:04:43.199010+00:00",
 "title": "Purchase of DRIVES: HARD/FIXED DISK - *223018",
 "trade": null
 },
@@ -133,7 +133,7 @@
 },
 "12": {
 "agency": "City of Dallas",
-"closed": null,
+"closed": "2026-12-25T19:04:43.199010+00:00",
 "title": "Purchase of - Signs, Sign Materials, Sign Making Equipment, and Related Supplies - *223167",
 "trade": "supplies_equipment"
 },
@@ -1296,6 +1296,24 @@
 "title": "PQI 380+ Pavement Quality Indicator",
 "trade": "concrete_paving"
 },
+"20427": {
+"agency": "City of Dallas",
+"closed": null,
+"title": "*222998 Purchase of - Ball Caps With DFD Logo",
+"trade": null
+},
+"20432": {
+"agency": "City of Dallas",
+"closed": null,
+"title": "Purchase of - DECALS, PRESSURE SENSITIVE ADHESIVE - *223078",
+"trade": null
+},
+"20451": {
+"agency": "City of Dallas",
+"closed": null,
+"title": "SL 12 (Walton Walker Blvd) at Country Creek Dr (CSJ 0581-02-158) and Saner Ave at Zang Blvd (CSJ 0918-47-391) Traffic Signal Construction (RE-BID)",
+"trade": "supplies_equipment"
+},
 "205": {
 "agency": "Texas Department of Transportation",
 "closed": "2026-12-17T21:15:59.602900+00:00",
@@ -2085,7 +2103,7 @@
 },
 "331": {
 "agency": "UT MD Anderson Cancer Center",
-"closed": null,
+"closed": "2026-12-25T19:04:43.199010+00:00",
 "title": "Parking Operations Janitorial Services",
 "trade": "janitorial"
 },
