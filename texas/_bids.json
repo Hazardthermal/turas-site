@@ -1351,6 +1351,24 @@
 "title": "Online Learning Management System",
 "trade": "supplies_equipment"
 },
+"21821": {
+"agency": "Harris County",
+"closed": null,
+"title": "ITB - Horticultural Chemicals and Related Items for Harris County and the Harris County Flood Control District",
+"trade": "supplies_equipment"
+},
+"21840": {
+"agency": "Harris County",
+"closed": null,
+"title": "ITB - Road Construction at Mueschke Road Segment 9 from 500\u2019 North of Draper Road to 1000\u2019 North of FM 2920 for Harris County Precinct 4",
+"trade": "concrete_paving"
+},
+"21853": {
+"agency": "City of Frisco",
+"closed": null,
+"title": "May Hall Drive Reconstruction",
+"trade": null
+},
 "219": {
 "agency": "Texas Department of Transportation",
 "closed": null,
@@ -3585,7 +3603,7 @@
 },
 "536": {
 "agency": "Tx Dept Crim. Justice/inst Div",
-"closed": null,
+"closed": "2026-12-26T17:52:00.465818+00:00",
 "title": "Double Head Knife Cutting Machine",
 "trade": null
 },
