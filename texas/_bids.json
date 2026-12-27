@@ -1417,6 +1417,12 @@
 "title": "FY27 Dental Anesthesia Services",
 "trade": "supplies_equipment"
 },
+"22549": {
+"agency": "City of San Marcos",
+"closed": null,
+"title": "IFB 2027-044, University Drive Waterline Replacement IFB",
+"trade": "construction_remodel"
+},
 "226": {
 "agency": "Health & Human Services Commission",
 "closed": "2026-12-23T19:21:48.010095+00:00",
