@@ -157,13 +157,13 @@
 },
 "12140": {
 "agency": "City of Dallas",
-"closed": null,
+"closed": "2026-12-28T23:03:06.330654+00:00",
 "title": "Purchase of - Water Supply, Groundwater, Sewage Treatment, and Related EQU*222566",
 "trade": "litter_debris"
 },
 "12142": {
 "agency": "City of Dallas",
-"closed": null,
+"closed": "2026-12-28T23:03:06.330654+00:00",
 "title": "Purchase of Purchase of Smoke Detectors *222989",
 "trade": null
 },
@@ -385,7 +385,7 @@
 },
 "128": {
 "agency": "City of Austin",
-"closed": "2026-12-24T19:17:30.995615+00:00",
+"closed": null,
 "title": "IFQ 1100 AGM1040 - 15KV Generator Breaker Units 1-4",
 "trade": "mep"
 },
@@ -487,7 +487,7 @@
 },
 "14": {
 "agency": "City of Dallas",
-"closed": null,
+"closed": "2026-12-28T23:03:06.330654+00:00",
 "title": "Purchase of Ammunition and Fireworks Disposal Trailer *223187",
 "trade": "supplies_equipment"
 },
@@ -709,7 +709,7 @@
 },
 "15446": {
 "agency": "Network Contract Office 16",
-"closed": null,
+"closed": "2026-12-28T23:03:06.330654+00:00",
 "title": "RFI Smith and Nephew Ortho Hip Trauma Set",
 "trade": null
 },
@@ -727,7 +727,7 @@
 },
 "15671": {
 "agency": "Region 6",
-"closed": null,
+"closed": "2026-12-28T23:03:06.330654+00:00",
 "title": "FEMA Region VI: Articulate Storyline 360 Licenses",
 "trade": null
 },
@@ -1039,7 +1039,7 @@
 },
 "18055": {
 "agency": "Texas Department of Transportation",
-"closed": null,
+"closed": "2026-12-28T23:03:06.330654+00:00",
 "title": "Digital ADA Roadmap Planning and Implementation Compliance Services",
 "trade": "it_professional"
 },
@@ -1298,7 +1298,7 @@
 },
 "20427": {
 "agency": "City of Dallas",
-"closed": null,
+"closed": "2026-12-28T23:03:06.330654+00:00",
 "title": "*222998 Purchase of - Ball Caps With DFD Logo",
 "trade": null
 },
@@ -1489,10 +1489,22 @@
 "title": "Water/Wastewater Treatment Chemicals",
 "trade": "supplies_equipment"
 },
+"23520": {
+"agency": "City of Fort Worth",
+"closed": null,
+"title": "PW - RFQ - Water and Wastewater Impact Fee Study",
+"trade": "construction_remodel"
+},
 "236": {
 "agency": "Texas Department of Transportation",
 "closed": null,
 "title": "Materials Engineering, Materials and Tests Division, Statewide",
+"trade": "supplies_equipment"
+},
+"23623": {
+"agency": "City of Austin",
+"closed": null,
+"title": "Ifq 8700 AD1002 - Kennel Equipment and Supplies for Austin Police",
 "trade": "supplies_equipment"
 },
 "237": {
@@ -1731,7 +1743,7 @@
 },
 "272": {
 "agency": "Texas Workforce Commission",
-"closed": null,
+"closed": "2026-12-28T23:03:06.330654+00:00",
 "title": "Single Stream Recycling Services",
 "trade": "litter_debris"
 },
@@ -2001,7 +2013,7 @@
 },
 "311": {
 "agency": "Health & Human Services Commission",
-"closed": null,
+"closed": "2026-12-28T23:03:06.330654+00:00",
 "title": "HHS0018195 Zero-Turn Mower",
 "trade": "supplies_equipment"
 },
@@ -2013,7 +2025,7 @@
 },
 "313": {
 "agency": "Tx Dept Crim. Justice/inst Div",
-"closed": null,
+"closed": "2026-12-28T23:03:06.330654+00:00",
 "title": "Resolicit - Montford Debris",
 "trade": "litter_debris"
 },
@@ -2163,7 +2175,7 @@
 },
 "334": {
 "agency": "Tx Dept Crim. Justice/inst Div",
-"closed": null,
+"closed": "2026-12-28T23:03:06.330654+00:00",
 "title": "IW274999",
 "trade": "supplies_equipment"
 },
@@ -2685,7 +2697,7 @@
 },
 "403": {
 "agency": "Texas Tech Health Science Cnt",
-"closed": null,
+"closed": "2026-12-28T23:03:06.330654+00:00",
 "title": "IFB 739-SL3845309 Nano Temper Monolith X",
 "trade": "supplies_equipment"
 },
@@ -2703,7 +2715,7 @@
 },
 "405": {
 "agency": "Texas Department of Transportation",
-"closed": null,
+"closed": "2026-12-28T23:03:06.330654+00:00",
 "title": "Modular Building Rental",
 "trade": "supplies_equipment"
 },
@@ -2739,19 +2751,19 @@
 },
 "410": {
 "agency": "Texas Department of Transportation",
-"closed": null,
+"closed": "2026-12-28T23:03:06.330654+00:00",
 "title": "Plumbing Maintenance and Repair Services - SAT",
 "trade": "mep"
 },
 "411": {
 "agency": "Texas Department of Transportation",
-"closed": null,
+"closed": "2026-12-28T23:03:06.330654+00:00",
 "title": "Plumbing Maintenance and Repair Services -FTW",
 "trade": "mep"
 },
 "412": {
 "agency": "Texas Historical Commission",
-"closed": null,
+"closed": "2026-12-28T23:03:06.330654+00:00",
 "title": "IFB 808-27-270486 Proprietary Distribution of Texas Inspiration Guide",
 "trade": "it_professional"
 },
@@ -2979,13 +2991,13 @@
 },
 "445": {
 "agency": "Tx Dept Crim. Justice/inst Div",
-"closed": null,
+"closed": "2026-12-28T23:03:06.330654+00:00",
 "title": "Plumbing Parts for Leblanc Unit",
 "trade": "supplies_equipment"
 },
 "446": {
 "agency": "Tx Dept Crim. Justice/inst Div",
-"closed": null,
+"closed": "2026-12-28T23:03:06.330654+00:00",
 "title": "Valves/Parts for Coffield Unit",
 "trade": "supplies_equipment"
 },
@@ -3051,7 +3063,7 @@
 },
 "456": {
 "agency": "Dept Of State Health Services",
-"closed": null,
+"closed": "2026-12-28T23:03:06.330654+00:00",
 "title": "Training for Texas Cancer Registry Staff and Texas Cancer Reporters",
 "trade": "it_professional"
 },
@@ -3321,7 +3333,7 @@
 },
 "497": {
 "agency": "Health & Human Services Commission",
-"closed": null,
+"closed": "2026-12-28T23:03:06.330654+00:00",
 "title": "Doors and Installation for San Angelo SSLC",
 "trade": "construction_remodel"
 },
@@ -3375,7 +3387,7 @@
 },
 "504": {
 "agency": "Health & Human Services Commission",
-"closed": null,
+"closed": "2026-12-28T23:03:06.330654+00:00",
 "title": "As-Needed Concrete, Door, Window, and Flooring Repair and Replacement Services - MSSLC",
 "trade": "concrete_paving"
 },
@@ -3405,7 +3417,7 @@
 },
 "508": {
 "agency": "Health & Human Services Commission",
-"closed": null,
+"closed": "2026-12-28T23:03:06.330654+00:00",
 "title": "Brenham State Supported Living Center HVAC Building Automation Controls System preventative maintenance agreement, as needed repairs",
 "trade": "mep"
 },
@@ -3621,7 +3633,7 @@
 },
 "538": {
 "agency": "Texas Department of Transportation",
-"closed": null,
+"closed": "2026-12-28T23:03:06.330654+00:00",
 "title": "Exercise Equipment, Installation and Training",
 "trade": "supplies_equipment"
 },
@@ -3657,7 +3669,7 @@
 },
 "543": {
 "agency": "Texas Department of Transportation",
-"closed": null,
+"closed": "2026-12-28T23:03:06.330654+00:00",
 "title": "Bridge Analysis and Load Rating Software",
 "trade": "concrete_paving"
 },
@@ -3765,7 +3777,7 @@
 },
 "56": {
 "agency": "City of Amarillo",
-"closed": null,
+"closed": "2026-12-28T23:03:06.330654+00:00",
 "title": "Airport Rozol Pesticide Application",
 "trade": "supplies_equipment"
 },
@@ -4431,7 +4443,7 @@
 },
 "70": {
 "agency": "Harris County",
-"closed": null,
+"closed": "2026-12-28T23:03:06.330654+00:00",
 "title": "ITB - Spreader Replacement for De-Icing/Anti-Icing Material and Related Items for the Harris County Toll Road Authority",
 "trade": "supplies_equipment"
 },
@@ -4455,13 +4467,13 @@
 },
 "7198": {
 "agency": "City of Dallas",
-"closed": null,
+"closed": "2026-12-28T23:03:06.330654+00:00",
 "title": "Purchase of Case Management Solution",
 "trade": null
 },
 "7199": {
 "agency": "City of Dallas",
-"closed": null,
+"closed": "2026-12-28T23:03:06.330654+00:00",
 "title": "Purchase of - HOSE, ACCESSORIES, AND SUPPLIES - *222599",
 "trade": "supplies_equipment"
 },
@@ -4737,7 +4749,7 @@
 },
 "77": {
 "agency": "Harris County",
-"closed": null,
+"closed": "2026-12-28T23:03:06.330654+00:00",
 "title": "ITB - Construction of the West Little York Stormwater Detention Basins for the Harris County Flood Control District (TWDB)",
 "trade": "construction_remodel"
 },
@@ -4797,7 +4809,7 @@
 },
 "78": {
 "agency": "Harris County",
-"closed": null,
+"closed": "2026-12-28T23:03:06.330654+00:00",
 "title": "ITB - Aerial Spraying Mosquito Control Services and Related Items for Harris County",
 "trade": "janitorial"
 },
