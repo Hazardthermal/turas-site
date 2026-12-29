@@ -163,19 +163,19 @@
 },
 "12142": {
 "agency": "City of Dallas",
-"closed": "2026-12-28T23:03:06.330654+00:00",
+"closed": null,
 "title": "Purchase of Purchase of Smoke Detectors *222989",
 "trade": null
 },
 "12144": {
 "agency": "City of Dallas",
-"closed": null,
+"closed": "2026-12-29T20:30:09.697483+00:00",
 "title": "Water Dispensers and Related Services - *222577",
 "trade": null
 },
 "12145": {
 "agency": "City of Dallas",
-"closed": null,
+"closed": "2026-12-29T20:30:09.697483+00:00",
 "title": "Purchase of Forensic Flare alternative light sources (ALS) and Forensic Flare 4-Light ALS kit *222927",
 "trade": null
 },
@@ -325,7 +325,7 @@
 },
 "12363": {
 "agency": "City of Lubbock",
-"closed": null,
+"closed": "2026-12-29T20:30:09.697483+00:00",
 "title": "Digital Orthophotography Project 2027",
 "trade": "construction_remodel"
 },
@@ -823,7 +823,7 @@
 },
 "16411": {
 "agency": "Network Contract Office 17",
-"closed": null,
+"closed": "2026-12-29T20:30:09.697483+00:00",
 "title": "WTX Elevator Inspections and Load Testing Services - Amended",
 "trade": "construction_remodel"
 },
@@ -1105,7 +1105,7 @@
 },
 "1816": {
 "agency": "Network Contract Office 17",
-"closed": null,
+"closed": "2026-12-29T20:30:09.697483+00:00",
 "title": "NTX Bonham Door Repair/Replacement",
 "trade": "construction_remodel"
 },
@@ -1545,7 +1545,7 @@
 },
 "242": {
 "agency": "Alamo Workforce Development Inc",
-"closed": null,
+"closed": "2026-12-29T20:30:09.697483+00:00",
 "title": "Cybersecurity Software and Services",
 "trade": "it_professional"
 },
@@ -1567,11 +1567,131 @@
 "title": "CEI-Houston District- NHHIP Seg 3A",
 "trade": "it_professional"
 },
+"24509": {
+"agency": "City of Fort Worth",
+"closed": null,
+"title": "RFQt Youth Sports Officials",
+"trade": null
+},
+"24513": {
+"agency": "City of Fort Worth",
+"closed": null,
+"title": "RFP Minor Grounds Maintenance Equipment, Replacement Parts, Accessories, and Supplies",
+"trade": "grounds"
+},
+"24519": {
+"agency": "City of Fort Worth",
+"closed": null,
+"title": "Pmd - Request for Qualifications, City of Fort Worth, for Architectural Services for a New Animal Control Facility",
+"trade": "it_professional"
+},
 "246": {
 "agency": "Tx Dept Crim. Justice/inst Div",
 "closed": null,
 "title": "Employment Assistance Program in the San Antonio Area (resolicitation)",
 "trade": null
+},
+"24641": {
+"agency": "City of Austin",
+"closed": null,
+"title": "IFB 8700 MHR1026 - Black Hills Ammunition for SWAT",
+"trade": null
+},
+"24642": {
+"agency": "City of Austin",
+"closed": null,
+"title": "IFB 1100 LLM1005 - Network Underground Transformer Heavy Equipment Versa-Lift F",
+"trade": "it_professional"
+},
+"24647": {
+"agency": "Health & Human Services Commission",
+"closed": null,
+"title": "Project 26-102-MLC, Mexia SSLC Building 703 Replacement",
+"trade": "construction_remodel"
+},
+"24662": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Rental of Belly Dump Trailers for TxDOT Houston District",
+"trade": "supplies_equipment"
+},
+"24663": {
+"agency": "Teacher Retirement System",
+"closed": null,
+"title": "Professional Coaching Services",
+"trade": "it_professional"
+},
+"24665": {
+"agency": "Tx Dept Crim. Justice/inst Div",
+"closed": null,
+"title": "TDCJ - Electrical Lamps and Fixtures",
+"trade": "mep"
+},
+"24669": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, Bowie Co., Mowing Highway Right of Way",
+"trade": "grounds"
+},
+"24670": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, Bowie Co., Pavement Markings",
+"trade": "concrete_paving"
+},
+"24671": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, Bowie Co., Landscape Maintenance",
+"trade": "grounds"
+},
+"24672": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, Upshur Co., Mowing Highway Right of Way",
+"trade": "grounds"
+},
+"24673": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, Cass Co., Mowing Highway Right of Way",
+"trade": "grounds"
+},
+"24674": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, Harrison Co., Mowing Highway Right of Way",
+"trade": "grounds"
+},
+"24680": {
+"agency": "Texas Department Of Motor Vehicles",
+"closed": null,
+"title": "TxDMV Warehouse Material Handling Equipment",
+"trade": "supplies_equipment"
+},
+"24681": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, Houston Co., Ditch Cleaning and Reshaping",
+"trade": "concrete_paving"
+},
+"24682": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, Houston Co., Tree Trimming and Brush Removal",
+"trade": "grounds"
+},
+"24684": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, Guadalupe Co., Limestone Rock Asphalt",
+"trade": "concrete_paving"
+},
+"24685": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, Guadalupe Co., Hot Mix",
+"trade": "concrete_paving"
 },
 "247": {
 "agency": "Texas A&M University-Kingsville",
@@ -1615,11 +1735,29 @@
 "title": "Spring Seeds",
 "trade": null
 },
+"25259": {
+"agency": "0418 Aq Hq Contracting Sup",
+"closed": null,
+"title": "III Corps Command Maintenance Evaluation and Training",
+"trade": "it_professional"
+},
 "253": {
 "agency": "Tx Dept Crim. Justice/inst Div",
 "closed": "2026-12-23T19:21:48.010095+00:00",
 "title": "TDCJ Chase Field Unit RBI Exhaust Pipes and Heat Fab Boiler Stacks",
 "trade": "mep"
+},
+"25335": {
+"agency": "Network Contract Office 17",
+"closed": null,
+"title": "Y1AZ--504-21-703 Training and Admin Support Space Construction",
+"trade": "construction_remodel"
+},
+"25349": {
+"agency": "W076 Endist Galveston",
+"closed": null,
+"title": "Request for lease Office and Warehouse Space in Port Isabel Texas",
+"trade": "supplies_equipment"
 },
 "254": {
 "agency": "Tx Dept Crim. Justice/inst Div",
@@ -1627,16 +1765,34 @@
 "title": "TDCJ Jordan Unit Heat Exchanger",
 "trade": "supplies_equipment"
 },
+"25422": {
+"agency": "Network Contract Office 17",
+"closed": null,
+"title": "Compact Track Loader Amendment 0002 Q&A's",
+"trade": null
+},
 "255": {
 "agency": "Texas Department of Transportation",
 "closed": "2026-12-23T19:21:48.010095+00:00",
 "title": "DebtBook's-Debt Management",
 "trade": "it_professional"
 },
+"25542": {
+"agency": "Network Contract Office 17",
+"closed": null,
+"title": "Enterprise Mindset Coaching and Training - Brand Name or Equal",
+"trade": "it_professional"
+},
 "256": {
 "agency": "Tx Dept Crim. Justice/inst Div",
 "closed": null,
 "title": "Jersey Knit IW263301A",
+"trade": "supplies_equipment"
+},
+"25687": {
+"agency": "W076 Endist Galveston",
+"closed": null,
+"title": "Request for Lease Office Space Port Arthur, TX",
 "trade": "supplies_equipment"
 },
 "257": {
@@ -1656,6 +1812,12 @@
 "closed": null,
 "title": "42-foot custom Metalcraft Marine Aluminum Mono-hull Interceptor Patrol Boat, Four (4) Outboard Motors, One (1) Boat Trailer, and Accessories",
 "trade": "supplies_equipment"
+},
+"25924": {
+"agency": "W6QM Micc-ft Bliss",
+"closed": null,
+"title": "HVAC Replacement Bldg 7309",
+"trade": "mep"
 },
 "26": {
 "agency": "City of Dallas",
@@ -1737,7 +1899,7 @@
 },
 "271": {
 "agency": "Dept Of State Health Services",
-"closed": null,
+"closed": "2026-12-29T20:30:09.697483+00:00",
 "title": "HHS0018097 HIV/STD Syphilis Point of Care Test Ki",
 "trade": "supplies_equipment"
 },
@@ -1965,7 +2127,7 @@
 },
 "3049": {
 "agency": "Network Contract Office 17",
-"closed": null,
+"closed": "2026-12-29T20:30:09.697483+00:00",
 "title": "Enterprise Mindset Coaching and Training - Brand Name or Equal",
 "trade": "it_professional"
 },
@@ -2655,7 +2817,7 @@
 },
 "399": {
 "agency": "Health & Human Services Commission",
-"closed": null,
+"closed": "2026-12-29T20:30:09.697483+00:00",
 "title": "Hot Food Serving Counter Table Duke Manufacturing Model No. TEHF-74SS",
 "trade": "supplies_equipment"
 },
@@ -2979,7 +3141,7 @@
 },
 "443": {
 "agency": "Dept Of State Health Services",
-"closed": null,
+"closed": "2026-12-29T20:30:09.697483+00:00",
 "title": "Lentocilin\u00ae (benzathine benzylpenicillin tetrahydrate)",
 "trade": "supplies_equipment"
 },
@@ -3309,7 +3471,7 @@
 },
 "4938": {
 "agency": "Network Contract Office 17",
-"closed": null,
+"closed": "2026-12-29T20:30:09.697483+00:00",
 "title": "WTX Elevator Inspections and Load Testing Services - Amended",
 "trade": "construction_remodel"
 },
@@ -3675,7 +3837,7 @@
 },
 "544": {
 "agency": "Employees Retirement System",
-"closed": null,
+"closed": "2026-12-29T20:30:09.697483+00:00",
 "title": "Thrive Reset",
 "trade": "it_professional"
 },
@@ -3735,7 +3897,7 @@
 },
 "553": {
 "agency": "Hays County",
-"closed": null,
+"closed": "2026-12-29T20:30:09.697483+00:00",
 "title": "IFB 2027-B06 Metal Beam Guard Fence (MBFG) Materials",
 "trade": "supplies_equipment"
 },
@@ -3753,7 +3915,7 @@
 },
 "556": {
 "agency": "Hays County",
-"closed": null,
+"closed": "2026-12-29T20:30:09.697483+00:00",
 "title": "IFB 2027-B04 Training Ammunition",
 "trade": "it_professional"
 },
@@ -3819,7 +3981,7 @@
 },
 "566": {
 "agency": "Texas Department of Transportation",
-"closed": null,
+"closed": "2026-12-29T20:30:09.697483+00:00",
 "title": "Local Let Maintenance Contract, Zavala Co., Pavement Markings",
 "trade": "concrete_paving"
 },
@@ -3831,13 +3993,13 @@
 },
 "568": {
 "agency": "Brazos River Authority",
-"closed": null,
+"closed": "2026-12-29T20:30:09.697483+00:00",
 "title": "Management Audit Services",
 "trade": "it_professional"
 },
 "5684": {
 "agency": "Defense Health Agency",
-"closed": null,
+"closed": "2026-12-29T20:30:09.697483+00:00",
 "title": "Multi Carrier Active Distributed Antenna System Modernization Legacy Decommissioning and Carrier Fiber Integration",
 "trade": "it_professional"
 },
@@ -3993,7 +4155,7 @@
 },
 "592": {
 "agency": "Texas Department of Transportation",
-"closed": null,
+"closed": "2026-12-29T20:30:09.697483+00:00",
 "title": "TxDOT Aviation Division- Notice to Consultants",
 "trade": "it_professional"
 },
@@ -4443,7 +4605,7 @@
 },
 "70": {
 "agency": "Harris County",
-"closed": "2026-12-28T23:03:06.330654+00:00",
+"closed": null,
 "title": "ITB - Spreader Replacement for De-Icing/Anti-Icing Material and Related Items for the Harris County Toll Road Authority",
 "trade": "supplies_equipment"
 },
@@ -4731,7 +4893,7 @@
 },
 "765": {
 "agency": "City of Frisco",
-"closed": null,
+"closed": "2026-12-29T20:30:09.697483+00:00",
 "title": "Classification and Compensation Study - Non Step Plan Positions",
 "trade": "it_professional"
 },
@@ -4749,7 +4911,7 @@
 },
 "77": {
 "agency": "Harris County",
-"closed": "2026-12-28T23:03:06.330654+00:00",
+"closed": null,
 "title": "ITB - Construction of the West Little York Stormwater Detention Basins for the Harris County Flood Control District (TWDB)",
 "trade": "construction_remodel"
 },
@@ -4809,7 +4971,7 @@
 },
 "78": {
 "agency": "Harris County",
-"closed": "2026-12-28T23:03:06.330654+00:00",
+"closed": null,
 "title": "ITB - Aerial Spraying Mosquito Control Services and Related Items for Harris County",
 "trade": "janitorial"
 },
@@ -4971,7 +5133,7 @@
 },
 "9094": {
 "agency": "Network Contract Office 17",
-"closed": null,
+"closed": "2026-12-29T20:30:09.697483+00:00",
 "title": "Enterprise Mindset Coaching and Training - Brand Name or Equal",
 "trade": "it_professional"
 },
