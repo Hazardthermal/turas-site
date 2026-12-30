@@ -163,7 +163,7 @@
 },
 "12142": {
 "agency": "City of Dallas",
-"closed": null,
+"closed": "2026-12-30T23:46:24.651835+00:00",
 "title": "Purchase of Purchase of Smoke Detectors *222989",
 "trade": null
 },
@@ -181,7 +181,7 @@
 },
 "12146": {
 "agency": "City of Dallas",
-"closed": null,
+"closed": "2026-12-30T23:46:24.651835+00:00",
 "title": "Purchase of - POLICE EQUIPMENT AND SUPPLIES -",
 "trade": "supplies_equipment"
 },
@@ -385,7 +385,7 @@
 },
 "128": {
 "agency": "City of Austin",
-"closed": null,
+"closed": "2026-12-30T23:46:24.651835+00:00",
 "title": "IFQ 1100 AGM1040 - 15KV Generator Breaker Units 1-4",
 "trade": "mep"
 },
@@ -1304,7 +1304,7 @@
 },
 "20432": {
 "agency": "City of Dallas",
-"closed": null,
+"closed": "2026-12-30T23:46:24.651835+00:00",
 "title": "Purchase of - DECALS, PRESSURE SENSITIVE ADHESIVE - *223078",
 "trade": null
 },
@@ -1503,7 +1503,7 @@
 },
 "23623": {
 "agency": "City of Austin",
-"closed": null,
+"closed": "2026-12-30T23:46:24.651835+00:00",
 "title": "Ifq 8700 AD1002 - Kennel Equipment and Supplies for Austin Police",
 "trade": "supplies_equipment"
 },
@@ -1521,7 +1521,7 @@
 },
 "239": {
 "agency": "Travis County Healthcare District",
-"closed": null,
+"closed": "2026-12-30T23:46:24.651835+00:00",
 "title": "Government, Risk and Compliance Platform",
 "trade": "it_professional"
 },
@@ -1587,7 +1587,7 @@
 },
 "246": {
 "agency": "Tx Dept Crim. Justice/inst Div",
-"closed": null,
+"closed": "2026-12-30T23:46:24.651835+00:00",
 "title": "Employment Assistance Program in the San Antonio Area (resolicitation)",
 "trade": null
 },
@@ -1831,17 +1831,155 @@
 "title": "Classen Rd (Classen Spur to Corian Springs Dr) (2022 Bond)",
 "trade": "construction_remodel"
 },
+"26048": {
+"agency": "City of Dallas",
+"closed": null,
+"title": "Purchase of TetraCal Kits - *223569",
+"trade": null
+},
+"26050": {
+"agency": "City of Dallas",
+"closed": null,
+"title": "Purchase of - TEST KITS AND SUPPLIES, CHEMISTRY - *223345",
+"trade": "supplies_equipment"
+},
+"26051": {
+"agency": "City of Dallas",
+"closed": null,
+"title": "Purchase of - Automotive and Road Equipment Testing and Calibration Servic *223090",
+"trade": "supplies_equipment"
+},
+"26052": {
+"agency": "City of Dallas",
+"closed": null,
+"title": "Purchase of Stinar Corp. Airstair Parts *223152",
+"trade": "supplies_equipment"
+},
+"26093": {
+"agency": "City of Amarillo",
+"closed": null,
+"title": "Landscape Maintenance \u2013 Annual Contract Amarillo Parks and Open Space",
+"trade": "grounds"
+},
 "261": {
 "agency": "Alamo Workforce Development Inc",
 "closed": "2026-12-23T19:21:48.010095+00:00",
 "title": "Commercial Janitorial Services",
 "trade": "janitorial"
 },
+"26144": {
+"agency": "Williamson County",
+"closed": null,
+"title": "27RFCSP1 Jail North Generator Addition",
+"trade": "mep"
+},
 "262": {
 "agency": "Texas Department of Transportation",
 "closed": "2026-12-23T19:21:48.010095+00:00",
 "title": "TxDOT Aviation Division- Notice to Consultants",
 "trade": "it_professional"
+},
+"26227": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, Grayson Co., Sweeping and Debris Removal",
+"trade": "litter_debris"
+},
+"26228": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, Grayson Co., Tree Removal",
+"trade": "grounds"
+},
+"26229": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, Hunt Co., Pothole Repair",
+"trade": "concrete_paving"
+},
+"26230": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, Lamar Co., Hot-mix Cold-laid",
+"trade": "concrete_paving"
+},
+"26231": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, Hunt Co., Cleaning and Sweeping Highways",
+"trade": "litter_debris"
+},
+"26232": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, Fannin Co., Culvert Replacement",
+"trade": "concrete_paving"
+},
+"26233": {
+"agency": "Texas Southern University",
+"closed": null,
+"title": "Request for Qualifications Architectural/Engineering Services IDIQ",
+"trade": "it_professional"
+},
+"26235": {
+"agency": "Parks & Wildlife Department",
+"closed": null,
+"title": "Professional Lawn/Landscaping Services at Sea Center Texas",
+"trade": "grounds"
+},
+"26243": {
+"agency": "Williamson County",
+"closed": null,
+"title": "27RFCSP1 Jail North Generator Addition",
+"trade": "mep"
+},
+"26246": {
+"agency": "Health & Human Services Commission",
+"closed": null,
+"title": "BCVDDP Spring Summer Camp",
+"trade": "it_professional"
+},
+"26249": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, Lubbock Co., Aggregate",
+"trade": "supplies_equipment"
+},
+"26250": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Salt Brine Production Systems",
+"trade": "supplies_equipment"
+},
+"26251": {
+"agency": "Credit Union Department",
+"closed": null,
+"title": "Request for Qualifications to Perform Internal Auditing Services",
+"trade": "it_professional"
+},
+"26256": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, Zavala Co., Cleaning and Sweeping Highways",
+"trade": "litter_debris"
+},
+"26259": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, Parker Co., Reflectorized Pavement Markings & Markers",
+"trade": "concrete_paving"
+},
+"26260": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, Palo Pinto Co., Bridge Preventative Maintenance",
+"trade": "concrete_paving"
+},
+"26261": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Local Let Maintenance Contract, Palo Pinto Co., Reflectorized Pavement Markings & Markers",
+"trade": "concrete_paving"
 },
 "263": {
 "agency": "Alamo Workforce Development Inc",
@@ -1869,9 +2007,15 @@
 },
 "267": {
 "agency": "Tx Dept Crim. Justice/inst Div",
-"closed": null,
+"closed": "2026-12-30T23:46:24.651835+00:00",
 "title": "TDCJ Huntsville Unit 110 Ton Hydraulic Press Brake",
 "trade": "supplies_equipment"
+},
+"26789": {
+"agency": "Network Contract Office 17",
+"closed": null,
+"title": "HSA 4.3 Urinalysis CPRR",
+"trade": null
 },
 "268": {
 "agency": "Texas Southern University",
@@ -1879,10 +2023,28 @@
 "title": "ITB for Battery Electric Passenger Tram",
 "trade": "supplies_equipment"
 },
+"26806": {
+"agency": "Pbs Office of Leasing",
+"closed": null,
+"title": "Lease of Office Space within San Antonio, TX. Request for Lease Proposals (RLP) #26NAT02",
+"trade": "supplies_equipment"
+},
 "269": {
 "agency": "Texas A & M University",
 "closed": null,
 "title": "ILSB Room 1166 MEP Assessment",
+"trade": "it_professional"
+},
+"26929": {
+"agency": "W6QM Micc-ft Bliss",
+"closed": null,
+"title": "Fort Bliss Blanket Purchase Agreement for Portable Latrine and Hand-Wash Station",
+"trade": null
+},
+"26998": {
+"agency": "Network Contract Office 17",
+"closed": null,
+"title": "Enterprise Mindset Coaching and Training - Brand Name or Equal",
 "trade": "it_professional"
 },
 "27": {
@@ -1897,6 +2059,12 @@
 "title": "HPLC System",
 "trade": "supplies_equipment"
 },
+"27085": {
+"agency": "FA3002 338 Ess Cc",
+"closed": null,
+"title": "Sources Sought/RFI - TPS77",
+"trade": null
+},
 "271": {
 "agency": "Dept Of State Health Services",
 "closed": "2026-12-29T20:30:09.697483+00:00",
@@ -1908,6 +2076,18 @@
 "closed": "2026-12-28T23:03:06.330654+00:00",
 "title": "Single Stream Recycling Services",
 "trade": "litter_debris"
+},
+"27200": {
+"agency": "Ustranscom-aq",
+"closed": null,
+"title": "Stevedoring and Related Terminal Services, Three Ports Texas",
+"trade": null
+},
+"27286": {
+"agency": "Network Contract Office 17",
+"closed": null,
+"title": "Commercial Diesel Zero-Turn Mowers  (BRAND NAME or EQUAL)",
+"trade": "supplies_equipment"
 },
 "273": {
 "agency": "Texas Department of Transportation",
@@ -2589,7 +2769,7 @@
 },
 "3700": {
 "agency": "Fci Seagoville",
-"closed": null,
+"closed": "2026-12-30T23:46:24.651835+00:00",
 "title": "Project 2605AW2-FCI Seagoville Tx Lead Paint & Abatement",
 "trade": "litter_debris"
 },
@@ -2853,7 +3033,7 @@
 },
 "4027": {
 "agency": "Pbs Office of Leasing",
-"closed": null,
+"closed": "2026-12-30T23:46:24.651835+00:00",
 "title": "General Services Administration (GSA) Seeks to lease the following space: Solicitation No. 6TX0894",
 "trade": null
 },
@@ -3027,7 +3207,7 @@
 },
 "427": {
 "agency": "Texas Department Of Motor Vehicles",
-"closed": null,
+"closed": "2026-12-30T23:46:24.651835+00:00",
 "title": "Retail Electricity Provider for TxDMV Dallas South and Houston South Regional Service Centers",
 "trade": "it_professional"
 },
@@ -3111,13 +3291,13 @@
 },
 "438": {
 "agency": "Tx Dept Crim. Justice/inst Div",
-"closed": null,
+"closed": "2026-12-30T23:46:24.651835+00:00",
 "title": "IW274575 - blanket Material",
 "trade": "supplies_equipment"
 },
 "439": {
 "agency": "Tx Dept Crim. Justice/inst Div",
-"closed": null,
+"closed": "2026-12-30T23:46:24.651835+00:00",
 "title": "IW274621 - Clear Vinyl",
 "trade": "supplies_equipment"
 },
@@ -3219,7 +3399,7 @@
 },
 "455": {
 "agency": "Tx Dept Crim. Justice/inst Div",
-"closed": null,
+"closed": "2026-12-30T23:46:24.651835+00:00",
 "title": "Proportioning Valves",
 "trade": "supplies_equipment"
 },
@@ -3237,7 +3417,7 @@
 },
 "458": {
 "agency": "Texas Department of Transportation",
-"closed": null,
+"closed": "2026-12-30T23:46:24.651835+00:00",
 "title": "Four Post Lift for Corsicana",
 "trade": "supplies_equipment"
 },
@@ -3609,7 +3789,7 @@
 },
 "511": {
 "agency": "Teacher Retirement System",
-"closed": null,
+"closed": "2026-12-30T23:46:24.651835+00:00",
 "title": "TRS000715 - Door Maintenance Services",
 "trade": "construction_remodel"
 },
@@ -3651,7 +3831,7 @@
 },
 "516": {
 "agency": "Tx Dept Crim. Justice/inst Div",
-"closed": null,
+"closed": "2026-12-30T23:46:24.651835+00:00",
 "title": "Hyland OnBase Software Maintenance",
 "trade": "it_professional"
 },
@@ -3921,7 +4101,7 @@
 },
 "557": {
 "agency": "Tx Dept Crim. Justice/inst Div",
-"closed": null,
+"closed": "2026-12-30T23:46:24.651835+00:00",
 "title": "Convection Ovens",
 "trade": "supplies_equipment"
 },
@@ -3933,7 +4113,7 @@
 },
 "559": {
 "agency": "Tx Dept Crim. Justice/inst Div",
-"closed": null,
+"closed": "2026-12-30T23:46:24.651835+00:00",
 "title": "Convection Ovens",
 "trade": "supplies_equipment"
 },
@@ -3951,7 +4131,7 @@
 },
 "561": {
 "agency": "Tx Dept Crim. Justice/inst Div",
-"closed": null,
+"closed": "2026-12-30T23:46:24.651835+00:00",
 "title": "Convection Ovens",
 "trade": "supplies_equipment"
 },
@@ -3969,7 +4149,7 @@
 },
 "564": {
 "agency": "BakerRipley",
-"closed": null,
+"closed": "2026-12-30T23:46:24.651835+00:00",
 "title": "Lease for Community Services",
 "trade": "supplies_equipment"
 },
@@ -4071,7 +4251,7 @@
 },
 "579": {
 "agency": "Tx Dept Crim. Justice/inst Div",
-"closed": null,
+"closed": "2026-12-30T23:46:24.651835+00:00",
 "title": "Convection Ovens",
 "trade": "supplies_equipment"
 },
@@ -4293,7 +4473,7 @@
 },
 "612": {
 "agency": "BakerRipley",
-"closed": null,
+"closed": "2026-12-30T23:46:24.651835+00:00",
 "title": "Multifunction Devices and Lease Services",
 "trade": "it_professional"
 },
@@ -4941,7 +5121,7 @@
 },
 "775": {
 "agency": "City of Brownsville",
-"closed": null,
+"closed": "2026-12-30T23:46:24.651835+00:00",
 "title": "Temporary Staffing Agencies",
 "trade": "it_professional"
 },
