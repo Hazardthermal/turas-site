@@ -973,7 +973,7 @@
 },
 "180": {
 "agency": "Health & Human Services Commission",
-"closed": null,
+"closed": "2026-12-31T20:16:17.047170+00:00",
 "title": "HHS0018067 TCID CRC System Parts and Replacement",
 "trade": "supplies_equipment"
 },
@@ -1767,7 +1767,7 @@
 },
 "25422": {
 "agency": "Network Contract Office 17",
-"closed": null,
+"closed": "2026-12-31T20:16:17.047170+00:00",
 "title": "Compact Track Loader Amendment 0002 Q&A's",
 "trade": null
 },
@@ -1779,7 +1779,7 @@
 },
 "25542": {
 "agency": "Network Contract Office 17",
-"closed": null,
+"closed": "2026-12-31T20:16:17.047170+00:00",
 "title": "Enterprise Mindset Coaching and Training - Brand Name or Equal",
 "trade": "it_professional"
 },
@@ -2043,7 +2043,7 @@
 },
 "26998": {
 "agency": "Network Contract Office 17",
-"closed": null,
+"closed": "2026-12-31T20:16:17.047170+00:00",
 "title": "Enterprise Mindset Coaching and Training - Brand Name or Equal",
 "trade": "it_professional"
 },
@@ -2097,7 +2097,7 @@
 },
 "274": {
 "agency": "Health & Human Services Commission",
-"closed": null,
+"closed": "2026-12-31T20:16:17.047170+00:00",
 "title": "Cubicle Installation at Health and Human Services at La Grange",
 "trade": "supplies_equipment"
 },
@@ -2149,17 +2149,59 @@
 "title": "Energage \u201cInsights\u201d subscription",
 "trade": "it_professional"
 },
+"28104": {
+"agency": "City of Dallas",
+"closed": null,
+"title": "Purchase of 25-Yard Roll-Off Open Top Environmental Containers with Dewatering Connections and Related Modifications*223387",
+"trade": "litter_debris"
+},
+"28111": {
+"agency": "City of Dallas",
+"closed": null,
+"title": "*223537 Purchase of Rec Supplies",
+"trade": "supplies_equipment"
+},
 "282": {
 "agency": "Angelo State University",
 "closed": null,
 "title": "Angelo State University - Request for Bid - Facilities Maintenance Vehicle",
 "trade": "construction_remodel"
 },
+"28263": {
+"agency": "Parks & Wildlife Department",
+"closed": null,
+"title": "Trash Services TYLER SP IFB",
+"trade": "litter_debris"
+},
+"28285": {
+"agency": "Health & Human Services Commission",
+"closed": null,
+"title": "Concrete Repair Services at the San Angelo State Supported Living Center",
+"trade": "concrete_paving"
+},
+"28287": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Fire Extinguisher Services for the Amarillo District",
+"trade": "mep"
+},
 "283": {
 "agency": "Spring ISD",
 "closed": null,
 "title": "CMAR - Westfield and Dekaney High Schools Natatorium Renovations",
 "trade": "construction_remodel"
+},
+"28330": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Hauling Services with Operators",
+"trade": "supplies_equipment"
+},
+"28335": {
+"agency": "Texas Department of Transportation",
+"closed": null,
+"title": "Salt",
+"trade": "supplies_equipment"
 },
 "284": {
 "agency": "Spring ISD",
@@ -2185,11 +2227,35 @@
 "title": "Event Labor Support",
 "trade": "supplies_equipment"
 },
+"28755": {
+"agency": "Department Of Public Safety",
+"closed": null,
+"title": "Boiler Replacement",
+"trade": "mep"
+},
 "288": {
 "agency": "Texas Department Of Motor Vehicles",
 "closed": null,
 "title": "Registration and Title System Modernization",
 "trade": "supplies_equipment"
+},
+"28801": {
+"agency": "Network Contract Office 17",
+"closed": null,
+"title": "CTX VAMC Maintenance, Calibration, Inspection, and Testing of the Electrical Power Distribution System Amendment 0001",
+"trade": "mep"
+},
+"28820": {
+"agency": "Network Contract Office 16",
+"closed": null,
+"title": "Sebia Reagents and Supplies  (brand name or equal)",
+"trade": "supplies_equipment"
+},
+"28892": {
+"agency": "Office of the Chief Procurement Officer",
+"closed": null,
+"title": "Modernize Regenerative Thermal Oxidizer (RTO)",
+"trade": "mep"
 },
 "289": {
 "agency": "Tx Dept Crim. Justice/inst Div",
@@ -2209,11 +2275,29 @@
 "title": "2027 Street Rehabilitation Package 7 \u2013 Overlay",
 "trade": "construction_paving"
 },
+"29031": {
+"agency": "Network Contract Office 17",
+"closed": null,
+"title": "CTX Emergency Power Supply Systems",
+"trade": "supplies_equipment"
+},
+"29051": {
+"agency": "Network Contract Office 17",
+"closed": null,
+"title": "Steam Trap Survey Service (WTX)",
+"trade": "it_professional"
+},
 "291": {
 "agency": "Comptroller Of Public Accounts",
 "closed": "2026-12-21T21:19:55.524709+00:00",
 "title": "Wildflower Seeds",
 "trade": null
+},
+"29141": {
+"agency": "FA8903 772 Ess Pk",
+"closed": null,
+"title": "Sources Sought: Unmanned Aircraft System Capability for Air Force Security Forces",
+"trade": "supplies_equipment"
 },
 "292": {
 "agency": "Univ. Of Houston - Downtown",
@@ -2221,11 +2305,29 @@
 "title": "RFP 784-27-2798- Hazardous Waste Removal and Consultation",
 "trade": "litter_debris"
 },
+"29228": {
+"agency": "Network Contract Office 17",
+"closed": null,
+"title": "V225--Amarillo and Big Springs Air Ambulance",
+"trade": "supplies_equipment"
+},
 "293": {
 "agency": "Tx Dept Crim. Justice/inst Div",
 "closed": null,
 "title": "Herbicides",
 "trade": "supplies_equipment"
+},
+"29349": {
+"agency": "Network Contract Office 17",
+"closed": null,
+"title": "Mobile MRI Trailer and 2 MRI Technologists",
+"trade": "supplies_equipment"
+},
+"29398": {
+"agency": "FA3016 502 Cons Cl",
+"closed": null,
+"title": "MRSA Sanitation Services",
+"trade": "janitorial"
 },
 "294": {
 "agency": "Texas A&M Forest Service",
@@ -2238,6 +2340,12 @@
 "closed": null,
 "title": "RFQ Design-build Firm",
 "trade": "construction_remodel"
+},
+"29591": {
+"agency": "Network Contract Office 16",
+"closed": null,
+"title": "Rauland Nurse Call System Services",
+"trade": "supplies_equipment"
 },
 "296": {
 "agency": "Tx Dept Crim. Justice/inst Div",
@@ -3213,7 +3321,7 @@
 },
 "4274": {
 "agency": "Network Contract Office 17",
-"closed": null,
+"closed": "2026-12-31T20:16:17.047170+00:00",
 "title": "Compact Track Loader",
 "trade": null
 },
@@ -3549,7 +3657,7 @@
 },
 "48": {
 "agency": "City of Arlington - Code Compliance",
-"closed": null,
+"closed": "2026-12-31T20:16:17.047170+00:00",
 "title": "Short Term Rental and Single-Family Rental Software",
 "trade": "supplies_equipment"
 },
@@ -3795,7 +3903,7 @@
 },
 "5116": {
 "agency": "Detention Compliance and Removals",
-"closed": null,
+"closed": "2026-12-31T20:16:17.047170+00:00",
 "title": "Multi-service Processing Center (spc)",
 "trade": null
 },
@@ -3807,7 +3915,7 @@
 },
 "513": {
 "agency": "Burke Center",
-"closed": null,
+"closed": "2026-12-31T20:16:17.047170+00:00",
 "title": "Small Town Doctor Recruitment",
 "trade": "it_professional"
 },
@@ -5229,7 +5337,7 @@
 },
 "8336": {
 "agency": "FA8053 773 Ess Pkj Mscc",
-"closed": null,
+"closed": "2026-12-31T20:16:17.047170+00:00",
 "title": "Service to Replace a Commercial Roll-up Door",
 "trade": "construction_remodel"
 },
@@ -5253,7 +5361,7 @@
 },
 "8598": {
 "agency": "Network Contract Office 17",
-"closed": null,
+"closed": "2026-12-31T20:16:17.047170+00:00",
 "title": "Compact Track Loader Amendment 0001",
 "trade": null
 },
@@ -5373,7 +5481,7 @@
 },
 "9817": {
 "agency": "FA8053 773 Ess Pkj Mscc",
-"closed": null,
+"closed": "2026-12-31T20:16:17.047170+00:00",
 "title": "Service to Replace 25 HVAC Units",
 "trade": "mep"
 },
