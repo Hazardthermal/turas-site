@@ -505,7 +505,7 @@
 },
 "14118": {
 "agency": "Network Contract Office 16",
-"closed": null,
+"closed": "2027-01-01T20:34:24.433844+00:00",
 "title": "Beaumont Janitorial",
 "trade": "janitorial"
 },
@@ -2085,7 +2085,7 @@
 },
 "27286": {
 "agency": "Network Contract Office 17",
-"closed": null,
+"closed": "2027-01-01T20:34:24.433844+00:00",
 "title": "Commercial Diesel Zero-Turn Mowers  (BRAND NAME or EQUAL)",
 "trade": "supplies_equipment"
 },
@@ -2313,7 +2313,7 @@
 },
 "293": {
 "agency": "Tx Dept Crim. Justice/inst Div",
-"closed": null,
+"closed": "2027-01-01T20:34:24.433844+00:00",
 "title": "Herbicides",
 "trade": "supplies_equipment"
 },
@@ -2349,7 +2349,7 @@
 },
 "296": {
 "agency": "Tx Dept Crim. Justice/inst Div",
-"closed": null,
+"closed": "2027-01-01T20:34:24.433844+00:00",
 "title": "Herbicides",
 "trade": "supplies_equipment"
 },
@@ -2407,6 +2407,18 @@
 "title": "Local Let Maintenance Contract, Ector Co., Sand",
 "trade": "supplies_equipment"
 },
+"30372": {
+"agency": "City of Dallas",
+"closed": null,
+"title": "Purchase of Engraved and Embossed Awards, Bonds, Certificates, DIPLOMAS,*222974",
+"trade": null
+},
+"30373": {
+"agency": "City of Dallas",
+"closed": null,
+"title": "Purchase of - PRINTERS, MICROCOMPUTER (NOT OTHERWISE CLASSIFIED) 223162",
+"trade": "it_professional"
+},
 "304": {
 "agency": "Texas Department of Transportation",
 "closed": null,
@@ -2424,6 +2436,18 @@
 "closed": null,
 "title": "Local Let Maintenance Contract, Pecos Co., Emulsion",
 "trade": "concrete_paving"
+},
+"30523": {
+"agency": "City of Austin",
+"closed": null,
+"title": "RFI 9100 LJP6010 - PR0020510 - Emergency Public Health Scheduling Capability",
+"trade": null
+},
+"30582": {
+"agency": "BakerRipley",
+"closed": null,
+"title": "RFP 27-01 Endowment Management Services",
+"trade": "it_professional"
 },
 "3059": {
 "agency": "Ocp Service and Supply Div",
@@ -2461,17 +2485,35 @@
 "title": "Roadway Anti-Icing and Deicing (Pretreatment) Services",
 "trade": "concrete_paving"
 },
+"31071": {
+"agency": "Fcc Beaumont",
+"closed": null,
+"title": "FY 2027 Q2 Kosher and Halah",
+"trade": null
+},
 "311": {
 "agency": "Health & Human Services Commission",
 "closed": "2026-12-28T23:03:06.330654+00:00",
 "title": "HHS0018195 Zero-Turn Mower",
 "trade": "supplies_equipment"
 },
+"31112": {
+"agency": "Network Contract Office 17",
+"closed": null,
+"title": "Portable Restroom / Shower Trailer",
+"trade": "janitorial"
+},
 "312": {
 "agency": "City of San Antonio",
 "closed": "2026-12-19T17:21:44.551956+00:00",
 "title": "2027 Task Order Contract for Street Rehabilitation Package 11 Reconstruction",
 "trade": "construction_paving"
+},
+"31248": {
+"agency": "W076 Endist Galveston",
+"closed": null,
+"title": "Coastal Texas Mega Project Sources Sought Notice",
+"trade": "concrete_paving"
 },
 "313": {
 "agency": "Tx Dept Crim. Justice/inst Div",
@@ -4377,7 +4419,7 @@
 },
 "581": {
 "agency": "Texas Department of Transportation",
-"closed": null,
+"closed": "2027-01-01T20:34:24.433844+00:00",
 "title": "Secure Document Shredding and Hardware Destruction",
 "trade": "litter_debris"
 },
